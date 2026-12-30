@@ -824,7 +824,7 @@ html[data-theme="light"] #radarConsent #radarYes{background:#bdc5ce;color:#111;}
 #pageTabs.hourly-active:not(.radar-active) #dailyFocus .daily-icon{width:18px;height:18px;flex:none;}
 /* All three full-width view tabs share identical display typography. */
 :root #pageTabs:is(.radar-active,:not(.hourly-active)) :is(#radarOpen,#dailyFocus,#hourlyFocus){font-size:calc(13px * var(--settings-scale,1))!important;font-weight:650;line-height:1.1;}
-/* V2.84: flat navigation with a whitespace-only separation between views and categories. */
+/* V2.86: flat navigation with a whitespace-only separation between views and categories. */
 #pageTabs.hourly-active:not(.radar-active){grid-template-columns:minmax(0,.8fr) minmax(0,1fr) clamp(5px,1.4vw,12px) minmax(0,.8fr) repeat(4,minmax(0,1.15fr));}
 #pageTabs.hourly-active:not(.radar-active)::after{display:none!important;}
 #hourlyPanel{position:relative;}
@@ -849,21 +849,76 @@ html[data-theme="light"] #radarLocationButton{background:#bdc5ce;color:#111;}
 #radarStatus{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;text-align:center;color:var(--muted);font-size:11px;line-height:1.25;}
 #radarStatus:empty{display:none;}
 #radarConsent p{white-space:pre-line;}
+/* One connected hourly control, separate text labels for the other views. */
+#pageTabs.hourly-active:not(.radar-active){grid-template-columns:minmax(0,.85fr) minmax(0,1.18fr) minmax(0,4.4fr);gap:4px;}
+#pageTabs.hourly-active:not(.radar-active) #radarOpen .radar-word,
+#pageTabs.hourly-active:not(.radar-active) #dailyFocus .daily-wide{display:inline!important;}
+#pageTabs.hourly-active:not(.radar-active) #radarOpen .radar-symbol,
+#pageTabs.hourly-active:not(.radar-active) #dailyFocus .daily-icon-label,
+#pageTabs.hourly-active:not(.radar-active) #dailyFocus .daily-icon,
+#pageTabs.hourly-active:not(.radar-active) #dailyFocus .daily-compact{display:none!important;}
+#pageTabs.hourly-active:not(.radar-active) :is(#radarOpen,#dailyFocus){font-size:clamp(9px,2.7vw,var(--nav-label-size))!important;line-height:1.05;overflow:hidden;}
+#pageTabs.hourly-active:not(.radar-active) #hourlyBands{display:grid!important;grid-column:3;grid-row:1;grid-template-columns:minmax(0,.82fr) repeat(4,minmax(0,1fr));gap:0;align-self:stretch;min-width:0;border-radius:7px;overflow:hidden;background:#38444e;}
+html[data-theme="light"] #pageTabs.hourly-active:not(.radar-active) #hourlyBands{background:#bdc5ce;}
+#pageTabs.hourly-active:not(.radar-active) #hourlyBands button{grid-column:auto!important;grid-row:1!important;border-radius:0!important;min-width:0;padding-inline:1px;font-size:clamp(9px,2.7vw,var(--nav-label-size))!important;white-space:nowrap;}
+#pageTabs #radarLocationButton[hidden]{display:none!important;}
+#pageTabs.radar-active{grid-template-columns:minmax(0,1fr) clamp(28px,8vw,44px) minmax(0,1fr) minmax(0,1fr);}
+#pageTabs.radar-active #radarOpen{grid-column:1;}
+#pageTabs.radar-active #radarLocationButton{display:flex;align-items:center;justify-content:center;grid-column:2;grid-row:1;min-width:0;padding:0;border-radius:7px;}
+#pageTabs.radar-active #radarLocationButton svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;}
+#pageTabs.radar-active #radarLocationButton[aria-pressed="true"]{color:#fff;background:#203c68;}
+html[data-theme="light"] #pageTabs.radar-active #radarLocationButton[aria-pressed="true"]{color:#fff;background:#203c68;}
+#pageTabs.radar-active #dailyFocus{grid-column:3;}
+#pageTabs.radar-active #hourlyFocus{grid-column:4;}
+#radarStatus{position:absolute;z-index:1;top:50px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;height:auto;white-space:normal;overflow:visible;clip-path:none;color:#fff;background:#20262be6;border-radius:7px;padding:6px 9px;font-size:12px;pointer-events:none;}
+#radarStatus[hidden]{display:none!important;}
+#radarConsent{inset:auto 0 0;z-index:2;padding:6px;background:transparent;display:block;}
+#radarConsent .radar-consent-card{width:min(100%,440px);margin:0 auto;padding:10px 12px;box-shadow:0 2px 14px #0006;border-radius:9px;}
+#radarConsent h2{font-size:15px;margin-bottom:4px;}
+#radarConsent p{font-size:12px;margin-bottom:8px;}
+#radarConsent button{min-height:32px;font-size:12px;}
+/* V2.86: native radar map, no third-party website iframe or navigation. */
+#pageTabs.radar-active{grid-template-columns:repeat(3,minmax(0,1fr));}
+#pageTabs.radar-active #radarOpen{grid-column:1;}
+#pageTabs.radar-active #dailyFocus{grid-column:2;}
+#pageTabs.radar-active #hourlyFocus{grid-column:3;}
+#pageTabs #hourlyBands #allBands{display:none!important;}
+#pageTabs.hourly-active:not(.radar-active) #hourlyBands{grid-template-columns:repeat(4,minmax(0,1fr));}
+#radarMapStage{flex:1;min-height:0;position:relative;isolation:isolate;background:var(--panel);}
+#radarMap{position:absolute;inset:0;background:var(--panel);z-index:0;}
+#radarMapActions{position:absolute;top:9px;right:9px;z-index:1000;display:grid;gap:5px;}
+#radarMapActions button{width:36px;height:36px;min-height:0;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text);font-size:22px;font-weight:650;display:grid;place-items:center;padding:0;box-shadow:0 1px 5px #0003;}
+#radarMapActions button svg{height:22px;width:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;}
+#radarMapActions #radarLocationButton[aria-pressed="true"]{background:#203c68;color:#fff;}
+#radarPanel #radarPlayback{flex:none;padding:5px 7px 3px;background:var(--bg);}
+#radarPlaybackRow{display:flex;align-items:center;gap:7px;}
+#radarPlaybackRow button{height:34px;width:38px;min-width:38px;font-size:17px;padding:0;}
+#radarTimelineWrap{display:flex;flex:1;min-width:0;flex-direction:column;gap:1px;}
+#radarTimestamp{text-align:center;font-size:12px;line-height:1.2;color:var(--text);}
+#radarTimeline{width:100%;margin:1px 0;accent-color:#658db8;}
+#radarCredit{font-size:10px;text-align:center;color:var(--muted);padding-top:2px;}
+#radarCredit a{color:inherit;}
+#radarMap .leaflet-control-attribution{font-size:9px;}
+html[data-theme="dark"] #radarMap .radar-base-tiles{filter:grayscale(1) invert(1) brightness(.88);}
+html[data-theme="dark"] #radarMap .leaflet-control-attribution{background:#20262bd9;color:#ddd;}
+#radarMap a{touch-action:manipulation;}
+#radarStatus{top:9px;left:8px;transform:none;max-width:calc(100% - 64px);text-align:left;}
 </style></head><body><div id="pullRefreshHint" role="status" hidden></div>
 <header><div class="top"><div id="cityGroup"><span id="cityLabel">Pittsburgh</span></div><input type="hidden" id="location" value="pgh"><div class="updated header-details"><span id="updated">14-day outlook</span></div><button id="headerAnimationToggle" type="button" aria-label="Animations" aria-pressed="true" title="Turn animations off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg></button><button id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">Light</button><button id="settingsOpen" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.5 3 2 .9 2.5-1.5 2.8 2.8-1.5 2.5.9 2 3 .5v4l-3 .5-.9 2 1.5 2.5-2.8 2.8-2.5-1.5-2 .9-.5 3h-4l-.5-3-2-.9-2.5 1.5-2.8-2.8 1.5-2.5-.9-2-3-.5v-4l3-.5.9-2-1.5-2.5 2.8-2.8 2.5 1.5 2-.9z" transform="translate(2 0) scale(.83)"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="scale" id="temperatureScale"><div class="caption">°F</div><div class="scale-inner"><div class="gradient"></div><div class="ticks" id="tempTicks"></div></div><div class="caption">SUMMARY</div></div><div id="status" role="status"></div></header>
 <div id="dashboard" class="daily-only"><aside id="dailyPanel" aria-label="Daily temperature ranges"><div class="daily-scale"><div class="ticks" id="dailyTicks"></div></div><div class="daily-list" id="dailyList"></div></aside><section id="hourlyPanel" aria-label="Hourly forecast" hidden><div class="controls"><div class="time-controls"><button type="button" class="hour-choice" id="start" aria-label="Show from" aria-expanded="false" aria-controls="hourMenu">12A</button><span class="hour-dash" aria-hidden="true">–</span><button type="button" class="hour-choice" id="end" aria-label="Show until" aria-expanded="false" aria-controls="hourMenu">12A</button><div class="time-presets"><button type="button" id="favoriteHours" aria-pressed="false" aria-label="Save current hours" title="Save current hours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.4 3.3 6.7 7.4 1.1-5.35 5.2 1.26 7.3L12 18.25 5.39 21.7l1.26-7.3L1.3 9.2l7.4-1.1Z"/><text id="favoriteNumber" x="12" y="14.8" text-anchor="middle"></text></svg></button><button type="button" data-time-mode="daylight" aria-pressed="false" title="Sunrise to sunset" aria-label="Sunrise to sunset"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button><button type="button" data-time-mode="all" aria-pressed="false" aria-label="Show all 24 hours" title="Show all 24 hours">24h</button></div></div><span class="spacer"></span><div class="density-buttons" aria-label="Days per screen"><button type="button" id="compactDensity" data-density="5" aria-pressed="false" aria-label="5 days; tap for 5 days, hold for 3 days" title="Tap for 5D; hold for 3D">5d</button><button type="button" data-density="7" aria-pressed="true" aria-label="7 days">7d</button><button type="button" id="extendedDensity" data-density-slot="extended" data-density="10" aria-pressed="false" aria-label="10 days; tap for 10 days, hold for 14 days" title="Tap for 10D; hold for 14D">10d</button></div><button id="summaryMode" title="Switch daily statistics between all hours and displayed hours" aria-label="24-hour totals"><span class="total-caption">Total</span><span class="total-range">24h</span></button></div><div id="noBands" hidden>Choose an hourly category above.</div><div id="forecastScrollWrap"><main id="days"><div id="empty"><strong>Getting forecast…</strong><br>Internet access is needed for the live forecast.</div></main><div id="forecastScrollTrack" hidden aria-hidden="true"><div id="forecastScrollThumb"></div></div></div>
 <footer><div class="footgrid"><div></div><div class="timebar"><div class="window"><i id="workMark"></i></div><div class="ticks" id="timeTicks"></div></div><div class="axis-end" id="timeEnd" aria-hidden="true"></div></div></footer></section></div>
 <nav id="pageTabs" aria-label="Weather views"><button id="radarOpen" type="button" aria-label="Open live radar" title="Live radar"><span class="radar-word">Radar</span><svg class="radar-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.3"/><circle cx="12" cy="12" r="5.9"/><path d="M12 12 19.3 19.3"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></button><button id="dailyFocus" type="button" aria-controls="dailyPanel" aria-pressed="true" aria-label="14-day temperature trend"><span class="daily-wide">14d Temp</span><span class="daily-compact">14d Temp</span><span class="daily-icon-label" aria-hidden="true">14d</span><span class="daily-icon" aria-hidden="true"></span></button><button id="hourlyFocus" type="button" aria-controls="hourlyPanel" aria-pressed="false">14d Hourly</button><div class="band-controls" id="hourlyBands" hidden aria-label="Visible weather bands"><button id="allBands" type="button" aria-label="Show all hourly categories">ALL</button><button data-band="temp" aria-pressed="true">Temp</button><button data-band="rain" aria-pressed="true">Prcp</button><button data-band="wind" aria-pressed="true">Wind</button><button data-band="cloud" aria-pressed="true">Sun</button></div></nav>
 <section id="radarPanel" hidden role="region" aria-label="Weather radar">
-<iframe id="radarFrame" title="Live weather radar by Windy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<div id="radarLocationBar"><span id="radarStatus" role="status" aria-live="polite"></span><button id="radarLocationButton" type="button">Center on my location</button></div>
+<div id="radarMapStage"><div id="radarMap" aria-label="Interactive NOAA radar map"></div><div id="radarMapActions"><button id="radarLocationButton" type="button" aria-label="Center on my location" title="Center on my location" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button><button id="radarZoomIn" type="button" aria-label="Zoom in">+</button><button id="radarZoomOut" type="button" aria-label="Zoom out">−</button></div></div>
+<div id="radarPlayback"><div id="radarPlaybackRow"><button id="radarPlay" type="button" aria-label="Play radar animation" aria-pressed="false" disabled>▶</button><div id="radarTimelineWrap"><span id="radarTimestamp" role="status">Loading radar…</span><input id="radarTimeline" type="range" min="0" max="0" value="0" step="1" aria-label="Radar time" disabled></div><button id="radarRetry" type="button" aria-label="Refresh radar" title="Refresh radar">↻</button></div><div id="radarCredit">Radar: <a href="https://radar.weather.gov/" target="_blank" rel="noopener">NOAA / NWS</a> · CONUS reflectivity (dBZ)</div></div>
+<span id="radarStatus" role="status" aria-live="polite" hidden></span>
 <div id="radarConsent" hidden><div class="radar-consent-card" role="group" aria-labelledby="radarConsentTitle"><h2 id="radarConsentTitle">Use GPS location?</h2><p id="radarConsentText">Use your location only when it is within 50 miles of the forecast city. Otherwise, radar centers on the forecast city.</p><div class="radar-consent-actions"><button id="radarNo" type="button">No</button><button id="radarYes" type="button">Yes</button></div></div></div>
 
 </section>
 <section id="animationDiagnostics" hidden role="dialog" aria-modal="true" aria-label="Animation settings"><div class="diag-sheet"><div class="diag-head"><strong>Animation settings</strong><span class="diag-mode" id="diagMode"></span><button id="diagClose" type="button" aria-label="Close diagnostics">✕</button></div><div class="diag-tabs" aria-label="Animation profile"><button type="button" id="diagHourly" aria-pressed="true">Hourly forecast</button><button type="button" id="diagDaily" aria-pressed="false">Daily temperature</button></div><div id="diagReferenceRow"><span id="diagReference" class="diag-note">3D × 5/4 · 5D × 1 · 7D × 6/7 · 10D × 7/10 · 14D × 7/14</span><button id="diagMultiplier" type="button" aria-pressed="true" aria-label="Animation timing multiplier">Multiplier On</button></div><div class="diag-controls"><label><span id="diagDurationTitle">Build time per day</span><output id="diagDurationLabel"></output><input type="range" id="diagDuration" min="50" max="10000" step="25" value="400"></label><label>Curve<select id="diagCurve"><option value="linear">Linear</option><option value="ease-in">Ease in</option><option value="ease-out">Ease out</option><option value="ease-in-out">Ease in/out</option><option value="smooth">Smooth</option><option value="snappy">Snappy</option></select></label><label id="diagGroupControl" hidden><span>Precip / Wind / Sun</span><output id="diagGroupLabel"></output><input type="range" id="diagGroupDuration" min="50" max="1000" step="25" value="1000"></label><div id="diagGroupNote" class="diag-note" hidden>Temperature first, then the other enabled bands together.</div><label><span id="diagDelayTitle">Start next day at</span><output id="diagDelayLabel"></output><input type="range" id="diagDelay" min="0" max="100" step="1" value="35" aria-label="Next day start percentage of build time" aria-describedby="diagGroupNote"></label><div class="diag-mode">Estimated total <output id="diagTotalLabel" style="display:block;font-weight:650;color:var(--text)"></output></div><label><span>Number fade</span><output id="diagFadeLabel"></output><input type="range" id="diagFade" min="0" max="2000" step="25" value="250"></label><label>Numbers appear<select id="diagNumberMode"><option value="per-day">Per day</option><option value="at-end">At end</option></select><span id="diagDailyNumbers" hidden>At end</span></label></div><div id="diagDensityBlock"><div class="diag-note">Preview day count</div><div class="diag-tabs" aria-label="Preview day count"><button type="button" data-diag-density="3">3D</button><button type="button" data-diag-density="5">5D</button><button type="button" data-diag-density="7">7D</button><button type="button" data-diag-density="10">10D</button><button type="button" data-diag-density="14">14D</button></div><div id="diagEstimates" class="diag-note"></div></div><div class="diag-actions"><button id="diagReplay" type="button">▶ Preview</button><button id="diagReset" type="button">Reset</button></div><div id="diagStatus" role="status">Changes save automatically. Preview to test.</div></div></section><div id="diagPreviewShield" hidden><button id="diagReturn" type="button">‹ Animation settings</button></div>
-<div class="dialog" id="dialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WeatherView help"><h2>WeatherView · V2.84</h2><div class="help-content">
+<div class="dialog" id="dialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WeatherView help"><h2>WeatherView · V2.86</h2><div class="help-content">
 <section><h3>Choose a view</h3>
-<p><b>Radar:</b> See recent and current precipitation. Center on your location or reset to the forecast city.</p>
+<p><b>Radar:</b> See recent and current precipitation. Tap the location icon to center on your location or return to the forecast city.</p>
 <p><b>14d Temp:</b> Daily highs and lows.</p>
 <p><b>14d Hourly:</b> Choose the weather you want to see and the hours and days to display.</p></section>
 <section><h3>Read the hourly forecast</h3>
@@ -876,12 +931,12 @@ html[data-theme="light"] #radarLocationButton{background:#bdc5ce;color:#111;}
 <p>Tap categories to show or hide them. Hold one to show it alone.</p>
 <p>Swipe right for more numbers, left for fewer.</p>
 <p>Use Settings to change text size, animations and favorite hours. Pull down from the city header to refresh.</p>
-<p>Forecast: WVcast <span id="wvHelpRevision"></span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Radar: Windy.</p>
+<p>Forecast: WVcast <span id="wvHelpRevision"></span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Radar: NOAA / NWS.</p>
 <div hidden><span id="rainScale"></span></div></section>
 </div><button id="close">Close</button></div></div>
 <div id="hourMenu" role="group" aria-label="Choose hour" hidden></div>
 <div class="dialog" id="wvDialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WVcast equations"><h2>WVcast Logic</h2><div id="wvDetails"></div><button id="wvClose" type="button">Close</button></div></div>
-<div class="dialog" id="settingsDialog" hidden><div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">✕</button></div><div class="settings-body"><div class="settings-main"><section class="compact-section forecast-settings"><h3>Forecast</h3><div class="setting-row"><label for="forecastModel">Forecast model</label><select id="forecastModel" aria-label="Forecast model" title="Choose forecast model"><option value="wvcast">WVcast</option><option value="ifs">IFS</option><option value="aifs">AIFS</option><option value="gfs">GFS</option><option value="aigfs">AIGFS</option></select></div><div class="setting-row"><span>Mathematical revision</span><div class="revision-control"><span id="wvRevisionLabel"></span><button id="wvInfo" type="button" title="WVcast equations" aria-label="WVcast equations">ⓘ</button></div></div></section><section class="compact-section display-settings"><h3>Display</h3><div class="setting-row"><label for="displayTextSize">Display text size</label><select id="displayTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="dataTextSize">Data Text</label><select id="dataTextSize"><option value="small">Condensed</option><option value="medium">Regular</option><option value="large">Comfort</option></select></div><div class="setting-row"><label for="defaultPage">Default view</label><select id="defaultPage"><option value="last">Last used</option><option value="daily">Daily</option><option value="hourly">Hourly</option></select></div><div class="setting-row"><label for="defaultDensity">Default density</label><select id="defaultDensity"><option value="last">Last used</option><option value="3">3D</option><option value="5">5D</option><option value="7">7D</option><option value="10">10D</option><option value="14">14D</option></select></div></section><section class="settings-appearance"><h3>Animation &amp; opacity</h3><div class="setting-row animation-setting-row"><span>Animations</span><button id="animationToggle" type="button" aria-pressed="true">On</button><button id="animationAdjust" type="button">Adjust animations</button></div><div class="setting-row numbers-setting-row"><span>Show hourly numbers</span><button id="dataToggle" type="button" aria-pressed="true" aria-label="Show hourly graph numbers">On</button></div><div class="opacity-setting"><label for="numberOpacityValue">Number opacity</label><div class="opacity-stepper" role="group" aria-label="Number opacity"><button id="numberOpacityMinus" type="button" aria-label="Decrease number opacity">−</button><output id="numberOpacityValue" aria-live="polite">100%</output><button id="numberOpacityPlus" type="button" aria-label="Increase number opacity">+</button></div></div><div class="opacity-setting"><label for="focusDayOpacityValue">Focus day opacity</label><div class="opacity-stepper" role="group" aria-label="Focus day opacity"><button id="focusDayOpacityMinus" type="button" aria-label="Decrease focus day opacity">−</button><output id="focusDayOpacityValue" aria-live="polite">20%</output><button id="focusDayOpacityPlus" type="button" aria-label="Increase focus day opacity">+</button></div></div></section><section class="favorite-settings"><h3>Favorite time periods</h3><div id="favoriteList"></div><div class="favorite-create"><label>From<select id="favoriteCreateStart" aria-label="New favorite start hour"></select></label><label>Until<select id="favoriteCreateEnd" aria-label="New favorite end hour"></select></label><button id="favoriteAdd" type="button">+ Create</button></div><p id="favoriteCreateStatus" role="status"></p><p class="settings-note">Drag or use arrows to reorder. Tap a time to edit.</p></section><section class="settings-actions"><div class="setting-row"><span>How to use</span><button id="info" type="button">Open</button></div><button id="resetSettings" type="button">Reset settings</button></section><div class="settings-version"><span>WeatherView</span><span class="version" aria-label="WeatherView version 2.79">V2.84</span></div></div></div></div></div>
+<div class="dialog" id="settingsDialog" hidden><div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">✕</button></div><div class="settings-body"><div class="settings-main"><section class="compact-section forecast-settings"><h3>Forecast</h3><div class="setting-row"><label for="forecastModel">Forecast model</label><select id="forecastModel" aria-label="Forecast model" title="Choose forecast model"><option value="wvcast">WVcast</option><option value="ifs">IFS</option><option value="aifs">AIFS</option><option value="gfs">GFS</option><option value="aigfs">AIGFS</option></select></div><div class="setting-row"><span>Mathematical revision</span><div class="revision-control"><span id="wvRevisionLabel"></span><button id="wvInfo" type="button" title="WVcast equations" aria-label="WVcast equations">ⓘ</button></div></div></section><section class="compact-section display-settings"><h3>Display</h3><div class="setting-row"><label for="displayTextSize">Display text size</label><select id="displayTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="dataTextSize">Data Text</label><select id="dataTextSize"><option value="small">Condensed</option><option value="medium">Regular</option><option value="large">Comfort</option></select></div><div class="setting-row"><label for="defaultPage">Default view</label><select id="defaultPage"><option value="last">Last used</option><option value="daily">Daily</option><option value="hourly">Hourly</option></select></div><div class="setting-row"><label for="defaultDensity">Default density</label><select id="defaultDensity"><option value="last">Last used</option><option value="3">3D</option><option value="5">5D</option><option value="7">7D</option><option value="10">10D</option><option value="14">14D</option></select></div></section><section class="settings-appearance"><h3>Animation &amp; opacity</h3><div class="setting-row animation-setting-row"><span>Animations</span><button id="animationToggle" type="button" aria-pressed="true">On</button><button id="animationAdjust" type="button">Adjust animations</button></div><div class="setting-row numbers-setting-row"><span>Show hourly numbers</span><button id="dataToggle" type="button" aria-pressed="true" aria-label="Show hourly graph numbers">On</button></div><div class="opacity-setting"><label for="numberOpacityValue">Number opacity</label><div class="opacity-stepper" role="group" aria-label="Number opacity"><button id="numberOpacityMinus" type="button" aria-label="Decrease number opacity">−</button><output id="numberOpacityValue" aria-live="polite">100%</output><button id="numberOpacityPlus" type="button" aria-label="Increase number opacity">+</button></div></div><div class="opacity-setting"><label for="focusDayOpacityValue">Focus day opacity</label><div class="opacity-stepper" role="group" aria-label="Focus day opacity"><button id="focusDayOpacityMinus" type="button" aria-label="Decrease focus day opacity">−</button><output id="focusDayOpacityValue" aria-live="polite">20%</output><button id="focusDayOpacityPlus" type="button" aria-label="Increase focus day opacity">+</button></div></div></section><section class="favorite-settings"><h3>Favorite time periods</h3><div id="favoriteList"></div><div class="favorite-create"><label>From<select id="favoriteCreateStart" aria-label="New favorite start hour"></select></label><label>Until<select id="favoriteCreateEnd" aria-label="New favorite end hour"></select></label><button id="favoriteAdd" type="button">+ Create</button></div><p id="favoriteCreateStatus" role="status"></p><p class="settings-note">Drag or use arrows to reorder. Tap a time to edit.</p></section><section class="settings-actions"><div class="setting-row"><span>How to use</span><button id="info" type="button">Open</button></div><button id="resetSettings" type="button">Reset settings</button></section><div class="settings-version"><span>WeatherView</span><span class="version" aria-label="WeatherView version 2.79">V2.86</span></div></div></div></div></div>
 <div class="dialog" id="replaceFavorite" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="Replace favorite"><h2>Replace a favorite?</h2><p>All three favorites are saved. Choose one to replace with <b id="replacementRange"></b>.</p><div id="replacementList"></div><button id="replacementCancel" type="button">Cancel</button></div></div>
 <script>
 'use strict';
@@ -1653,18 +1708,142 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
 
 // Radar uses GPS only after opening. The bottom navigation remains available.
 (()=>{
- const panel=$('radarPanel'),frame=$('radarFrame'),status=$('radarStatus'),open=$('radarOpen'),nav=$('pageTabs');
+ const panel=$('radarPanel'),status=$('radarStatus'),open=$('radarOpen'),nav=$('pageTabs');
  const consent=$('radarConsent');
  const background=[document.querySelector('header'),$('dashboard')];
- let requestId=0,lastMap='',previousInert=[],phase='ask',detected=null; const locationButton=$('radarLocationButton'),yes=$('radarYes'),no=$('radarNo'),consentTitle=$('radarConsentTitle'),consentText=$('radarConsentText');
- function showMap(lat,lon,force=false){
-  const params=new URLSearchParams({type:'map',location:'coordinates',zoom:'8',overlay:'radar',product:'radar',level:'surface',lat:Number(lat).toFixed(3),lon:Number(lon).toFixed(3)});
-  const url='https://embed.windy.com/embed.html?'+params;
-  if(force||url!==lastMap){lastMap=url;frame.src=url;}
+ let requestId=0,previousInert=[],phase='ask',detected=null,lastGPSCheck=0,lastGPSPoint=null,statusTimer=null; const locationButton=$('radarLocationButton'),yes=$('radarYes'),no=$('radarNo'),consentTitle=$('radarConsentTitle'),consentText=$('radarConsentText');
+ const mapNode=$('radarMap'),stamp=$('radarTimestamp'),slider=$('radarTimeline'),play=$('radarPlay');
+ const service='https://mapservices.weather.noaa.gov/eventdriven/rest/services/radar/radar_base_reflectivity_time/ImageServer';
+ let map=null,mapPromise=null,mapCenter=null,gpsDot=null,frames=[],selected=0,playing=false,playTimer=null,frameSerial=0,frameCache=new Map(),overlay=null,viewport=null,refreshTimer=null,mapGeneration=0,framePending=false,frameLoadedKey='',lastFrameQuery=0,frameQueryPromise=null;
+ function leafletReady(){
+  if(window.L)return Promise.resolve(window.L);
+  if(mapPromise)return mapPromise;
+  mapPromise=new Promise((resolve,reject)=>{
+   const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';css.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';css.crossOrigin='anonymous';document.head.append(css);
+   const js=document.createElement('script');js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';js.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';js.crossOrigin='anonymous';
+   const timeout=setTimeout(()=>{js.remove();reject(Error('Map library timeout'));},12000);
+   js.onload=()=>{clearTimeout(timeout);window.L?resolve(window.L):reject(Error('Map unavailable'));};
+   js.onerror=()=>{clearTimeout(timeout);reject(Error('Map library unavailable'));};document.head.append(js);
+  }).catch(e=>{mapPromise=null;throw e;});return mapPromise;
  }
+ async function ensureMap(lat,lon){
+  const L=await leafletReady();
+  if(!map){
+   map=L.map(mapNode,{zoomControl:false,attributionControl:true,minZoom:3,maxZoom:12,worldCopyJump:true,preferCanvas:true}).setView([lat,lon],8);
+   map.attributionControl.setPrefix(false);
+   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',className:'radar-base-tiles'}).addTo(map);
+   map.createPane('nwsRadarPane');map.getPane('nwsRadarPane').style.zIndex=350;map.getPane('nwsRadarPane').style.pointerEvents='none';
+   map.on('movestart',()=>{stopPlayback();++frameSerial;framePending=false;});
+   map.on('moveend',()=>{if(!panel.hidden)scheduleViewport();});
+   $('radarZoomIn').onclick=()=>map.zoomIn();$('radarZoomOut').onclick=()=>map.zoomOut();
+  }else map.invalidateSize({pan:false});
+  return map;
+ }
+ function scheduleViewport(){clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{if(panel.hidden||!map)return;frameCache.clear();frameLoadedKey='';viewport=null;loadFrames(false);},160);}
+ function boundsForMap(){
+  const b=map.getBounds(),sw=L.CRS.EPSG3857.project(b.getSouthWest()),ne=L.CRS.EPSG3857.project(b.getNorthEast()),size=map.getSize();
+  const ratio=Math.min(1,1100/Math.max(size.x,size.y));
+  return {bounds:b,bbox:[sw.x,sw.y,ne.x,ne.y].map(x=>x.toFixed(2)).join(','),size:Math.max(1,Math.round(size.x*ratio))+','+Math.max(1,Math.round(size.y*ratio))};
+ }
+ function jsonp(url){
+  return new Promise((resolve,reject)=>{
+   const callback='wvRadarJSONP_'+Date.now()+'_'+Math.floor(Math.random()*1e6),script=document.createElement('script');
+   let timer;const clean=()=>{clearTimeout(timer);delete window[callback];script.remove();};
+   window[callback]=value=>{clean();resolve(value);};
+   script.onerror=()=>{clean();reject(Error('Radar data unavailable'));};
+   timer=setTimeout(()=>{clean();reject(Error('Radar request timed out'));},10000);
+   script.src=url+'&callback='+callback;document.head.append(script);
+  });
+ }
+ async function getCatalog(){
+  const params=new URLSearchParams({where:'1=1',outFields:'idp_subset,idp_validtime,objectid',returnGeometry:'false',orderByFields:'idp_validtime DESC',resultRecordCount:'75',f:'json'});
+  const url=service+'/query?'+params,controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
+  let data;
+  try{const res=await fetch(url,{signal:controller.signal,cache:'no-store'});if(!res.ok)throw Error('catalog');data=await res.json();}catch{data=await jsonp(url);}finally{clearTimeout(timeout);}
+  if(data.error||!Array.isArray(data.features))throw Error('Radar catalog unavailable');
+  return data.features.map(f=>f.attributes).filter(f=>f.idp_subset==='CONUS'&&Number.isFinite(f.idp_validtime)&&Number.isFinite(f.objectid)).sort((a,b)=>a.idp_validtime-b.idp_validtime).filter((f,i,a)=>i===0||f.idp_validtime!==a[i-1].idp_validtime).slice(-12).map(f=>({id:f.objectid,time:f.idp_validtime}));
+ }
+ function frameURL(frame,v){
+  const q=new URLSearchParams({bbox:v.bbox,bboxSR:'3857',imageSR:'3857',size:v.size,format:'png32',f:'image',adjustAspectRatio:'false',interpolation:'RSP_NearestNeighbor'});
+  if(frame.id!=null){q.set('mosaicRule',JSON.stringify({mosaicMethod:'esriMosaicLockRaster',lockRasterIds:[frame.id]}));q.set('time',String(frame.time));}
+  else q.set('_',String(Math.floor(Date.now()/300000)));
+  return service+'/exportImage?'+q;
+ }
+ function getImage(url){
+  if(frameCache.has(url))return frameCache.get(url);
+  const promise=new Promise((resolve,reject)=>{
+   const img=new Image();let timer=setTimeout(()=>{img.onload=img.onerror=null;reject(Error('Radar image timed out'));},15000);
+   img.onload=()=>{clearTimeout(timer);resolve(img);};img.onerror=()=>{clearTimeout(timer);reject(Error('Radar image unavailable'));};img.src=url;
+  }).catch(e=>{frameCache.delete(url);throw e;});
+  frameCache.set(url,promise);return promise;
+ }
+ function timestampText(f){
+  if(!f?.time)return 'Latest available · time unavailable';
+  const time=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:forecastCity().tz}).format(f.time);
+  const age=Math.max(0,Math.round((Date.now()-f.time)/60000));
+  return time+' · '+(age===0?'Now':age+'m ago');
+ }
+ function updatePlaybackControls(){
+  slider.max=String(Math.max(0,frames.length-1));slider.value=String(selected);slider.disabled=frames.length<2;
+  play.disabled=frames.length<2;play.setAttribute('aria-pressed',String(playing));play.setAttribute('aria-label',playing?'Pause radar animation':'Play radar animation');play.textContent=playing?'Ⅱ':'▶';
+ }
+ function stopPlayback(){playing=false;clearTimeout(playTimer);playTimer=null;updatePlaybackControls();}
+ async function showFrame(index){
+  if(!map||panel.hidden||!frames.length)return false;
+  const num=Math.max(0,Math.min(index,frames.length-1)),frame=frames[num],v=viewport||(viewport=boundsForMap()),url=frameURL(frame,v),serial=++frameSerial;
+  selected=num;updatePlaybackControls();framePending=true;
+  if(frameLoadedKey===url){framePending=false;stamp.textContent=timestampText(frame);return true;}
+  stamp.textContent='Loading radar…';
+  try{
+   const img=await getImage(url);if(serial!==frameSerial||panel.hidden)return false;
+   if(overlay)overlay.remove();
+   overlay=L.imageOverlay(img,v.bounds,{opacity:.78,pane:'nwsRadarPane',interactive:false,alt:'NOAA weather radar reflectivity'}).addTo(map);
+   frameLoadedKey=url;stamp.textContent=timestampText(frame);return true;
+  }catch{if(serial===frameSerial){stamp.textContent='Radar unavailable · tap retry';stopPlayback();}return false;}
+  finally{if(serial===frameSerial)framePending=false;}
+ }
+ async function loadFrames(force=false){
+  if(!map||panel.hidden)return;
+  const generation=++mapGeneration,wasLatest=selected>=frames.length-1,oldTime=frames[selected]?.time;
+  if(force||!frames.length||Date.now()-lastFrameQuery>=180000){
+   if(!frameQueryPromise)frameQueryPromise=getCatalog().finally(()=>{frameQueryPromise=null;});
+   let next;
+   try{next=await frameQueryPromise;if(!next.length)throw Error('empty');}catch{next=frames.length?frames:[{id:null,time:null}];}
+   if(generation!==mapGeneration||panel.hidden)return;
+   frames=next;lastFrameQuery=Date.now();
+   selected=wasLatest?frames.length-1:Math.max(0,frames.findIndex(f=>f.time===oldTime));if(!Number.isFinite(selected))selected=frames.length-1;
+  }
+  if(generation!==mapGeneration||panel.hidden)return;
+  viewport=boundsForMap();updatePlaybackControls();await showFrame(selected);
+ }
+ function playTick(){
+  if(!playing||panel.hidden)return;
+  const next=selected>=frames.length-1?0:selected+1;
+  showFrame(next).then(ok=>{if(playing&&ok)playTimer=setTimeout(playTick,next===frames.length-1?1000:340);});
+ }
+ play.addEventListener('click',()=>{if(playing){stopPlayback();return;}if(frames.length<2)return;playing=true;updatePlaybackControls();playTick();});
+ let sliderTimer;
+ slider.addEventListener('input',()=>{stopPlayback();clearTimeout(sliderTimer);const value=+slider.value;sliderTimer=setTimeout(()=>showFrame(value),100);});
+ $('radarRetry').addEventListener('click',()=>{if(!map){const c=forecastCity();showMap(c.lat,c.lon,true);return;}stopPlayback();frameCache.clear();frameLoadedKey='';loadFrames(true);});
+ let focusSerial=0;
+ async function showMap(lat,lon,force=false,isGPS=false){
+  const serial=++focusSerial;
+  try{
+   const m=await ensureMap(lat,lon);if(serial!==focusSerial||panel.hidden)return;
+   const changed=!mapCenter||Math.abs(mapCenter.lat-lat)>0.0005||Math.abs(mapCenter.lon-lon)>0.0005;
+   mapCenter={lat,lon};
+   if(force||changed)m.setView([lat,lon],8,{animate:false});else m.invalidateSize({pan:false});
+   if(gpsDot){gpsDot.remove();gpsDot=null;}
+   if(isGPS)gpsDot=L.circleMarker([lat,lon],{radius:6,color:'#fff',weight:2,fillColor:'#168cff',fillOpacity:1,interactive:false}).addTo(m);
+   if(!frames.length||changed||force)scheduleViewport();else{viewport=null;scheduleViewport();}
+  }catch{if(serial===focusSerial&&!panel.hidden)stamp.textContent='Map unavailable · tap retry';}
+ }
+ function suspendMap(){stopPlayback();++focusSerial;++mapGeneration;++frameSerial;clearTimeout(refreshTimer);clearTimeout(sliderTimer);framePending=false;}
+ setInterval(()=>{if(!panel.hidden&&map&&!playing&&!framePending)loadFrames(false);},180000);
  function forecastCity(){return cities[settings.location]||cities.pgh;}
  function centerCity(force=false){const city=forecastCity();showMap(city.lat,city.lon,force);return city.name;}
- function updateLocationButton(){locationButton.textContent=settings.radarUseGPS?'Reset to '+forecastCity().name:'Center on my location';}
+ function setRadarStatus(message,linger=false){clearTimeout(statusTimer);status.textContent=message;status.hidden=!message;if(message&&!linger)statusTimer=setTimeout(()=>{status.hidden=true;},5000);}
+ function updateLocationButton(){const using=settings.radarUseGPS===true,label=using?'Reset to '+forecastCity().name:'Center on my location';locationButton.title=label;locationButton.setAttribute('aria-label',label);locationButton.setAttribute('aria-pressed',String(using));}
  function distanceMiles(lat1,lon1,lat2,lon2){
  const rad=Math.PI/180, dLat=(lat2-lat1)*rad,dLon=(lon2-lon1)*rad;
  const a=Math.sin(dLat/2)**2+Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLon/2)**2;
@@ -1673,7 +1852,7 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
  function showConsent(){
   phase='ask';detected=null;consent.hidden=false;yes.disabled=false;
   consentTitle.textContent='Find my location?';
-  consentText.textContent='Your device location is sent to BigDataCloud for city/ZIP lookup (it uses location and IP data to improve its services), and to Windy if within 50 miles of '+forecastCity().name+'.';
+  consentText.textContent='Your device location is sent to BigDataCloud for city/ZIP lookup (it uses location and IP data to improve its services), and used to center the radar if within 50 miles of '+forecastCity().name+'.';
   no.textContent='Cancel';yes.textContent='Find location';yes.focus({preventScroll:true});
  }
  async function lookupLocation(latitude,longitude){
@@ -1694,8 +1873,8 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
  function centerGPS(review=false){
   const id=++requestId,current=()=>id===requestId&&!panel.hidden;
   if(review){phase='locating';consentTitle.textContent='Finding location…';consentText.textContent='Waiting for your device.';yes.disabled=true;no.textContent='Cancel';}
-  else status.textContent='Finding location…';
-  const fallback=()=>{if(!current())return;centerCity();status.textContent='Location unavailable · '+forecastCity().name;
+  else setRadarStatus('Finding location…',true);
+  const fallback=()=>{if(!current())return;lastGPSCheck=Date.now();lastGPSPoint=null;centerCity();setRadarStatus('Location unavailable · '+forecastCity().name);
    if(review){phase='failed';consentTitle.textContent='Location unavailable';consentText.textContent='Check location permission or use an HTTPS page.';no.textContent='Use '+forecastCity().name;yes.textContent='Retry';yes.disabled=false;}
    updateLocationButton();
   };
@@ -1714,7 +1893,9 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
     consentText.textContent=(place||coords)+'\n'+distance.toFixed(1)+' miles from '+city.name+'\n'+prettyAccuracy(accuracy)+(within?'':'\nOutside 50 miles — radar will use '+city.name+'.');
     yes.textContent='Use location';yes.disabled=!within;no.textContent='Use '+city.name;
    }else{
-    if(within){showMap(latitude,longitude);status.textContent=label;}else{centerCity();status.textContent=label+' · Using '+city.name;}
+    lastGPSCheck=Date.now();
+    if(within){if(!lastGPSPoint||distanceMiles(lastGPSPoint.latitude,lastGPSPoint.longitude,latitude,longitude)>=1){showMap(latitude,longitude,false,true);lastGPSPoint={latitude,longitude};}setRadarStatus(label);}
+    else{lastGPSPoint=null;centerCity();setRadarStatus(label+' · Using '+city.name);}
    }
   },fallback,{enableHighAccuracy:true,timeout:8000,maximumAge:0});}catch{fallback();}
  }
@@ -1726,27 +1907,29 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
   panel.hidden=false;nav.classList.add('radar-active');open.setAttribute('aria-pressed','true');
   $('dailyFocus').setAttribute('aria-pressed','false');$('hourlyFocus').setAttribute('aria-pressed','false');
   sizeRadar();
-  consent.hidden=true;status.textContent='';centerCity();updateLocationButton();
-  if(settings.radarUseGPS===true)centerGPS();
+  consent.hidden=true;setRadarStatus('');locationButton.hidden=false;updateLocationButton();
+  if(map)map.invalidateSize({pan:false});
+  if(settings.radarUseGPS===true){if(!map||Date.now()-lastGPSCheck>=300000)centerGPS();else loadFrames(false);}
+  else if(!map)centerCity();else loadFrames(false);
  }
  function closeRadar(){
   if(panel.hidden)return;
-  ++requestId;panel.hidden=true;consent.hidden=true;lastMap='';frame.removeAttribute('src');
+  ++requestId;suspendMap();panel.hidden=true;consent.hidden=true;locationButton.hidden=true;setRadarStatus('');
   nav.classList.remove('radar-active');open.setAttribute('aria-pressed','false');
   background.forEach((el,i)=>el.inert=previousInert[i]);
   bandOptions();
  }
  open.setAttribute('aria-controls','radarPanel');open.setAttribute('aria-pressed','false');
  open.addEventListener('click',openRadar);
- function resetLocation(){++requestId;detected=null;consent.hidden=true;settings.radarUseGPS=false;settings.radarLookupConsent=false;save();status.textContent='';centerCity(true);updateLocationButton();}
+ function resetLocation(){++requestId;detected=null;consent.hidden=true;settings.radarUseGPS=false;settings.radarLookupConsent=false;save();lastGPSCheck=0;lastGPSPoint=null;setRadarStatus('');centerCity(true);updateLocationButton();}
  locationButton.addEventListener('click',()=>{if(settings.radarUseGPS)resetLocation();else showConsent();});
- no.addEventListener('click',()=>{++requestId;consent.hidden=true;detected=null;status.textContent='';centerCity();updateLocationButton();locationButton.focus({preventScroll:true});});
+ no.addEventListener('click',()=>{++requestId;consent.hidden=true;detected=null;setRadarStatus('');centerCity();updateLocationButton();locationButton.focus({preventScroll:true});});
  yes.addEventListener('click',()=>{
   if(consent.hidden)return;
   if(phase==='ask'||phase==='failed'){centerGPS(true);return;}
   if(phase==='review'&&detected?.within){
    settings.radarUseGPS=true;settings.radarLookupConsent=true;save();
-   showMap(detected.latitude,detected.longitude,true);status.textContent=detected.label;
+   showMap(detected.latitude,detected.longitude,true,true);lastGPSCheck=Date.now();lastGPSPoint={latitude:detected.latitude,longitude:detected.longitude};setRadarStatus(detected.label);
    detected=null;consent.hidden=true;updateLocationButton();locationButton.focus({preventScroll:true});
   }
  });

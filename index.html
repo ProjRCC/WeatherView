@@ -103,10 +103,10 @@ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}header{fle
 #hourlyPanel.sparse-labels .day:not(.expanded) .rain .num{font-size:clamp(7px,calc((100cqw - 100px) / var(--hour-count,24) * .83),11px);}
 #hourlyPanel.sparse-labels .day .cell:has(.num:not([hidden]),.extra:not([hidden])){overflow:visible;z-index:1;}
 #hourlyPanel.sparse-labels .day .cell:first-child:has(.num:not([hidden])){justify-content:flex-start;padding-left:1px;}
-/* V2.32: centered landscape canvas and settings share a 12:8 (3:2) width-to-height ratio. */
+/* V2.54: centered landscape canvas and settings share a 12:8 (3:2) width-to-height ratio. */
 :root{--app-width:100vw;}
 @media (orientation:landscape) and (min-width:700px){
- html{background:#0c0f12;--app-width:min(100vw,150dvh);}
+ :root{background:#0c0f12;--app-width:min(100vw,150dvh);}
  body{width:var(--app-width);margin-inline:auto;}
 }
 @media (orientation:landscape) and (min-width:900px) and (hover:hover) and (pointer:fine){
@@ -350,9 +350,18 @@ html[data-theme="light"] #hourlyPanel{--day-divider:#bcc3ca;}
 /* V1.64: center time labels between the hairlines and mark six-hour anchors. */
 #hourlyPanel #days{border-top:1px solid var(--day-divider);}
 #hourlyPanel .day-time-axis span,#hourlyPanel footer .ticks span{top:50%!important;transform:translate(-50%,-50%);}
-#hourlyPanel .day-time-axis span:first-child,#hourlyPanel footer .ticks span:first-child{transform:translateY(-50%);}
-#hourlyPanel .day-time-axis span:last-child,#hourlyPanel footer .ticks span:last-child{transform:translate(-100%,-50%);}
-#hourlyPanel .day-time-axis span.major-hour,#hourlyPanel footer .ticks span.major-hour{font-weight:700;}
+/* Time labels are centered on their actual hourly cells; fitting insets the edges. */
+#hourlyPanel .day-time-axis span,#hourlyPanel footer .ticks span{font-weight:400;}
+/* V2.54: hour digits and period markers have independent anchors. End time lives beneath totals. */
+#hourlyPanel .ticks [data-axis-part="number"]{font-weight:700;}
+#hourlyPanel .ticks [data-axis-part="period"]{font-weight:400;}
+#hourlyPanel .axis-end{display:flex;align-items:center;justify-content:flex-start;padding-left:2px;min-width:0;white-space:nowrap;font-size:clamp(7px,2cqw,10px);line-height:1;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none;}
+#hourlyPanel .axis-end b{font-weight:700;}
+#hourlyPanel .axis-end i{font-style:normal;font-weight:400;}
+#hourlyPanel .day>.axis-end{grid-column:3;grid-row:2;height:14px;}
+#hourlyPanel:is([data-density="10"],[data-density="14"]) .day>.axis-end{display:none;}
+#hourlyPanel footer .axis-end{height:12px;}
+
 
 /* V1.66: phase-specific summary ink; borderless selector area. */
 #hourlyPanel{--rain-ink:#b7d9ff;--trace-ink:#c5a9f4;--forecast-frame:#3b444e;}
@@ -707,8 +716,16 @@ html[data-theme="light"] #hourlyPanel #days>.day:nth-of-type(even)>.date{backgro
 
 /* V2.29 — uniform data labels fitted to the actual hour spacing. */
 #hourlyPanel[data-data-text-size] .band .cell:has(.num:not([hidden]),.extra:not([hidden])){overflow:visible;z-index:2;}
-#hourlyPanel[data-data-text-size] .band .num{position:absolute;left:var(--label-x,50%);top:50%;transform:translate(-50%,-50%);}
-#hourlyPanel[data-data-text-size] .band .extra{left:var(--label-x,50%);transform:translateX(-50%);}
+#hourlyPanel[data-data-text-size] .band .num{position:absolute;left:var(--label-x,50%);top:calc(50% + var(--label-y,0px));transform:translate(-50%,-50%);}
+#hourlyPanel[data-data-text-size] .band .extra{left:var(--label-x,50%);transform:translate(-50%,var(--label-y,0px));}
+/* Keep cell backgrounds under every label: only the text is raised. */
+#hourlyPanel[data-data-text-size] .band{isolation:isolate;}
+#hourlyPanel[data-data-text-size] .band .cell{z-index:auto!important;}
+#hourlyPanel[data-data-text-size] .band .cell[data-end-reading]{overflow:visible;}
+#hourlyPanel[data-data-text-size] .band .cell>.bar{z-index:0;}
+#hourlyPanel[data-data-text-size] .band .cell>:is(.num,.extra){z-index:2;}
+#hourlyPanel[data-data-text-size] .band .cell[data-end-reading]>:is(.num,.extra){z-index:3;}
+
 /* V2.29 — Large daily scale endpoints are centered over their temperature positions. */
 :root:is([data-display-text-size="large"],[data-display-text-size="xlarge"]) #dailyPanel #dailyTicks span{transform:translateX(-50%);}
 /* V2.29 — compact, synchronized animation switch beside the update time. */
@@ -720,19 +737,21 @@ html[data-theme="light"] #headerAnimationToggle[aria-pressed="true"]{background:
 #headerAnimationToggle .animation-slash{stroke:currentColor;stroke-width:2;stroke-linecap:round;}
 #headerAnimationToggle:focus-visible{outline:2px solid var(--muted);outline-offset:-2px;}
 .header-details #updated{max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+/* Single-finger horizontal data-size swipe; preserve vertical pan and pinch zoom. */
+#days,#dailyList{touch-action:pan-y pinch-zoom;}
 </style></head><body><div id="pullRefreshHint" role="status" hidden></div>
 <header><div class="top"><div id="cityGroup"><span id="cityLabel">Pittsburgh</span></div><input type="hidden" id="location" value="pgh"><div class="updated header-details"><span id="updated">14-day outlook</span></div><button id="headerAnimationToggle" type="button" aria-label="Animations" aria-pressed="true" title="Turn animations off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/><path class="animation-slash" d="M4 3L21 21"/></svg></button><button id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">Light</button><button id="settingsOpen" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.5 3 2 .9 2.5-1.5 2.8 2.8-1.5 2.5.9 2 3 .5v4l-3 .5-.9 2 1.5 2.5-2.8 2.8-2.5-1.5-2 .9-.5 3h-4l-.5-3-2-.9-2.5 1.5-2.8-2.8 1.5-2.5-.9-2-3-.5v-4l3-.5.9-2-1.5-2.5 2.8-2.8 2.5 1.5 2-.9z" transform="translate(2 0) scale(.83)"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="scale" id="temperatureScale"><div class="caption">°F</div><div class="scale-inner"><div class="gradient"></div><div class="ticks" id="tempTicks"></div></div><div class="caption">SUMMARY</div></div><div id="status" role="status"></div></header>
 <nav id="pageTabs" aria-label="Forecast pages"><button id="dailyFocus" type="button" aria-controls="dailyPanel" aria-pressed="true"><span class="daily-wide">14d Temp Trend</span><span class="daily-compact">14d<br>Temp</span></button><button id="hourlyFocus" type="button" aria-controls="hourlyPanel" aria-pressed="false">14d Hourly Forecast</button><div class="band-controls" id="hourlyBands" hidden aria-label="Visible weather bands"><button id="allBands" type="button" aria-label="Show all hourly categories">ALL</button><button data-band="temp" aria-pressed="true">Temp</button><button data-band="rain" aria-pressed="true">Prcp</button><button data-band="wind" aria-pressed="true">Wind</button><button data-band="cloud" aria-pressed="true">Sun</button></div><button id="dataToggle" type="button" aria-pressed="true" aria-label="Show hourly graph numbers" title="Show or hide hourly graph numbers">#</button></nav><div id="dashboard" class="daily-only"><aside id="dailyPanel" aria-label="Daily temperature ranges"><div class="daily-scale"><div class="ticks" id="dailyTicks"></div></div><div class="daily-list" id="dailyList"></div></aside><section id="hourlyPanel" aria-label="Hourly forecast" hidden><div class="controls"><div class="time-controls"><button type="button" class="hour-choice" id="start" aria-label="Show from" aria-expanded="false" aria-controls="hourMenu">12A</button><span class="hour-dash" aria-hidden="true">–</span><button type="button" class="hour-choice" id="end" aria-label="Show until" aria-expanded="false" aria-controls="hourMenu">12A</button><div class="time-presets"><button type="button" id="favoriteHours" aria-pressed="false" aria-label="Save current hours" title="Save current hours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.4 3.3 6.7 7.4 1.1-5.35 5.2 1.26 7.3L12 18.25 5.39 21.7l1.26-7.3L1.3 9.2l7.4-1.1Z"/><text id="favoriteNumber" x="12" y="14.8" text-anchor="middle"></text></svg></button><button type="button" data-time-mode="daylight" aria-pressed="false" title="Sunrise to sunset" aria-label="Sunrise to sunset"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button><button type="button" data-time-mode="all" aria-pressed="false" aria-label="Show all 24 hours" title="Show all 24 hours">24h</button></div></div><span class="spacer"></span><div class="density-buttons" aria-label="Days per screen"><button type="button" id="compactDensity" data-density="5" aria-pressed="false" aria-label="5 days; tap for 5 days, hold for 3 days" title="Tap for 5D; hold for 3D">5d</button><button type="button" data-density="7" aria-pressed="true" aria-label="7 days">7d</button><button type="button" id="extendedDensity" data-density-slot="extended" data-density="10" aria-pressed="false" aria-label="10 days; tap for 10 days, hold for 14 days" title="Tap for 10D; hold for 14D">10d</button></div><button id="summaryMode" title="Switch daily statistics between all hours and displayed hours" aria-label="24-hour totals"><span class="total-caption">Total</span><span class="total-range">24h</span></button></div><div id="noBands" hidden>Choose an hourly category above.</div><main id="days"><div id="empty"><strong>Getting forecast…</strong><br>Internet access is needed for the live forecast.</div></main>
-<footer><div class="footgrid"><div></div><div class="timebar"><div class="window"><i id="workMark"></i></div><div class="ticks" id="timeTicks"></div></div><div aria-hidden="true"></div></div></footer></section></div>
+<footer><div class="footgrid"><div></div><div class="timebar"><div class="window"><i id="workMark"></i></div><div class="ticks" id="timeTicks"></div></div><div class="axis-end" id="timeEnd" aria-hidden="true"></div></div></footer></section></div>
 <section id="animationDiagnostics" hidden role="dialog" aria-modal="true" aria-label="Animation settings"><div class="diag-sheet"><div class="diag-head"><strong>Animation settings</strong><span class="diag-mode" id="diagMode"></span><button id="diagClose" type="button" aria-label="Close diagnostics">✕</button></div><div class="diag-tabs" aria-label="Animation profile"><button type="button" id="diagHourly" aria-pressed="true">Hourly forecast</button><button type="button" id="diagDaily" aria-pressed="false">Daily temperature</button></div><div id="diagReferenceRow"><span id="diagReference" class="diag-note">3D × 5/4 · 5D × 1 · 7D × 6/7 · 10D × 7/10 · 14D × 7/14</span><button id="diagMultiplier" type="button" aria-pressed="true" aria-label="Animation timing multiplier">Multiplier On</button></div><div class="diag-controls"><label><span id="diagDurationTitle">Build time per day</span><output id="diagDurationLabel"></output><input type="range" id="diagDuration" min="50" max="10000" step="25" value="400"></label><label>Curve<select id="diagCurve"><option value="linear">Linear</option><option value="ease-in">Ease in</option><option value="ease-out">Ease out</option><option value="ease-in-out">Ease in/out</option><option value="smooth">Smooth</option><option value="snappy">Snappy</option></select></label><label id="diagGroupControl" hidden><span>Precip / Wind / Sun</span><output id="diagGroupLabel"></output><input type="range" id="diagGroupDuration" min="50" max="1000" step="25" value="1000"></label><div id="diagGroupNote" class="diag-note" hidden>Temperature first, then the other enabled bands together.</div><label><span id="diagDelayTitle">Start next day at</span><output id="diagDelayLabel"></output><input type="range" id="diagDelay" min="0" max="100" step="1" value="35" aria-label="Next day start percentage of build time" aria-describedby="diagGroupNote"></label><div class="diag-mode">Estimated total <output id="diagTotalLabel" style="display:block;font-weight:650;color:var(--text)"></output></div><label><span>Number fade</span><output id="diagFadeLabel"></output><input type="range" id="diagFade" min="0" max="2000" step="25" value="250"></label><label>Numbers appear<select id="diagNumberMode"><option value="per-day">Per day</option><option value="at-end">At end</option></select><span id="diagDailyNumbers" hidden>At end</span></label></div><div id="diagDensityBlock"><div class="diag-note">Preview day count</div><div class="diag-tabs" aria-label="Preview day count"><button type="button" data-diag-density="3">3D</button><button type="button" data-diag-density="5">5D</button><button type="button" data-diag-density="7">7D</button><button type="button" data-diag-density="10">10D</button><button type="button" data-diag-density="14">14D</button></div><div id="diagEstimates" class="diag-note"></div></div><div class="diag-actions"><button id="diagReplay" type="button">▶ Preview</button><button id="diagReset" type="button">Reset</button></div><div id="diagStatus" role="status">Changes save automatically. Preview to test.</div></div></section><div id="diagPreviewShield" hidden><button id="diagReturn" type="button">‹ Animation settings</button></div>
-<div class="dialog" id="dialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WeatherView help"><h2>WeatherView · V2.32</h2><div class="help-content">
-<section><h3>Forecast views</h3><p><b>Daily temperature:</b> 14 days of low–high ranges, with an adaptive temperature scale, consistent colors and faint interior 10°F guides across the forecast range.</p><p><b>Hourly forecast:</b> Choose 5, 7 or 10 days (hold 5D for 3D or hold 10D for 14D; tap again for 5D or 10D), tap a category to add or remove it, hold a category to show it alone, tap ALL to restore all four, tap Daily temp to return to the daily forecast, or tap a day to expand it; adjust Display text size and Data text size independently in Settings. Scroll for more days. In 3-, 5- and 7-day layouts, time labels appear below each day; in 10- and 14-day layouts, a single axis appears at the bottom. All axes follow the selected hours.</p><p><b>Show:</b> Select custom hours or tap ☀ for sunrise–sunset, rounded outward across 14 days. Tap 24 to show the full day. Tap the star to cycle saved favorites. Hold an empty star to save the current range to the next available number; when all three are occupied, choose a replacement. Shift+Enter also saves. Create a favorite directly in Settings by choosing From and Until, or edit, delete and reorder existing favorites. Animations can be switched off in Settings. They play on load and changes to the forecast window; adding a band animates only that band. Use Settings → Adjust animations to adjust per-day build time, next-day start percentage, curve and number fade independently. Tap # to show or hide hourly graph values; totals, daily highs and lows, dates and axes remain visible. Hourly numbers can appear per day or together at the end; Daily numbers always appear at the end. Profile changes save automatically. Past hours are dimmed. WVcast retains the last saved forecast for completed hours, shown with muted colors and gray values; these are forecasts, not observations, except for the December 12, 2026 temperature and wind backfill from the supplied Weather Underground screenshots. That one-day backfill is display-only, applies only after each hour has elapsed, and is not independently station-verified. Unsaved elapsed hours show a dash. Hourly totals always exclude completed hours today, even in the 24-hour window. Shown additionally restricts totals to the displayed time range. The Daily temp page still uses calendar-day highs and lows.</p></section>
+<div class="dialog" id="dialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WeatherView help"><h2>WeatherView · V2.54</h2><div class="help-content">
+<section><h3>Forecast views</h3><p><b>Daily temperature:</b> 14 days of low–high ranges, with an adaptive temperature scale, consistent colors and faint interior 10°F guides across the forecast range.</p><p><b>Hourly forecast:</b> Choose 5, 7 or 10 days (hold 5D for 3D or hold 10D for 14D; tap again for 5D or 10D), tap a category to add or remove it, hold a category to show it alone, tap ALL to restore all four, tap Daily temp to return to the daily forecast, or tap a day to expand it; adjust Display text size and Data text size independently in Settings. Swipe left/right on the graph for smaller/larger data text, or use Shift + scroll on desktop. Scroll vertically for more days. In 3-, 5- and 7-day layouts, time labels appear below each day; in 10- and 14-day layouts, a single axis appears at the bottom. All axes follow the selected hours.</p><p><b>Show:</b> Select custom hours or tap ☀ for sunrise–sunset, rounded outward across 14 days. Tap 24 to show the full day. Tap the star to cycle saved favorites. Hold an empty star to save the current range to the next available number; when all three are occupied, choose a replacement. Shift+Enter also saves. Create a favorite directly in Settings by choosing From and Until, or edit, delete and reorder existing favorites. Animations can be switched off in Settings. They play on load and changes to the forecast window; adding a band animates only that band. Use Settings → Adjust animations to adjust per-day build time, next-day start percentage, curve and number fade independently. Tap # to show or hide hourly graph values; totals, daily highs and lows, dates and axes remain visible. Hourly numbers can appear per day or together at the end; Daily numbers always appear at the end. Profile changes save automatically. Past hours are dimmed. WVcast retains the last saved forecast for completed hours, shown with muted colors and gray values; these are forecasts, not observations, except for the December 12, 2026 temperature and wind backfill from the supplied Weather Underground screenshots. That one-day backfill is display-only, applies only after each hour has elapsed, and is not independently station-verified. Unsaved elapsed hours show a dash. Hourly totals always exclude completed hours today, even in the 24-hour window. Shown additionally restricts totals to the displayed time range. The Daily temp page still uses calendar-day highs and lows.</p></section>
 <section><h3>Reading the graph</h3><p><b>Temp:</b> Hourly °F; right column shows low/high.</p><p><b>Precip:</b> Height = chance; shade = amount relative to the 14-day hourly maximum. Blue = rain, gray/white = snow, purple = mixed. Right column = Trace for positive snowfall below 0.50″, with the rain amount before /Trace when rain rounds to at least 0.01″ (e.g. .3/Trace, with blue rain and purple Trace text); numeric snowfall total at 0.50″ or above; otherwise rainfall total. S denotes snow. Expand the day or inspect the total for the calculated snow amount. Water-equivalent fallback is unchanged when phase data is unavailable.</p><p><b>Wind:</b> mph; darker gray = lighter wind, lighter gray = stronger wind (0–35 mph scale). Right column = average wind, followed by /max gust only when gust data is available.</p><p><b>Sun:</b> Clear-sky percentage, not measured sunshine. Yellow = clear, gray = overcast. Right column = average.</p><p>● = 100%; blank = 0% or unavailable data; missing cells retain their unavailable-data shading. Totals switch between all 24 hours and shown hours. On today’s row, both 24-hour and Shown totals exclude completed hours; the current hour is included. Empty totals indicate no remaining shown hours or missing data.</p><p><b>Maximum hourly amounts:</b> <span id="rainScale">Not yet available</span> (color reference, not totals).</p></section>
 <section><h3>Settings &amp; data</h3><p>Pittsburgh, Pennsylvania; times are Eastern local time. The Light/Dark button in the top bar switches appearance without changing weather palettes. Settings are saved in your browser. Forecasts refresh automatically; pull down at the top on a phone to reload the page.</p><p>Select WVcast (live mathematical blend, revision <span id="wvHelpRevision"></span>), IFS or AIFS (European conventional or AI), or GFS or AIGFS (American conventional or AI) in Settings. Tap ⓘ next to the mathematical revision for WVcast equations and their source timestamp. WVcast uses only published official weights; experimental corrections are not applied. All use <a href="https://open-meteo.com/en/docs/ecmwf-api" target="_blank" rel="noopener">Open-Meteo</a>. Both AI models use native six-hour steps interpolated to hourly values. Probabilities, where provided, may come from conventional IFS or GEFS ensembles rather than the selected deterministic model. AIGFS may lack precipitation phase, probability or gust data. Missing values are left blank; WE denotes total liquid-water-equivalent precipitation when rain and snow cannot be separated. Snowfall is a model estimate, not a guaranteed accumulation. Caches are separate by city and model. Refreshes hourly while open; cached data may be shown offline. Forecasts, including past hours, are modeled estimates; later days are less reliable. Snowfall may be estimated and longer-range hours interpolated.</p><p><b>Experimental calibration R3 (Pittsburgh IFS only):</b> Raw ECMWF rainfall (×1.0); nonzero precipitation chance +3 percentage points (max 100%). Temperature and snow unchanged. Rain multiplier removed Dec 9 after forecast changes; probability adjustment remains experimental. AIFS, GFS and AIGFS forecasts are unadjusted.</p></section>
 </div><button id="close">Close</button></div></div>
 <div id="hourMenu" role="group" aria-label="Choose hour" hidden></div>
 <div class="dialog" id="wvDialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WVcast equations"><h2>WVcast Logic</h2><div id="wvDetails"></div><button id="wvClose" type="button">Close</button></div></div>
-<div class="dialog" id="settingsDialog" hidden><div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">✕</button></div><div class="settings-body"><div class="settings-main"><section class="compact-section forecast-settings"><h3>Forecast</h3><div class="setting-row"><label for="forecastModel">Forecast model</label><select id="forecastModel" aria-label="Forecast model" title="Choose forecast model"><option value="wvcast">WVcast</option><option value="ifs">IFS</option><option value="aifs">AIFS</option><option value="gfs">GFS</option><option value="aigfs">AIGFS</option></select></div><div class="setting-row"><span>Mathematical revision</span><div class="revision-control"><span id="wvRevisionLabel"></span><button id="wvInfo" type="button" title="WVcast equations" aria-label="WVcast equations">ⓘ</button></div></div></section><section class="compact-section display-settings"><h3>Display</h3><div class="setting-row"><label for="displayTextSize">Display text size</label><select id="displayTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="dataTextSize">Data text size</label><select id="dataTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></div><div class="setting-row"><label for="defaultPage">Default view</label><select id="defaultPage"><option value="last">Last used</option><option value="daily">Daily</option><option value="hourly">Hourly</option></select></div><div class="setting-row"><label for="defaultDensity">Default density</label><select id="defaultDensity"><option value="last">Last used</option><option value="3">3D</option><option value="5">5D</option><option value="7">7D</option><option value="10">10D</option><option value="14">14D</option></select></div></section><section class="settings-appearance"><h3>Animation &amp; opacity</h3><div class="setting-row animation-setting-row"><span>Animations</span><button id="animationToggle" type="button" aria-pressed="true">On</button><button id="animationAdjust" type="button">Adjust animations</button></div><div class="opacity-setting"><label for="numberOpacityValue">Number opacity</label><div class="opacity-stepper" role="group" aria-label="Number opacity"><button id="numberOpacityMinus" type="button" aria-label="Decrease number opacity">−</button><output id="numberOpacityValue" aria-live="polite">100%</output><button id="numberOpacityPlus" type="button" aria-label="Increase number opacity">+</button></div></div><div class="opacity-setting"><label for="focusDayOpacityValue">Focus day opacity</label><div class="opacity-stepper" role="group" aria-label="Focus day opacity"><button id="focusDayOpacityMinus" type="button" aria-label="Decrease focus day opacity">−</button><output id="focusDayOpacityValue" aria-live="polite">20%</output><button id="focusDayOpacityPlus" type="button" aria-label="Increase focus day opacity">+</button></div></div></section><section class="favorite-settings"><h3>Favorite time periods</h3><div id="favoriteList"></div><div class="favorite-create"><label>From<select id="favoriteCreateStart" aria-label="New favorite start hour"></select></label><label>Until<select id="favoriteCreateEnd" aria-label="New favorite end hour"></select></label><button id="favoriteAdd" type="button">+ Create</button></div><p id="favoriteCreateStatus" role="status"></p><p class="settings-note">Drag or use arrows to reorder. Tap a time to edit.</p></section><section class="settings-actions"><div class="setting-row"><span>Forecast legend</span><button id="info" type="button">Open</button></div><button id="resetSettings" type="button">Reset settings</button></section><div class="settings-version"><span>WeatherView</span><span class="version" aria-label="WeatherView version 2.30">V2.32</span></div></div></div></div></div>
+<div class="dialog" id="settingsDialog" hidden><div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">✕</button></div><div class="settings-body"><div class="settings-main"><section class="compact-section forecast-settings"><h3>Forecast</h3><div class="setting-row"><label for="forecastModel">Forecast model</label><select id="forecastModel" aria-label="Forecast model" title="Choose forecast model"><option value="wvcast">WVcast</option><option value="ifs">IFS</option><option value="aifs">AIFS</option><option value="gfs">GFS</option><option value="aigfs">AIGFS</option></select></div><div class="setting-row"><span>Mathematical revision</span><div class="revision-control"><span id="wvRevisionLabel"></span><button id="wvInfo" type="button" title="WVcast equations" aria-label="WVcast equations">ⓘ</button></div></div></section><section class="compact-section display-settings"><h3>Display</h3><div class="setting-row"><label for="displayTextSize">Display text size</label><select id="displayTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="dataTextSize">Data text size</label><select id="dataTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></div><div class="setting-row"><label for="defaultPage">Default view</label><select id="defaultPage"><option value="last">Last used</option><option value="daily">Daily</option><option value="hourly">Hourly</option></select></div><div class="setting-row"><label for="defaultDensity">Default density</label><select id="defaultDensity"><option value="last">Last used</option><option value="3">3D</option><option value="5">5D</option><option value="7">7D</option><option value="10">10D</option><option value="14">14D</option></select></div></section><section class="settings-appearance"><h3>Animation &amp; opacity</h3><div class="setting-row animation-setting-row"><span>Animations</span><button id="animationToggle" type="button" aria-pressed="true">On</button><button id="animationAdjust" type="button">Adjust animations</button></div><div class="opacity-setting"><label for="numberOpacityValue">Number opacity</label><div class="opacity-stepper" role="group" aria-label="Number opacity"><button id="numberOpacityMinus" type="button" aria-label="Decrease number opacity">−</button><output id="numberOpacityValue" aria-live="polite">100%</output><button id="numberOpacityPlus" type="button" aria-label="Increase number opacity">+</button></div></div><div class="opacity-setting"><label for="focusDayOpacityValue">Focus day opacity</label><div class="opacity-stepper" role="group" aria-label="Focus day opacity"><button id="focusDayOpacityMinus" type="button" aria-label="Decrease focus day opacity">−</button><output id="focusDayOpacityValue" aria-live="polite">20%</output><button id="focusDayOpacityPlus" type="button" aria-label="Increase focus day opacity">+</button></div></div></section><section class="favorite-settings"><h3>Favorite time periods</h3><div id="favoriteList"></div><div class="favorite-create"><label>From<select id="favoriteCreateStart" aria-label="New favorite start hour"></select></label><label>Until<select id="favoriteCreateEnd" aria-label="New favorite end hour"></select></label><button id="favoriteAdd" type="button">+ Create</button></div><p id="favoriteCreateStatus" role="status"></p><p class="settings-note">Drag or use arrows to reorder. Tap a time to edit.</p></section><section class="settings-actions"><div class="setting-row"><span>Forecast legend</span><button id="info" type="button">Open</button></div><button id="resetSettings" type="button">Reset settings</button></section><div class="settings-version"><span>WeatherView</span><span class="version" aria-label="WeatherView version 2.54">V2.54</span></div></div></div></div></div>
 <div class="dialog" id="replaceFavorite" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="Replace favorite"><h2>Replace a favorite?</h2><p>All three favorites are saved. Choose one to replace with <b id="replacementRange"></b>.</p><div id="replacementList"></div><button id="replacementCancel" type="button">Cancel</button></div></div>
 <script>
 'use strict';
@@ -800,7 +819,28 @@ let hourMenuKey=null;
 function closeHourMenu(restoreFocus=false){const key=hourMenuKey;hourMenuKey=null;$('hourMenu').hidden=true;for(const id of ['start','end'])$(id).setAttribute('aria-expanded','false');if(restoreFocus&&key)$(key).focus({preventScroll:true});}
 function openHourMenu(key){if(hourMenuKey===key){closeHourMenu(true);return;}closeHourMenu();hourMenuKey=key;const menu=$('hourMenu'),trigger=$(key);menu.replaceChildren();menu.setAttribute('aria-label',key==='start'?'Choose start hour':'Choose end hour');for(let h=key==='start'?0:1;h<=(key==='start'?23:24);h++){const b=document.createElement('button');b.type='button';b.textContent=timeLabel(h);b.disabled=key==='start'?h>=settings.end:h<=settings.start;b.setAttribute('aria-pressed',String(h===settings[key]));b.addEventListener('click',()=>{settings[key]=h;settings.customStart=settings.start;settings.customEnd=settings.end;settings.timeMode='custom';settings.workOnly=!(settings.start===0&&settings.end===24);closeHourMenu(true);save();options();renderSelection();});menu.append(b);}trigger.setAttribute('aria-expanded','true');menu.hidden=false;const r=trigger.getBoundingClientRect(),viewport=window.visualViewport,topEdge=viewport?.offsetTop||0,bottomEdge=topEdge+(viewport?.height||window.innerHeight),below=Math.max(0,bottomEdge-r.bottom-8),above=Math.max(0,r.top-topEdge-8),down=below>=above;menu.style.maxHeight=(down?below:above)+'px';menu.style.left=Math.max(4,Math.min(r.left,window.innerWidth-menu.offsetWidth-4))+'px';menu.style.top=(down?r.bottom+4:r.top-menu.offsetHeight-4)+'px';const selected=menu.querySelector('[aria-pressed=true]');if(selected){menu.scrollTop=selected.offsetTop-(menu.clientHeight-selected.offsetHeight)/2;selected.focus({preventScroll:true});}}
 document.addEventListener('pointerdown',e=>{if(hourMenuKey&&!e.target.closest('#hourMenu,#start,#end'))closeHourMenu();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hourMenuKey){e.preventDefault();closeHourMenu(true);}else if(hourMenuKey&&['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const list=[...$('hourMenu').querySelectorAll('button:not(:disabled)')],i=list.indexOf(document.activeElement);list[Math.max(0,Math.min(list.length-1,i+(e.key==='ArrowDown'?1:-1)))]?.focus();}});window.addEventListener('resize',()=>closeHourMenu());
-function renderTimeTicks(){const start=settings.start,end=settings.end,n=end-start,step=n<=12?1:n<=18?2:3;const v=[start];for(let h=start+step;h<end;h+=step)v.push(h);if(end-v.at(-1)<step&&v.length>1)v.pop();v.push(end);ticks($('timeTicks'),v,start,end,timeLabel);Array.from($('timeTicks').children).forEach((el,i)=>el.classList.toggle('major-hour',v[i]%6===0));}
+// Shared cadence: graph labels at 1/2/3 hours; the time axis never exceeds one label per two hours.
+function graphLabelStep(mode,count){return Math.max(1,Math.min(count,mode==='small'?1:mode==='medium'?2:3));}
+function timelineMarks(start,end,mode){
+ const count=end-start,step=Math.max(2,graphLabelStep(mode,count)),marks=[];
+ for(let h=start;h<end;h+=step){
+  const offset=h-start,following=Math.min(step-1,end-h-1);
+  marks.push({hour:h,part:'number',offset:offset+.5,text:String(h%12||12)});
+  if(following>0)marks.push({hour:h,part:'period',offset:offset+1+following/2,text:h%24<12?'A':'P'});
+ }
+ return {step,marks};
+}
+function endTimeMarkup(h){return '<b>'+String(h%12||12)+'</b>';}
+function renderTimeTicks(){
+ const start=settings.start,end=settings.end,{step,marks}=timelineMarks(start,end,settings.dataTextSize);
+ const axis=$('timeTicks'),key=start+':'+end+':'+step;
+ if(axis.dataset.cadence===key)return;
+ axis.innerHTML=marks.map(m=>`<span data-hour="${m.hour}" data-axis-part="${m.part}" data-position="${m.offset}" style="left:${m.offset/(end-start)*100}%">${m.text}</span>`).join('');
+ $('timeEnd').innerHTML=endTimeMarkup(end);
+ axis.dataset.cadence=key;
+ for(const dayAxis of $('days').querySelectorAll('.day-time-axis'))dayAxis.innerHTML=axis.innerHTML;
+ for(const dayEnd of $('days').querySelectorAll('.axis-end'))dayEnd.innerHTML=endTimeMarkup(end);
+}
 function ticks(el,vals,lo,hi,label){el.innerHTML=vals.map(v=>`<span style="left:${(v-lo)/(hi-lo)*100}%">${label(v)}</span>`).join('');}
 // Pittsburgh-only experimental Weather Underground agreement calibration, revision 3.
 // Original Dec 7 benchmark: 82 paired rain samples (WU 0.18 in / ECMWF ~0.5614 in),
@@ -874,7 +914,7 @@ function getWVDays(r){if((r.revision!==WV.mathematical_revision&&!(r.publishedSn
  applyWUBackfill(map,now);
  return [...map];}
 function wvEquation(spec){return Object.entries(spec.weights).filter(([,w])=>w>0).map(([m,w])=>Object.keys(spec.weights).length===1?m:m+' '+Number((100*w).toFixed(1))+'%').join(' + ');}
-function wvDetails(){const t=WV.daily_equations,groups=[];for(let d=1;d<=14;d++){const spec=t[d].temp_f,label=wvEquation(spec),last=groups.at(-1);if(last&&last.label===label)last.end=d;else groups.push({start:d,end:d,label});}const stamp=new Intl.DateTimeFormat('en-US',{timeZone:cityTZ(),month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date(WV.generated_utc));$('wvDetails').innerHTML=`<p><b>${WV.mathematical_revision}</b> · ${stamp} ET<br>Source snapshot #${WV.source_snapshot}</p><p class="sub">Live data use the official WV-013 equations. Offline fallback is the genuine published slot 42 WV-013 snapshot. Lead days are rolling 24-hour periods from the refresh, not calendar dates.</p><h3>TEMP</h3><table>${groups.map(g=>`<tr><td>${g.start===g.end?'Day '+g.start:'Days '+g.start+'–'+g.end}</td><td>${g.label}</td></tr>`).join('')}</table><p class="sub">Eligible temperature and wind lead days use 50% WU agreement / 50% actual regional station accuracy (IEM, validated against NWS). For ineligible lead days, existing WU-based selection and fallback apply. Official bias adjustment: 0°F. Experimental day-one correction ${t[1].temp_f.bias.shadow_additive.toFixed(2)}°F is not applied.</p><h3>PRECIP</h3><table><tr><td>Rain / snow / amount</td><td>${wvEquation(t[1].rain_in)}</td></tr><tr><td>Probability</td><td>IFS ensemble</td></tr></table><p class="sub">Precipitation remains unchanged pending comparable hourly accumulation evidence. Wind direction follows the selected wind-speed weights; cloud cover uses the published WV-013 weights.</p><p class="sub">WeatherView V2.32</p>`;}
+function wvDetails(){const t=WV.daily_equations,groups=[];for(let d=1;d<=14;d++){const spec=t[d].temp_f,label=wvEquation(spec),last=groups.at(-1);if(last&&last.label===label)last.end=d;else groups.push({start:d,end:d,label});}const stamp=new Intl.DateTimeFormat('en-US',{timeZone:cityTZ(),month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date(WV.generated_utc));$('wvDetails').innerHTML=`<p><b>${WV.mathematical_revision}</b> · ${stamp} ET<br>Source snapshot #${WV.source_snapshot}</p><p class="sub">Live data use the official WV-013 equations. Offline fallback is the genuine published slot 42 WV-013 snapshot. Lead days are rolling 24-hour periods from the refresh, not calendar dates.</p><h3>TEMP</h3><table>${groups.map(g=>`<tr><td>${g.start===g.end?'Day '+g.start:'Days '+g.start+'–'+g.end}</td><td>${g.label}</td></tr>`).join('')}</table><p class="sub">Eligible temperature and wind lead days use 50% WU agreement / 50% actual regional station accuracy (IEM, validated against NWS). For ineligible lead days, existing WU-based selection and fallback apply. Official bias adjustment: 0°F. Experimental day-one correction ${t[1].temp_f.bias.shadow_additive.toFixed(2)}°F is not applied.</p><h3>PRECIP</h3><table><tr><td>Rain / snow / amount</td><td>${wvEquation(t[1].rain_in)}</td></tr><tr><td>Probability</td><td>IFS ensemble</td></tr></table><p class="sub">Precipitation remains unchanged pending comparable hourly accumulation evidence. Wind direction follows the selected wind-speed weights; cloud cover uses the published WV-013 weights.</p><p class="sub">WeatherView V2.54</p>`;}
 $('wvInfo').onclick=()=>{wvDetails();$('wvDialog').hidden=false;};$('wvClose').onclick=()=>$('wvDialog').hidden=true;$('wvDialog').onclick=e=>{if(e.target===$('wvDialog'))$('wvDialog').hidden=true;};
 
 function getDays(r){if(r.wvcast===true)return getWVDays(r);const H=r.hourly;if(!H||!Array.isArray(H.time))throw Error('Forecast has no hourly data');const today=clock().date, map=new Map();const get=(f,i)=>valid(H[f]?.[i])?H[f][i]:null;const snowUnit=r.hourly_units?.snowfall||'inch';const snowFactor=snowUnit.toLowerCase().includes('cm')?1/2.54:1;
@@ -904,7 +944,7 @@ if(band==='rain'){const ty=type(a),bc=precipColor(a,rmax,smax);bg=[27,32,38];lab
 html+=`<div class="${cls}${missing?' missing':''}" style="--cell-fill:${css(bg)};background:${css(bg)};" title="${title}${past&&settings.model==='wvcast'?(a.wuBackfill&&(band==='temp'||band==='wind')?' · WU screenshot history, Dec 12 (display only)': ' · Last saved forecast (not observed)'):''}">${bar}${show&&!missing&&label?`<span class="num"><span class="forecast-label-text">${label}</span></span>`:''}${show&&extra?`<span class="extra"><span class="forecast-label-text">${extra}</span></span>`:''}</div>`;}html+='</div>';}
 const snowShown=valid(s)&&s>0;const traceSnow=snowShown&&s<0.5;const snowExact=valid(s)?(s>0&&s<0.000001?'less than 0.000001″':s.toFixed(6).replace(/(\.\d*?[1-9])0+$/,'$1').replace(/\.0+$/,'')+'″'):'–';const weOnly=['aigfs','wvcast'].includes(settings.model)&&subset.length>0&&subset.some(a=>valid(a.we)&&(!valid(a.r)||!valid(a.s)));const weSum=sum(values('we'));const mixedTrace=traceSnow&&valid(r)&&Number(r.toFixed(2))>0;const compactRain=valid(r)?r.toFixed(2).replace(/0+$/,'').replace(/\.$/,'').replace(/^0\./,'.'):'';const totalText=weOnly?(valid(weSum)?(values('we').length<subset.length?'~':'')+inches(weSum)+' WE':'–'):!subset.length?'–':snowShown?(traceSnow?(mixedTrace?(partialR?'~':'')+compactRain+'/'+(partialS?'~':'')+'Trace':(partialS?'~':'')+'Trace'):(partialS?'~':'')+inches(s)+' S'):(valid(r)?(partialR?'~':'')+inches(r):'–');const totalMarkup=!weOnly&&traceSnow&&subset.length?(mixedTrace?`<span class="rain-amount">${partialR?'~':''}${compactRain}</span><span class="precip-slash">/</span><span class="trace-amount">${partialS?'~':''}Trace</span>`:`<span class="trace-amount">${partialS?'~':''}Trace</span>`):totalText==='–'?'':totalText;const precipTitle=`${weOnly?'Water equivalent: '+inches(weSum)+'; ':''}Rain: ${valid(r)?(partialR?'~':'')+inches(r):'–'}; snow: ${valid(s)?(partialS?'~':'')+(traceSnow?snowExact:inches(s)):'–'}`;html+=`</div><div class="summary"${today?' title="Remaining hours only (completed hours excluded)"':''}>`;
 const summaries={temp:`<div><span class="summary-value">${valid(slo)&&valid(shi)?num(slo)+'°/'+num(shi)+'°':''}</span><span class="detail">Low / high</span></div>`,rain:`<div class="total ${!weOnly&&mixedTrace?'mixed':snowShown?'snow':''}" title="${precipTitle}"><span class="summary-value">${totalMarkup}</span><span class="detail">${weOnly?'Water equiv.':traceSnow?(partialS?'~':'')+snowExact+' S':snowShown?'Total snow':'Total precip'}</span></div>`,wind:`<div><span class="summary-value">${windSummary(wi,gu)}</span><span class="detail">${valid(wi)&&valid(gu)?'Avg / gust':valid(wi)?'Avg':valid(gu)?'Max gust':''}</span></div>`,cloud:`<div><span class="summary-value">${valid(cl)?num(100-cl)+'%':''}</span><span class="detail">Avg clear sky</span></div>`};
-for(const band of visible)html+=summaries[band];html+='</div>';html+=`<div class="ticks day-time-axis" aria-hidden="true">${$('timeTicks').innerHTML}</div>`;day.innerHTML=html;day.addEventListener('click',()=>toggle(date));day.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(date);}});fragment.append(day);}
+for(const band of visible)html+=summaries[band];html+='</div>';html+=`<div class="ticks day-time-axis" aria-hidden="true">${$('timeTicks').innerHTML}</div><div class="axis-end" aria-hidden="true">${endTimeMarkup(settings.end)}</div>`;day.innerHTML=html;day.addEventListener('click',()=>toggle(date));day.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(date);}});fragment.append(day);}
 $('days').replaceChildren(fragment);if(active)document.querySelector(`[data-date="${active}"]`)?.focus({preventScroll:true});$('days').scrollTop=oldScroll;lastClock=now.date+'T'+now.hour;fitLabels();if(diagDraft)syncDiagnostics();playStartupForecast();}
 // V2.04: animation profiles are separate from normal settings; diagnostic changes save automatically.
 const animationCurves=Object.freeze({linear:'linear','ease-in':'ease-in','ease-out':'ease-out','ease-in-out':'ease-in-out',smooth:'cubic-bezier(.25,.1,.25,1)',snappy:'cubic-bezier(.2,.7,.2,1)'});
@@ -1083,6 +1123,38 @@ $('forecastModel').addEventListener('change',e=>{if(loading||!Object.hasOwn(mode
 // Measure actual glyphs before reducing labels or their cadence. All forecast cells remain intact.
 const measureContext=document.createElement('canvas').getContext('2d');
 function labelWidth(el,size){const st=getComputedStyle(el);measureContext.font=`${st.fontStyle} ${st.fontWeight} ${size}px ${st.fontFamily}`;return measureContext.measureText(el.textContent).width+Math.max(0,parseFloat(st.letterSpacing)||0)*el.textContent.length;}
+// Measure the browser's actual inline baseline and the painted glyph bounds.
+ // Align ink centers, rather than assuming line-box centers match across sizes.
+ const inkBaselineCache=new Map(),inkOffsetCache=new Map();
+ let inkProbe=null,inkMarker=null;
+ function labelInkOffset(el,size){
+  const st=getComputedStyle(el),font=`${st.fontStyle} ${st.fontWeight} ${size}px ${st.fontFamily}`;
+  const key=font+'|'+el.textContent;
+  if(inkOffsetCache.has(key))return inkOffsetCache.get(key);
+  if(!inkProbe){
+   inkProbe=document.createElement('span');
+   inkProbe.style.cssText='position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none;display:block;white-space:nowrap;margin:0;padding:0;border:0;font-variant-numeric:tabular-nums;';
+   inkMarker=document.createElement('span');
+   inkMarker.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline;margin:0;padding:0;border:0;';
+   inkProbe.append(document.createTextNode('88'),inkMarker);
+   document.body.append(inkProbe);
+  }
+  let baseline=inkBaselineCache.get(font);
+  if(baseline===undefined){
+   inkProbe.style.font=font;inkProbe.style.lineHeight='1';
+   const box=inkProbe.getBoundingClientRect(),marker=inkMarker.getBoundingClientRect();
+   baseline=marker.top-box.top-box.height/2;
+   inkBaselineCache.set(font,baseline);
+  }
+  measureContext.font=font;
+  const m=measureContext.measureText(el.textContent);
+  const offset=[m.actualBoundingBoxAscent,m.actualBoundingBoxDescent].every(Number.isFinite)?baseline+(m.actualBoundingBoxDescent-m.actualBoundingBoxAscent)/2:0;
+  if(inkOffsetCache.size>5000)inkOffsetCache.clear();
+  inkOffsetCache.set(key,offset);return offset;
+ }
+ function centerGraphInk(el,regular,size,extra){
+  return -labelInkOffset(el,size)-(extra?(regular-size)/2:0);
+ }
 function fitText(el,desired,inlineSpace,crossSpace){if(!el.textContent||inlineSpace<=0||crossSpace<=0)return;const w=labelWidth(el,desired);const size=Math.max(.5,Math.floor(Math.min(desired,crossSpace,w>0?desired*inlineSpace/w:desired)*10)/10);el.style.fontSize=size+'px';}
 // A shared font per view prevents sparse/single-digit precipitation from growing independently.
 function fitSummaries(){
@@ -1109,7 +1181,9 @@ function fitSummaries(){
  }
 }
 // Calculate width limits using actual hour anchors, then apply the same font across all bands.
-function makeLabelFitter(cells,selector,step,width,metricCache){
+// Supplemental last-hour readings need an independently readable size.
+const MIN_ENDPOINT_FONT=10;
+function makeLabelFitter(cells,selector,step,width,metricCache,endpointGap=1.5){
  const visible=[];
  for(let i=0;i<cells.length;i+=step){
   const el=cells[i].querySelector(selector);if(!el||!el.textContent)continue;
@@ -1119,15 +1193,30 @@ function makeLabelFitter(cells,selector,step,width,metricCache){
  }
  if(!visible.length)return null;
  const total=cells.length*width,margin=1.5,gap=2.5;
+ // Reserve a readable compact endpoint whenever regular sampling omits the final hour.
+ const endLabel=step>1&&(cells.length-1)%step!==0?cells.at(-1).querySelector(selector):null;
+ const endRatio=endLabel?.textContent?Math.max(.01,labelWidth(endLabel,100)/100):0;
+ // Reserve a minimum only for an off-cadence supplemental reading.
+ // An on-cadence final hour is already a normal label in visible.
+ // In three-hour mode, the endpoint may occupy the unused trailing hours.
+ // Two-hour mode retains its single-column endpoint behavior.
+ const endSpan=step===3?((cells.length-1)%step||step):1;
+ const endCapacity=endRatio?Math.max(0,(width*endSpan-3)/Math.max(1.12,endRatio)):0;
+ const reserveEnd=endRatio&&endCapacity>=MIN_ENDPOINT_FONT;
+ const endpointFloor=Math.max(MIN_ENDPOINT_FONT,endCapacity*.75);
  function layout(size,apply=false){
+  const endCenter=total-width/2;
+  const endHalf=reserveEnd?Math.min(size,endpointFloor,endCapacity)*endRatio/2:0;
+  const endLeft=step===3?Math.min(endCenter-endHalf,total-margin-2*endHalf):endCenter-endHalf;
+  const rightLimit=reserveEnd?endLeft-endpointGap:total-margin;
   let right=-Infinity;
   for(const {el,i,ratio} of visible){
    const half=size*ratio/2;
    if(2*half+2*margin>total)return false;
-   const anchor=(i+.5)*width,center=Math.max(margin+half,Math.min(total-margin-half,anchor));
-   if(center-half<right+gap-1e-6)return false;
+   const anchor=(i+.5)*width,center=step===1&&i===cells.length-1?anchor:Math.max(margin+half,Math.min(total-margin-half,anchor));
+   if(center-half<Math.max(margin,right+gap)-1e-6||center+half>rightLimit+1e-6)return false;
    right=center+half;
-   if(apply)el.style.setProperty('--label-x',(center-i*width)+'px');
+   if(apply)el.style.setProperty('--label-x',step===1&&i===cells.length-1?'50%':(center-i*width)+'px');
   }
   return true;
  }
@@ -1141,54 +1230,150 @@ function makeLabelFitter(cells,selector,step,width,metricCache){
   const ratio=Math.max(minimumRatio,...visible.map(v=>v.ratio));
   return Math.max(.5,Math.min(height,(width-3)/ratio));
  }
- return {layout,maxFont,columnMaxFont};
+ function rightEdge(size){
+  let right=0;
+  for(const {i,ratio} of visible){
+   const half=size*ratio/2,anchor=(i+.5)*width,center=step===1&&i===cells.length-1?anchor:Math.max(margin+half,Math.min(total-margin-half,anchor));
+   right=Math.max(right,center+half);
+  }
+  return right;
+ }
+ return {layout,maxFont,columnMaxFont,rightEdge};
 }
 function fitGraphNumbers(panel,mode,count){
  const rows=[...panel.querySelectorAll('.band')].map(band=>({band,cells:[...band.children],height:band.clientHeight,focused:band.closest('.day').classList.contains('expanded')})).filter(r=>r.cells.length&&r.height>0&&r.band.clientWidth>0);
  if(!rows.length)return;
  for(const r of rows)r.width=r.band.clientWidth/r.cells.length;
  const metricCache=new Map();
- // V2.30: Large uses two-hour labels through 12h, three-hour labels above 12h.
- let step=mode==='small'?1:mode==='medium'?(count<=12?1:2):(mode==='large'&&count>12?3:2);
- step=Math.max(1,Math.min(step,count));
+ // Small uses hourly labels, Medium two-hour labels, Large three-hour labels.
+ const step=graphLabelStep(mode,count);
+ // For sparse modes, fit ordinary labels to the interval between their
+ // actual centers, reserving readable space for the supplemental last hour.
+ const endpointGap=1.5;
  for(const focused of [false,true]){
   const group=rows.filter(r=>r.focused===focused);
   if(!group.length)continue;
   for(const r of group){
-   r.main=makeLabelFitter(r.cells,'.num',step,r.width,metricCache);
-   r.extra=makeLabelFitter(r.cells,'.extra',step,r.width,metricCache);
+   r.main=makeLabelFitter(r.cells,'.num',step,r.width,metricCache,endpointGap);
+   r.extra=makeLabelFitter(r.cells,'.extra',step,r.width,metricCache,endpointGap);
   }
   const limits=group.filter(r=>r.main).map(r=>r.main.maxFont(Math.max(.5,r.extra?(r.height-8)*.55:r.height-4)));
   const safe=limits.length?Math.min(...limits):8;
   const width=Math.min(...group.map(r=>r.width));
-  const target={small:8,medium:Math.max(14,width*step*.37),large:step===3?Math.max(16,width*1.4):Infinity}[mode]||14;
-  const fraction={small:1,medium:.85,large:1}[mode]||1;
-  let requested=Math.min(target,safe*fraction);
-  if(mode==='small'||(count<24&&mode==='medium')){
-   // Small keeps every hour; use almost the full width with room for the outline.
+  // Medium and Large share an identical sizing formula, based on cadence.
+  const target=mode==='small'?8:Math.max(16,width*step*.52);
+  let requested=Math.min(target,safe);
+  if(mode==='small'){
+   // Single-hour modes use the whole cell, with room for the outline.
    const oneHourLimits=group.map(r=>{
-    const fitter=mode==='small'?r.main:makeLabelFitter(r.cells,'.num',1,r.width,metricCache);
+    const fitter=r.main;
     const h=Math.max(.5,r.extra?(r.height-8)*.55:r.height-4);
     return fitter?Math.min(fitter.columnMaxFont(h),fitter.maxFont(h)):Infinity;
    }).filter(Number.isFinite);
    const oneHourSafe=oneHourLimits.length?Math.min(...oneHourLimits):8;
    const smallFit=Math.max(Math.min(8,oneHourSafe),oneHourSafe*.90);
-   requested=mode==='small'?Math.min(safe,smallFit):Math.min(safe,Math.max(requested,smallFit*1.08));
+   requested=Math.min(safe,smallFit);
   }
   const font=Math.max(.5,Math.floor(requested*10)/10);
   const extraLimits=group.filter(r=>r.extra).map(r=>{
    const h=Math.max(.5,(r.height-font)/2-4);
    return mode==='small'?Math.min(r.extra.maxFont(h),r.extra.columnMaxFont(h)):r.extra.maxFont(h);
   });
-  const extraTarget=mode==='small'?font*.8:mode==='medium'?Math.max(11,font*.8):font;
+  const extraTarget=mode==='small'?font*.8:font;
   const extraFont=Math.max(.5,Math.floor(Math.min(extraTarget,...extraLimits)*10)/10);
   for(const r of group){
    r.band.dataset.labelStep=String(step);
    r.band.style.setProperty('--label-font',font+'px');
    r.band.style.setProperty('--extra-font',extraFont+'px');
    r.main?.layout(font,true);r.extra?.layout(extraFont,true);
-   r.cells.forEach((cell,i)=>{for(const label of cell.querySelectorAll('.num,.extra'))label.hidden=i%step!==0;});
+   r.cells.forEach((cell,i)=>{for(const label of cell.querySelectorAll('.num,.extra')){
+    label.style.removeProperty('--label-font');label.style.removeProperty('--extra-font');label.style.removeProperty('--label-y');
+    label.hidden=i%step!==0;
+   }});
+   // Preserve regular anchors. Show supplemental endpoints only at readable size.
+   // Keep the natural last-hour center when possible; three-hour labels may
+   // extend left into otherwise unused space rather than clipping at the edge.
+   const last=r.cells.length-1;
+   r.cells[last].setAttribute('data-end-reading','');
+   if(step>1&&last%step!==0){
+    for(const [selector,fitter,regularFont,variable] of [['.num',r.main,font,'--label-font'],['.extra',r.extra,extraFont,'--extra-font']]){
+     const el=r.cells[last].querySelector(selector);
+     if(!el||!el.textContent)continue;
+     const ratio=Math.max(.01,labelWidth(el,100)/100),edge=r.cells.length*r.width;
+     const left=Math.max(1.5,(fitter?.rightEdge(regularFont)||0)+endpointGap),right=edge-1.5;
+     const anchor=(last+.5)*r.width;
+     const span=step===3?(last%step||step):1;
+     const available=Math.max(.5,step===3?Math.min(right-left,r.width*span-3):2*Math.min(anchor-left,right-anchor));
+     const compact=Math.max(.5,Math.floor((Math.min(regularFont,available/ratio)+1e-6)*10)/10);
+     const readableColumn=(r.width*span-3)/Math.max(1.12,ratio)>=MIN_ENDPOINT_FONT;
+     el.hidden=!readableColumn||compact<MIN_ENDPOINT_FONT;
+     if(!el.hidden){
+      el.style.setProperty(variable,compact+'px');
+      const half=compact*ratio/2;
+      const center=step===3?Math.max(left+half,Math.min(anchor,right-half)):anchor;
+      el.style.setProperty('--label-x',step===3?(center-last*r.width)+'px':'50%');
+     }
+    }
+   }
+   // Every number shares the same physical vertical center, including reduced endpoints.
+   for(const cell of r.cells)for(const el of cell.querySelectorAll('.num:not([hidden]),.extra:not([hidden])')){
+    const extra=el.classList.contains('extra'),regular=extra?extraFont:font;
+    const size=parseFloat(el.style.getPropertyValue(extra?'--extra-font':'--label-font'))||regular;
+    el.style.setProperty('--label-y',centerGraphInk(el,regular,size,extra)+'px');
+   }
   }
+ }
+}
+// Keep number and A/P positions independent. Fit the endpoint in the totals column,
+ // never at the expense of the last hourly label.
+function fitTimelineAxis(axis,scale){
+ const width=axis.clientWidth,height=axis.clientHeight,ticks=[...axis.children];
+ if(!width||!height||!ticks.length)return;
+ const entries=ticks.map(el=>{
+  el.hidden=false;el.style.fontSize='';
+  return {el,part:el.dataset.axisPart,anchor:+el.dataset.position/(settings.end-settings.start)*width,ratio:labelWidth(el,100)/100,desired:parseFloat(getComputedStyle(el).fontSize)*scale};
+ });
+ const preferred=Math.max(.5,Math.min(height-2,...entries.map(e=>e.desired)));
+ const bounds=(entry,size)=>{
+  const half=size*entry.ratio/2,inset=1,center=Math.max(inset+half,Math.min(width-inset-half,entry.anchor));
+  return {left:center-half,right:center+half,center};
+ };
+ function fits(active,size){
+  let right=-Infinity;
+  for(const entry of active){
+   const b=bounds(entry,size);
+   if(b.right>width-1+.001||b.left<right+1)return false;
+   right=b.right;
+  }
+  return true;
+ }
+ function maxFont(active){
+  if(fits(active,preferred))return preferred;
+  let lo=0,hi=preferred;
+  for(let i=0;i<14;i++){const mid=(lo+hi)/2;if(fits(active,mid))lo=mid;else hi=mid;}
+  return lo;
+ }
+ let active=entries,size=maxFont(active);
+ if(size<preferred*.8){
+  // Preserve midnight/noon letters and all hour digits before optional A/P.
+  active=entries.filter(e=>e.part==='number'||+e.el.dataset.hour%12===0);
+  size=maxFont(active);
+  for(const e of entries.filter(e=>!active.includes(e))){
+   const next=[...active,e].sort((a,b)=>a.anchor-b.anchor);
+   if(fits(next,size))active=next;
+  }
+ }
+ size=Math.max(.5,Math.floor(size*10)/10);
+ for(const entry of entries){
+  entry.el.hidden=!active.includes(entry);
+  entry.el.style.fontSize=size+'px';
+  entry.el.style.left=(bounds(entry,size).center/width*100)+'%';
+ }
+ const end=axis.closest('.day,.footgrid')?.querySelector('.axis-end');
+ if(end&&end.clientWidth){
+  end.style.fontSize='';
+  const ratio=[...end.children].reduce((sum,el)=>sum+labelWidth(el,100)/100,0);
+  end.style.fontSize=Math.max(.5,Math.min(size,(end.clientWidth-2)/Math.max(.01,ratio)))+'px';
  }
 }
 function fitLabels(){const mode=settings.dataTextSize,displayMode=settings.displayTextSize;document.documentElement.dataset.displayTextSize=displayMode;document.documentElement.dataset.dataTextSize=mode;const panel=$('hourlyPanel');panel.dataset.dataTextSize=mode;const scale={small:.82,medium:1,large:1.22,xlarge:1.48}[displayMode]||1;
@@ -1216,7 +1401,8 @@ if(panel.hidden)return;
 for(const el of panel.querySelectorAll('.day .date')){el.style.fontSize='';const base=parseFloat(getComputedStyle(el).fontSize);fitText(el,base*scale,el.clientHeight-2,el.clientWidth-2);}
 const count=settings.end-settings.start;
 fitGraphNumbers(panel,mode,count);
-for(const axis of panel.querySelectorAll('.day-time-axis,footer .ticks')){if(!axis.clientHeight||!axis.clientWidth)continue;const ticks=[...axis.children];for(const el of ticks){el.style.fontSize='';const base=parseFloat(getComputedStyle(el).fontSize);const i=ticks.indexOf(el),x=parseFloat(el.style.left)*axis.clientWidth/100;const prev=i>0?parseFloat(ticks[i-1].style.left)*axis.clientWidth/100:null;const next=i<ticks.length-1?parseFloat(ticks[i+1].style.left)*axis.clientWidth/100:null;const spacing=Math.min(prev===null?Infinity:x-prev,next===null?Infinity:next-x);fitText(el,base*scale,spacing*(i===0||i===ticks.length-1?.65:.85),axis.clientHeight-2);}}
+renderTimeTicks();
+for(const axis of panel.querySelectorAll('.day-time-axis,footer .ticks'))fitTimelineAxis(axis,scale);
 fitSummaries();}
 const dataSizes=['small','medium','large'];
 function setDataSize(size){if(!dataSizes.includes(size)||settings.dataTextSize===size)return;settings.dataTextSize=size;$('dataTextSize').value=size;save();fitDays();}
@@ -1298,7 +1484,7 @@ document.addEventListener('selectstart',e=>e.preventDefault());
 document.addEventListener('contextmenu',e=>e.preventDefault());
 // Pull from the top of a forecast page to reload the whole document, not just data.
 (()=>{
- const hint=$('pullRefreshHint'), threshold=85; let gesture=null,multi=null,suppressClickUntil=0;
+ const hint=$('pullRefreshHint'), threshold=85; let gesture=null,multi=null,singleSwipe=null,suppressClickUntil=0;
  const unobstructed=()=>(window.visualViewport?.scale||1)<1.05 && $('dialog').hidden && $('wvDialog').hidden && $('settingsDialog').hidden && $('replaceFavorite').hidden && $('animationDiagnostics').hidden && !diagPreviewState;
  const eligible=()=>matchMedia('(pointer:coarse) and (orientation:portrait)').matches && unobstructed();
  const graph=()=>panelMode==='hourly'?$('days'):$('dailyList');
@@ -1323,14 +1509,26 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
  },{passive:false});
  function reset(){gesture=null;hint.hidden=true;}
  function clearMulti(){multi=null;suppressClickUntil=performance.now()+400;}
+ function clearSingle(){if(singleSwipe?.active)suppressClickUntil=performance.now()+400;singleSwipe=null;}
+ function changeSwipeSize(dx){
+  if(singleSwipe.done||Math.abs(dx)<42)return;
+  singleSwipe.done=true;
+  const index=dataSizes.indexOf(settings.dataTextSize);
+  setDataSize(dataSizes[clamp(index+(dx>0?1:-1),0,dataSizes.length-1)]);
+ }
  document.addEventListener('click',e=>{if(performance.now()<suppressClickUntil&&graph().contains(e.target)){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});
  document.addEventListener('touchstart',e=>{
-  reset();
+  reset();clearSingle();
   if(multi){multi.done=true;cancelTouch(e);return;}
   if(e.touches.length===1)suppressClickUntil=0;
   if(e.touches.length===2&&unobstructed()&&Array.from(e.touches).every(t=>graph().contains(t.target)&&!t.target.closest('button,select,input,a,textarea'))){
    multi={points:Array.from(e.touches,t=>({id:t.identifier,x:t.clientX,y:t.clientY})),done:false};
    cancelTouch(e);return;
+  }
+  // Start away from the viewport edges so iOS back/forward gestures stay native.
+  if(e.touches.length===1&&unobstructed()&&graph().contains(e.target)&&!e.target.closest('button,select,input,a,textarea')){
+   const t=e.touches[0];
+   if(t.clientX>24&&t.clientX<window.innerWidth-24)singleSwipe={id:t.identifier,x:t.clientX,y:t.clientY,active:false,done:false};
   }
   if(!eligible()||e.touches.length!==1||e.target.closest('button,select,input,a,textarea'))return;
   const pane=panelMode==='hourly'?$('days'):$('dailyList');
@@ -1353,6 +1551,18 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
    }
    return;
   }
+  if(singleSwipe){
+   const t=e.touches[0];
+   if(e.touches.length!==1||t.identifier!==singleSwipe.id||!unobstructed()){clearSingle();}
+   else{
+    const dx=t.clientX-singleSwipe.x,dy=t.clientY-singleSwipe.y,ax=Math.abs(dx),ay=Math.abs(dy);
+    if(!singleSwipe.active){
+     if(ax>=12&&ax>ay*1.4){singleSwipe.active=true;reset();}
+     else if(ay>=10&&ay>=ax){singleSwipe=null;}
+    }
+    if(singleSwipe?.active){cancelTouch(e);changeSwipeSize(dx);return;}
+   }
+  }
   if(!gesture)return;if(e.touches.length!==1||!eligible()){reset();return;}
   const t=e.touches[0],dx=t.clientX-gesture.x,dy=t.clientY-gesture.y;
   if(!gesture.active){if(dy<-6||Math.abs(dx)>Math.max(12,dy)){reset();return;}if(dy<7)return;gesture.active=true;}
@@ -1361,10 +1571,16 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
  },{passive:false});
  document.addEventListener('touchend',e=>{
   if(multi){cancelTouch(e);multi.done=true;if(!e.touches.length)clearMulti();return;}
+  if(singleSwipe?.active){
+   const t=Array.from(e.changedTouches).find(t=>t.identifier===singleSwipe.id);
+   if(t)changeSwipeSize(t.clientX-singleSwipe.x);
+   cancelTouch(e);clearSingle();reset();return;
+  }
+  clearSingle();
   if(!gesture)return;const reload=gesture.active&&gesture.distance>=threshold&&eligible()&&e.touches.length===0;reset();
   if(reload){hint.textContent='Reloading WeatherView…';hint.hidden=false;location.reload();}
  },{passive:false});
- document.addEventListener('touchcancel',e=>{reset();if(multi){multi.done=true;if(!e.touches.length)clearMulti();}},{passive:true});
- window.addEventListener('orientationchange',()=>{reset();if(multi)clearMulti();});
+ document.addEventListener('touchcancel',e=>{reset();clearSingle();if(multi){multi.done=true;if(!e.touches.length)clearMulti();}},{passive:true});
+ window.addEventListener('orientationchange',()=>{reset();clearSingle();if(multi)clearMulti();});
 })();
 </script></body></html>

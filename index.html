@@ -824,7 +824,7 @@ html[data-theme="light"] #radarConsent #radarYes{background:#bdc5ce;color:#111;}
 #pageTabs.hourly-active:not(.radar-active) #dailyFocus .daily-icon{width:18px;height:18px;flex:none;}
 /* All three full-width view tabs share identical display typography. */
 :root #pageTabs:is(.radar-active,:not(.hourly-active)) :is(#radarOpen,#dailyFocus,#hourlyFocus){font-size:calc(13px * var(--settings-scale,1))!important;font-weight:650;line-height:1.1;}
-/* V2.86: flat navigation with a whitespace-only separation between views and categories. */
+/* V3.04: flat navigation with a whitespace-only separation between views and categories. */
 #pageTabs.hourly-active:not(.radar-active){grid-template-columns:minmax(0,.8fr) minmax(0,1fr) clamp(5px,1.4vw,12px) minmax(0,.8fr) repeat(4,minmax(0,1.15fr));}
 #pageTabs.hourly-active:not(.radar-active)::after{display:none!important;}
 #hourlyPanel{position:relative;}
@@ -877,7 +877,7 @@ html[data-theme="light"] #pageTabs.radar-active #radarLocationButton[aria-presse
 #radarConsent h2{font-size:15px;margin-bottom:4px;}
 #radarConsent p{font-size:12px;margin-bottom:8px;}
 #radarConsent button{min-height:32px;font-size:12px;}
-/* V2.86: native radar map, no third-party website iframe or navigation. */
+/* V3.04: native radar map, no third-party website iframe or navigation. */
 #pageTabs.radar-active{grid-template-columns:repeat(3,minmax(0,1fr));}
 #pageTabs.radar-active #radarOpen{grid-column:1;}
 #pageTabs.radar-active #dailyFocus{grid-column:2;}
@@ -886,39 +886,71 @@ html[data-theme="light"] #pageTabs.radar-active #radarLocationButton[aria-presse
 #pageTabs.hourly-active:not(.radar-active) #hourlyBands{grid-template-columns:repeat(4,minmax(0,1fr));}
 #radarMapStage{flex:1;min-height:0;position:relative;isolation:isolate;background:var(--panel);}
 #radarMap{position:absolute;inset:0;background:var(--panel);z-index:0;}
+#radarMenu{position:absolute;left:8px;bottom:24px;z-index:1000;width:min(280px,calc(100% - 16px));box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:7px;box-shadow:0 2px 10px #0005;padding:5px;}
+#radarMenu[hidden]{display:none!important;}
+#radarMenu .radar-option{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 5px;color:var(--text);font-size:12px;}
+#radarMenu .radar-stepper{display:grid;grid-template-columns:32px minmax(55px,1fr) 32px;align-items:center;gap:3px;width:126px;flex:none;}
+#radarMenu .radar-stepper button{display:grid;place-items:center;width:32px;height:32px;min-width:0;min-height:0;padding:0;font-size:20px;font-weight:650;border-radius:6px;background:var(--bg);color:var(--text);border:1px solid var(--line);}
+#radarMenu .radar-stepper button:disabled{opacity:.42;}
+#radarMenu .radar-stepper output{font-size:12px;font-weight:650;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#radarMenuZoom{display:block;font-size:10px;color:var(--muted);padding:1px 5px 4px;text-align:right;}
+#radarZoomToast{position:absolute;z-index:1001;top:10px;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:7px;background:var(--panel);color:var(--text);border:1px solid var(--line);font-size:13px;font-weight:650;box-shadow:0 1px 5px #0003;pointer-events:none;white-space:nowrap;}
+#radarZoomToast[hidden]{display:none!important;}
 #radarMapActions{position:absolute;top:9px;right:9px;z-index:1000;display:grid;gap:5px;}
 #radarMapActions button{width:36px;height:36px;min-height:0;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text);font-size:22px;font-weight:650;display:grid;place-items:center;padding:0;box-shadow:0 1px 5px #0003;}
+#radarMapActions{justify-items:end;}
+#radarMapActions #radarThemeToggle{width:42px;height:32px;font-size:12px;font-weight:650;white-space:nowrap;}
 #radarMapActions button svg{height:22px;width:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;}
 #radarMapActions #radarLocationButton[aria-pressed="true"]{background:#203c68;color:#fff;}
+#radarMapActions #radarRecenter svg{width:24px;height:24px;stroke:none;fill:none;}
+#radarMapActions #radarRecenter svg circle{fill:#168cff;stroke:#fff;stroke-width:2;}
 #radarPanel #radarPlayback{flex:none;padding:5px 7px 3px;background:var(--bg);}
 #radarPlaybackRow{display:flex;align-items:center;gap:7px;}
 #radarPlaybackRow button{height:34px;width:38px;min-width:38px;font-size:17px;padding:0;}
+#radarPlaybackRow #radarMenuButton{width:34px;min-width:34px;display:grid;place-items:center;}
+#radarMenuButton svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none;}
+#radarMenuButton[aria-expanded="true"]{background:var(--line);}
+#radarPlaybackRow #radarRetry[hidden]{display:none!important;}
+#radarPlaybackRow #radarSpeed{width:43px;min-width:43px;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;}
 #radarTimelineWrap{display:flex;flex:1;min-width:0;flex-direction:column;gap:1px;}
 #radarTimestamp{text-align:center;font-size:12px;line-height:1.2;color:var(--text);}
-#radarTimeline{width:100%;margin:1px 0;accent-color:#658db8;}
+#radarTimeline{touch-action:none;width:100%;margin:1px 0;accent-color:#658db8;}
 #radarCredit{font-size:10px;text-align:center;color:var(--muted);padding-top:2px;}
 #radarCredit a{color:inherit;}
 #radarMap .leaflet-control-attribution{font-size:9px;}
-html[data-theme="dark"] #radarMap .radar-base-tiles{filter:grayscale(1) invert(1) brightness(.88);}
-html[data-theme="dark"] #radarMap .leaflet-control-attribution{background:#20262bd9;color:#ddd;}
+ #radarPanel[data-radar-theme="dark"] #radarMap .radar-base-tiles{filter:grayscale(1) invert(1) brightness(.88);}
+ #radarPanel[data-radar-theme="dark"] #radarMap .leaflet-control-attribution{background:#20262bd9;color:#ddd;}
+#radarPanel[data-radar-theme="light"] #radarMap{background:#e4e7eb;}
+#radarPanel[data-radar-theme="dark"] #radarMap{background:#14181d;}
 #radarMap a{touch-action:manipulation;}
 #radarStatus{top:9px;left:8px;transform:none;max-width:calc(100% - 64px);text-align:left;}
+/* V3.04: daily temperature, radar, hourly categories. */
+#pageTabs #dailyFocus,#pageTabs.radar-active #dailyFocus,#pageTabs.hourly-active:not(.radar-active) #dailyFocus{grid-column:1;}
+#pageTabs #radarOpen,#pageTabs.radar-active #radarOpen,#pageTabs.hourly-active:not(.radar-active) #radarOpen{grid-column:2;}
+#pageTabs.hourly-active:not(.radar-active){grid-template-columns:minmax(0,1.18fr) minmax(0,.85fr) minmax(0,4.4fr);}
+
+/* V3.04: slightly taller bottom navigation and radar controls. */
+#pageTabs :is(#radarOpen,#dailyFocus,#hourlyFocus),#pageTabs #hourlyBands button{min-height:38px;}
+#radarPlaybackRow button{height:38px;}
+#radarTimeline{min-height:24px;}
+#radarCredit{pointer-events:none;user-select:none;padding-top:3px;}
+@media(max-height:420px){#pageTabs :is(#radarOpen,#dailyFocus,#hourlyFocus),#pageTabs #hourlyBands button{min-height:30px;}#radarPlaybackRow button{height:34px;}}
 </style></head><body><div id="pullRefreshHint" role="status" hidden></div>
 <header><div class="top"><div id="cityGroup"><span id="cityLabel">Pittsburgh</span></div><input type="hidden" id="location" value="pgh"><div class="updated header-details"><span id="updated">14-day outlook</span></div><button id="headerAnimationToggle" type="button" aria-label="Animations" aria-pressed="true" title="Turn animations off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg></button><button id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">Light</button><button id="settingsOpen" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.5 3 2 .9 2.5-1.5 2.8 2.8-1.5 2.5.9 2 3 .5v4l-3 .5-.9 2 1.5 2.5-2.8 2.8-2.5-1.5-2 .9-.5 3h-4l-.5-3-2-.9-2.5 1.5-2.8-2.8 1.5-2.5-.9-2-3-.5v-4l3-.5.9-2-1.5-2.5 2.8-2.8 2.5 1.5 2-.9z" transform="translate(2 0) scale(.83)"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="scale" id="temperatureScale"><div class="caption">°F</div><div class="scale-inner"><div class="gradient"></div><div class="ticks" id="tempTicks"></div></div><div class="caption">SUMMARY</div></div><div id="status" role="status"></div></header>
 <div id="dashboard" class="daily-only"><aside id="dailyPanel" aria-label="Daily temperature ranges"><div class="daily-scale"><div class="ticks" id="dailyTicks"></div></div><div class="daily-list" id="dailyList"></div></aside><section id="hourlyPanel" aria-label="Hourly forecast" hidden><div class="controls"><div class="time-controls"><button type="button" class="hour-choice" id="start" aria-label="Show from" aria-expanded="false" aria-controls="hourMenu">12A</button><span class="hour-dash" aria-hidden="true">–</span><button type="button" class="hour-choice" id="end" aria-label="Show until" aria-expanded="false" aria-controls="hourMenu">12A</button><div class="time-presets"><button type="button" id="favoriteHours" aria-pressed="false" aria-label="Save current hours" title="Save current hours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.4 3.3 6.7 7.4 1.1-5.35 5.2 1.26 7.3L12 18.25 5.39 21.7l1.26-7.3L1.3 9.2l7.4-1.1Z"/><text id="favoriteNumber" x="12" y="14.8" text-anchor="middle"></text></svg></button><button type="button" data-time-mode="daylight" aria-pressed="false" title="Sunrise to sunset" aria-label="Sunrise to sunset"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button><button type="button" data-time-mode="all" aria-pressed="false" aria-label="Show all 24 hours" title="Show all 24 hours">24h</button></div></div><span class="spacer"></span><div class="density-buttons" aria-label="Days per screen"><button type="button" id="compactDensity" data-density="5" aria-pressed="false" aria-label="5 days; tap for 5 days, hold for 3 days" title="Tap for 5D; hold for 3D">5d</button><button type="button" data-density="7" aria-pressed="true" aria-label="7 days">7d</button><button type="button" id="extendedDensity" data-density-slot="extended" data-density="10" aria-pressed="false" aria-label="10 days; tap for 10 days, hold for 14 days" title="Tap for 10D; hold for 14D">10d</button></div><button id="summaryMode" title="Switch daily statistics between all hours and displayed hours" aria-label="24-hour totals"><span class="total-caption">Total</span><span class="total-range">24h</span></button></div><div id="noBands" hidden>Choose an hourly category above.</div><div id="forecastScrollWrap"><main id="days"><div id="empty"><strong>Getting forecast…</strong><br>Internet access is needed for the live forecast.</div></main><div id="forecastScrollTrack" hidden aria-hidden="true"><div id="forecastScrollThumb"></div></div></div>
 <footer><div class="footgrid"><div></div><div class="timebar"><div class="window"><i id="workMark"></i></div><div class="ticks" id="timeTicks"></div></div><div class="axis-end" id="timeEnd" aria-hidden="true"></div></div></footer></section></div>
-<nav id="pageTabs" aria-label="Weather views"><button id="radarOpen" type="button" aria-label="Open live radar" title="Live radar"><span class="radar-word">Radar</span><svg class="radar-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.3"/><circle cx="12" cy="12" r="5.9"/><path d="M12 12 19.3 19.3"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></button><button id="dailyFocus" type="button" aria-controls="dailyPanel" aria-pressed="true" aria-label="14-day temperature trend"><span class="daily-wide">14d Temp</span><span class="daily-compact">14d Temp</span><span class="daily-icon-label" aria-hidden="true">14d</span><span class="daily-icon" aria-hidden="true"></span></button><button id="hourlyFocus" type="button" aria-controls="hourlyPanel" aria-pressed="false">14d Hourly</button><div class="band-controls" id="hourlyBands" hidden aria-label="Visible weather bands"><button id="allBands" type="button" aria-label="Show all hourly categories">ALL</button><button data-band="temp" aria-pressed="true">Temp</button><button data-band="rain" aria-pressed="true">Prcp</button><button data-band="wind" aria-pressed="true">Wind</button><button data-band="cloud" aria-pressed="true">Sun</button></div></nav>
+<nav id="pageTabs" aria-label="Weather views"><button id="dailyFocus" type="button" aria-controls="dailyPanel" aria-pressed="true" aria-label="14-day temperature trend"><span class="daily-wide">14d Temp</span><span class="daily-compact">14d Temp</span><span class="daily-icon-label" aria-hidden="true">14d</span><span class="daily-icon" aria-hidden="true"></span></button><button id="radarOpen" type="button" aria-label="Open live radar" title="Live radar"><span class="radar-word">Radar</span><svg class="radar-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.3"/><circle cx="12" cy="12" r="5.9"/><path d="M12 12 19.3 19.3"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></button><button id="hourlyFocus" type="button" aria-controls="hourlyPanel" aria-pressed="false">14d Hourly</button><div class="band-controls" id="hourlyBands" hidden aria-label="Visible weather bands"><button id="allBands" type="button" aria-label="Show all hourly categories">ALL</button><button data-band="temp" aria-pressed="true">Temp</button><button data-band="rain" aria-pressed="true">Prcp</button><button data-band="wind" aria-pressed="true">Wind</button><button data-band="cloud" aria-pressed="true">Sun</button></div></nav>
 <section id="radarPanel" hidden role="region" aria-label="Weather radar">
-<div id="radarMapStage"><div id="radarMap" aria-label="Interactive NOAA radar map"></div><div id="radarMapActions"><button id="radarLocationButton" type="button" aria-label="Center on my location" title="Center on my location" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button><button id="radarZoomIn" type="button" aria-label="Zoom in">+</button><button id="radarZoomOut" type="button" aria-label="Zoom out">−</button></div></div>
-<div id="radarPlayback"><div id="radarPlaybackRow"><button id="radarPlay" type="button" aria-label="Play radar animation" aria-pressed="false" disabled>▶</button><div id="radarTimelineWrap"><span id="radarTimestamp" role="status">Loading radar…</span><input id="radarTimeline" type="range" min="0" max="0" value="0" step="1" aria-label="Radar time" disabled></div><button id="radarRetry" type="button" aria-label="Refresh radar" title="Refresh radar">↻</button></div><div id="radarCredit">Radar: <a href="https://radar.weather.gov/" target="_blank" rel="noopener">NOAA / NWS</a> · CONUS reflectivity (dBZ)</div></div>
+<div id="radarMapStage"><div id="radarMap" aria-label="Interactive NOAA radar map"></div><span id="radarZoomToast" role="status" aria-live="polite" hidden></span><div id="radarMapActions"><button id="radarThemeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">Light</button><button id="radarLocationButton" type="button" aria-label="Center on my location" title="Center on my location" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button><button id="radarRecenter" type="button" aria-label="Recenter radar" title="Recenter radar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/></svg></button></div><div id="radarMenu" role="group" aria-label="Radar options" hidden><div class="radar-option"><span id="radarOpacityLabel">Opacity</span><div class="radar-stepper" role="group" aria-labelledby="radarOpacityLabel"><button id="radarOpacityMinus" type="button" aria-label="Decrease opacity">−</button><output id="radarOpacityValue" aria-live="polite">75%</output><button id="radarOpacityPlus" type="button" aria-label="Increase opacity">+</button></div></div><div class="radar-option"><span id="radarHistoryLabel">Radar history</span><div class="radar-stepper" role="group" aria-labelledby="radarHistoryLabel"><button id="radarHistoryMinus" type="button" aria-label="Decrease radar history">−</button><output id="radarHistoryValue" aria-live="polite">60 min</output><button id="radarHistoryPlus" type="button" aria-label="Increase radar history">+</button></div></div><div class="radar-option"><span id="radarFrameSpacingLabel">Frame spacing</span><div class="radar-stepper" role="group" aria-labelledby="radarFrameSpacingLabel"><button id="radarFrameSpacingMinus" type="button" aria-label="Decrease frame spacing">−</button><output id="radarFrameSpacingValue" aria-live="polite">5 min</output><button id="radarFrameSpacingPlus" type="button" aria-label="Increase frame spacing">+</button></div></div><div class="radar-option"><span id="radarHighResZoomLabel">High-res through</span><div class="radar-stepper" role="group" aria-labelledby="radarHighResZoomLabel"><button id="radarHighResZoomMinus" type="button" aria-label="Decrease high-res through">−</button><output id="radarHighResZoomValue" aria-live="polite">Zoom 6</output><button id="radarHighResZoomPlus" type="button" aria-label="Increase high-res through">+</button></div></div><div class="radar-option"><span id="radarThemeLabel">Map theme</span><div class="radar-stepper" role="group" aria-labelledby="radarThemeLabel"><button id="radarThemeMinus" type="button" aria-label="Previous map theme">−</button><output id="radarThemeValue" aria-live="polite">App</output><button id="radarThemePlus" type="button" aria-label="Next map theme">+</button></div></div><span id="radarMenuZoom">Current zoom: —</span></div></div>
+<div id="radarPlayback"><div id="radarPlaybackRow"><button id="radarMenuButton" type="button" aria-label="Radar options" aria-controls="radarMenu" aria-expanded="false" title="Radar options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="radarSpeed" type="button" aria-label="Radar playback speed: 1 times" title="Tap to change playback speed">1×</button><div id="radarTimelineWrap"><span id="radarTimestamp" role="status">Loading radar…</span><input id="radarTimeline" type="range" min="0" max="0" value="0" step="1" aria-label="Radar time" disabled></div><button id="radarPlay" type="button" aria-label="Play radar animation" aria-pressed="false" disabled>▶</button><button id="radarRetry" type="button" aria-label="Retry radar loading" title="Retry radar loading" hidden>↻</button></div><div id="radarCredit">Radar: NOAA / NWS · <span id="radarSource">CONUS reflectivity (dBZ)</span></div></div>
 <span id="radarStatus" role="status" aria-live="polite" hidden></span>
 <div id="radarConsent" hidden><div class="radar-consent-card" role="group" aria-labelledby="radarConsentTitle"><h2 id="radarConsentTitle">Use GPS location?</h2><p id="radarConsentText">Use your location only when it is within 50 miles of the forecast city. Otherwise, radar centers on the forecast city.</p><div class="radar-consent-actions"><button id="radarNo" type="button">No</button><button id="radarYes" type="button">Yes</button></div></div></div>
 
 </section>
 <section id="animationDiagnostics" hidden role="dialog" aria-modal="true" aria-label="Animation settings"><div class="diag-sheet"><div class="diag-head"><strong>Animation settings</strong><span class="diag-mode" id="diagMode"></span><button id="diagClose" type="button" aria-label="Close diagnostics">✕</button></div><div class="diag-tabs" aria-label="Animation profile"><button type="button" id="diagHourly" aria-pressed="true">Hourly forecast</button><button type="button" id="diagDaily" aria-pressed="false">Daily temperature</button></div><div id="diagReferenceRow"><span id="diagReference" class="diag-note">3D × 5/4 · 5D × 1 · 7D × 6/7 · 10D × 7/10 · 14D × 7/14</span><button id="diagMultiplier" type="button" aria-pressed="true" aria-label="Animation timing multiplier">Multiplier On</button></div><div class="diag-controls"><label><span id="diagDurationTitle">Build time per day</span><output id="diagDurationLabel"></output><input type="range" id="diagDuration" min="50" max="10000" step="25" value="400"></label><label>Curve<select id="diagCurve"><option value="linear">Linear</option><option value="ease-in">Ease in</option><option value="ease-out">Ease out</option><option value="ease-in-out">Ease in/out</option><option value="smooth">Smooth</option><option value="snappy">Snappy</option></select></label><label id="diagGroupControl" hidden><span>Precip / Wind / Sun</span><output id="diagGroupLabel"></output><input type="range" id="diagGroupDuration" min="50" max="1000" step="25" value="1000"></label><div id="diagGroupNote" class="diag-note" hidden>Temperature first, then the other enabled bands together.</div><label><span id="diagDelayTitle">Start next day at</span><output id="diagDelayLabel"></output><input type="range" id="diagDelay" min="0" max="100" step="1" value="35" aria-label="Next day start percentage of build time" aria-describedby="diagGroupNote"></label><div class="diag-mode">Estimated total <output id="diagTotalLabel" style="display:block;font-weight:650;color:var(--text)"></output></div><label><span>Number fade</span><output id="diagFadeLabel"></output><input type="range" id="diagFade" min="0" max="2000" step="25" value="250"></label><label>Numbers appear<select id="diagNumberMode"><option value="per-day">Per day</option><option value="at-end">At end</option></select><span id="diagDailyNumbers" hidden>At end</span></label></div><div id="diagDensityBlock"><div class="diag-note">Preview day count</div><div class="diag-tabs" aria-label="Preview day count"><button type="button" data-diag-density="3">3D</button><button type="button" data-diag-density="5">5D</button><button type="button" data-diag-density="7">7D</button><button type="button" data-diag-density="10">10D</button><button type="button" data-diag-density="14">14D</button></div><div id="diagEstimates" class="diag-note"></div></div><div class="diag-actions"><button id="diagReplay" type="button">▶ Preview</button><button id="diagReset" type="button">Reset</button></div><div id="diagStatus" role="status">Changes save automatically. Preview to test.</div></div></section><div id="diagPreviewShield" hidden><button id="diagReturn" type="button">‹ Animation settings</button></div>
-<div class="dialog" id="dialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WeatherView help"><h2>WeatherView · V2.86</h2><div class="help-content">
+<div class="dialog" id="dialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WeatherView help"><h2>WeatherView · V3.04</h2><div class="help-content">
 <section><h3>Choose a view</h3>
-<p><b>Radar:</b> See recent and current precipitation. Tap the location icon to center on your location or return to the forecast city.</p>
+<p><b>Radar:</b> See recent and current precipitation. Zoom in for higher-resolution nearby radar. Very weak echoes are filtered approximately; light precipitation and some clutter may remain. Tap the location icon to detect your location and choose GPS or the forecast city. Your choice is remembered. Tap the blue dot to recenter at Zoom 4. Pinch to zoom. The Light/Dark button changes the app theme. Tap the speed button to change radar playback speed. Use radar options to adjust opacity, history, scan spacing and the high-resolution zoom threshold. Approximate coordinates go to BigDataCloud for city/ZIP lookup.</p>
 <p><b>14d Temp:</b> Daily highs and lows.</p>
 <p><b>14d Hourly:</b> Choose the weather you want to see and the hours and days to display.</p></section>
 <section><h3>Read the hourly forecast</h3>
@@ -931,12 +963,12 @@ html[data-theme="dark"] #radarMap .leaflet-control-attribution{background:#20262
 <p>Tap categories to show or hide them. Hold one to show it alone.</p>
 <p>Swipe right for more numbers, left for fewer.</p>
 <p>Use Settings to change text size, animations and favorite hours. Pull down from the city header to refresh.</p>
-<p>Forecast: WVcast <span id="wvHelpRevision"></span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Radar: NOAA / NWS.</p>
+<p>Forecast: WVcast <span id="wvHelpRevision"></span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Radar: <a href="https://radar.weather.gov/" target="_blank" rel="noopener">NOAA / NWS</a>.</p>
 <div hidden><span id="rainScale"></span></div></section>
 </div><button id="close">Close</button></div></div>
 <div id="hourMenu" role="group" aria-label="Choose hour" hidden></div>
 <div class="dialog" id="wvDialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WVcast equations"><h2>WVcast Logic</h2><div id="wvDetails"></div><button id="wvClose" type="button">Close</button></div></div>
-<div class="dialog" id="settingsDialog" hidden><div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">✕</button></div><div class="settings-body"><div class="settings-main"><section class="compact-section forecast-settings"><h3>Forecast</h3><div class="setting-row"><label for="forecastModel">Forecast model</label><select id="forecastModel" aria-label="Forecast model" title="Choose forecast model"><option value="wvcast">WVcast</option><option value="ifs">IFS</option><option value="aifs">AIFS</option><option value="gfs">GFS</option><option value="aigfs">AIGFS</option></select></div><div class="setting-row"><span>Mathematical revision</span><div class="revision-control"><span id="wvRevisionLabel"></span><button id="wvInfo" type="button" title="WVcast equations" aria-label="WVcast equations">ⓘ</button></div></div></section><section class="compact-section display-settings"><h3>Display</h3><div class="setting-row"><label for="displayTextSize">Display text size</label><select id="displayTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="dataTextSize">Data Text</label><select id="dataTextSize"><option value="small">Condensed</option><option value="medium">Regular</option><option value="large">Comfort</option></select></div><div class="setting-row"><label for="defaultPage">Default view</label><select id="defaultPage"><option value="last">Last used</option><option value="daily">Daily</option><option value="hourly">Hourly</option></select></div><div class="setting-row"><label for="defaultDensity">Default density</label><select id="defaultDensity"><option value="last">Last used</option><option value="3">3D</option><option value="5">5D</option><option value="7">7D</option><option value="10">10D</option><option value="14">14D</option></select></div></section><section class="settings-appearance"><h3>Animation &amp; opacity</h3><div class="setting-row animation-setting-row"><span>Animations</span><button id="animationToggle" type="button" aria-pressed="true">On</button><button id="animationAdjust" type="button">Adjust animations</button></div><div class="setting-row numbers-setting-row"><span>Show hourly numbers</span><button id="dataToggle" type="button" aria-pressed="true" aria-label="Show hourly graph numbers">On</button></div><div class="opacity-setting"><label for="numberOpacityValue">Number opacity</label><div class="opacity-stepper" role="group" aria-label="Number opacity"><button id="numberOpacityMinus" type="button" aria-label="Decrease number opacity">−</button><output id="numberOpacityValue" aria-live="polite">100%</output><button id="numberOpacityPlus" type="button" aria-label="Increase number opacity">+</button></div></div><div class="opacity-setting"><label for="focusDayOpacityValue">Focus day opacity</label><div class="opacity-stepper" role="group" aria-label="Focus day opacity"><button id="focusDayOpacityMinus" type="button" aria-label="Decrease focus day opacity">−</button><output id="focusDayOpacityValue" aria-live="polite">20%</output><button id="focusDayOpacityPlus" type="button" aria-label="Increase focus day opacity">+</button></div></div></section><section class="favorite-settings"><h3>Favorite time periods</h3><div id="favoriteList"></div><div class="favorite-create"><label>From<select id="favoriteCreateStart" aria-label="New favorite start hour"></select></label><label>Until<select id="favoriteCreateEnd" aria-label="New favorite end hour"></select></label><button id="favoriteAdd" type="button">+ Create</button></div><p id="favoriteCreateStatus" role="status"></p><p class="settings-note">Drag or use arrows to reorder. Tap a time to edit.</p></section><section class="settings-actions"><div class="setting-row"><span>How to use</span><button id="info" type="button">Open</button></div><button id="resetSettings" type="button">Reset settings</button></section><div class="settings-version"><span>WeatherView</span><span class="version" aria-label="WeatherView version 2.79">V2.86</span></div></div></div></div></div>
+<div class="dialog" id="settingsDialog" hidden><div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">✕</button></div><div class="settings-body"><div class="settings-main"><section class="compact-section forecast-settings"><h3>Forecast</h3><div class="setting-row"><label for="forecastModel">Forecast model</label><select id="forecastModel" aria-label="Forecast model" title="Choose forecast model"><option value="wvcast">WVcast</option><option value="ifs">IFS</option><option value="aifs">AIFS</option><option value="gfs">GFS</option><option value="aigfs">AIGFS</option></select></div><div class="setting-row"><span>Mathematical revision</span><div class="revision-control"><span id="wvRevisionLabel"></span><button id="wvInfo" type="button" title="WVcast equations" aria-label="WVcast equations">ⓘ</button></div></div></section><section class="compact-section display-settings"><h3>Display</h3><div class="setting-row"><label for="displayTextSize">Display text size</label><select id="displayTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="dataTextSize">Data Text</label><select id="dataTextSize"><option value="small">Condensed</option><option value="medium">Regular</option><option value="large">Comfort</option></select></div><div class="setting-row"><label for="defaultPage">Default view</label><select id="defaultPage"><option value="last">Last used</option><option value="daily">Daily</option><option value="hourly">Hourly</option></select></div><div class="setting-row"><label for="defaultDensity">Default density</label><select id="defaultDensity"><option value="last">Last used</option><option value="3">3D</option><option value="5">5D</option><option value="7">7D</option><option value="10">10D</option><option value="14">14D</option></select></div></section><section class="settings-appearance"><h3>Animation &amp; opacity</h3><div class="setting-row animation-setting-row"><span>Animations</span><button id="animationToggle" type="button" aria-pressed="true">On</button><button id="animationAdjust" type="button">Adjust animations</button></div><div class="setting-row numbers-setting-row"><span>Show hourly numbers</span><button id="dataToggle" type="button" aria-pressed="true" aria-label="Show hourly graph numbers">On</button></div><div class="opacity-setting"><label for="numberOpacityValue">Number opacity</label><div class="opacity-stepper" role="group" aria-label="Number opacity"><button id="numberOpacityMinus" type="button" aria-label="Decrease number opacity">−</button><output id="numberOpacityValue" aria-live="polite">100%</output><button id="numberOpacityPlus" type="button" aria-label="Increase number opacity">+</button></div></div><div class="opacity-setting"><label for="focusDayOpacityValue">Focus day opacity</label><div class="opacity-stepper" role="group" aria-label="Focus day opacity"><button id="focusDayOpacityMinus" type="button" aria-label="Decrease focus day opacity">−</button><output id="focusDayOpacityValue" aria-live="polite">20%</output><button id="focusDayOpacityPlus" type="button" aria-label="Increase focus day opacity">+</button></div></div></section><section class="favorite-settings"><h3>Favorite time periods</h3><div id="favoriteList"></div><div class="favorite-create"><label>From<select id="favoriteCreateStart" aria-label="New favorite start hour"></select></label><label>Until<select id="favoriteCreateEnd" aria-label="New favorite end hour"></select></label><button id="favoriteAdd" type="button">+ Create</button></div><p id="favoriteCreateStatus" role="status"></p><p class="settings-note">Drag or use arrows to reorder. Tap a time to edit.</p></section><section class="settings-actions"><div class="setting-row"><span>How to use</span><button id="info" type="button">Open</button></div><button id="resetSettings" type="button">Reset settings</button></section><div class="settings-version"><span>WeatherView</span><span class="version" aria-label="WeatherView version 3.04">V3.04</span></div></div></div></div></div>
 <div class="dialog" id="replaceFavorite" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="Replace favorite"><h2>Replace a favorite?</h2><p>All three favorites are saved. Choose one to replace with <b id="replacementRange"></b>.</p><div id="replacementList"></div><button id="replacementCancel" type="button">Cancel</button></div></div>
 <script>
 'use strict';
@@ -947,9 +979,9 @@ const models=Object.freeze({wvcast:{label:'WVcast'},ifs:{label:'ECMWF IFS',endpo
 const cacheKey=(location,model)=>model==='wvcast'?CACHE+location+'-wvcast-WV-013':CACHE+(model==='ifs'?location:location+'-'+model);
 const api=(location,model,coreOnly=false)=>{const c=cities[location];const params=new URLSearchParams({latitude:c.lat,longitude:c.lon,hourly:(coreOnly?['temperature_2m','cloud_cover','precipitation','wind_speed_10m']:fields).join(','),temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'inch',timezone:c.tz,forecast_days:'15'});if(models[model].param)params.set('models',models[model].param);return 'https://api.open-meteo.com/v1/'+models[model].endpoint+'?'+params;};
 const bandOrder=['temp','rain','wind','cloud'], bandWeights={temp:'1fr',rain:'1.35fr',wind:'.8fr',cloud:'.8fr'};
-let settings={model:'wvcast',theme:'light',animations:false,showData:true,numberOpacity:50,focusDayOpacity:0,animationProfiles:null,start:0,end:24,timeMode:'custom',customStart:null,customEnd:null,favoriteHours:null,favorites:[{start:6,end:24},{start:8,end:20},{start:6,end:10}],displayTextSize:'large',dataTextSize:'small',defaultPage:'last',defaultDensity:'last',workOnly:false,density:7,location:'pgh',bands:[...bandOrder],daily:true}, response=null, loadedAt=0, expanded=new Set(), loading=false, lastClock='', lastAttempt=0;
-try{const saved=JSON.parse(localStorage.getItem(PREF)||'null');if(saved&&typeof saved==='object'&&!Array.isArray(saved)&&Object.keys(saved).length){Object.assign(settings,saved);if(!Object.hasOwn(saved,"favorites")&&validFavorite(saved.favoriteHours))settings.favorites=null;if(!Object.hasOwn(saved,"displayTextSize")&&saved.textSize!=null)settings.displayTextSize=saved.textSize;if(!Object.hasOwn(saved,"dataTextSize")&&saved.textSize!=null)settings.dataTextSize=saved.textSize;}else settings.page='hourly';}catch{settings.page='hourly';}settings.animations=settings.animations!==false;settings.showData=settings.showData!==false;for(const [key,fallback] of [["numberOpacity",50],["focusDayOpacity",0]]){const v=settings[key];settings[key]=typeof v==="number"&&Number.isFinite(v)?Math.max(0,Math.min(100,Math.round(v/5)*5)):fallback;} if(!Number.isInteger(settings.start)||!Number.isInteger(settings.end)||settings.start<0||settings.end>24||settings.start>=settings.end){settings.start=0;settings.end=24;}
-const legacyFavorite=validFavorite(settings.favoriteHours)?settings.favoriteHours:null;settings.favorites=(Array.isArray(settings.favorites)?settings.favorites:legacyFavorite?[legacyFavorite]:[]).filter(validFavorite).filter((f,i,a)=>a.findIndex(v=>v.start===f.start&&v.end===f.end)===i).slice(0,3).map(f=>({start:f.start,end:f.end}));if(settings.timeMode==='favorite'){const f=settings.favorites.find(f=>f.start===settings.start&&f.end===settings.end)||legacyFavorite;if(f){settings.customStart=f.start;settings.customEnd=f.end;}else settings.timeMode='custom';}delete settings.favoriteHours;if(!['custom','daylight','all','favorite'].includes(settings.timeMode))settings.timeMode='custom';for(const key of ['displayTextSize','dataTextSize']){const legacy=settings[key]??settings.textSize;settings[key]=['small','medium','large','xlarge'].includes(legacy)?legacy:(key==='displayTextSize'?'large':'small');}const migrateDataSize=settings.dataTextSize==='xlarge';if(migrateDataSize)settings.dataTextSize='large';delete settings.textSize;if(!['last','daily','hourly'].includes(settings.defaultPage))settings.defaultPage='last';if(!['last','3','5','7','10','14'].includes(String(settings.defaultDensity)))settings.defaultDensity='last';if(settings.defaultDensity!=='last')settings.density=+settings.defaultDensity;if(!Number.isInteger(settings.customStart)||!Number.isInteger(settings.customEnd)||settings.customStart<0||settings.customEnd>24||settings.customStart>=settings.customEnd){settings.customStart=settings.start;settings.customEnd=settings.end;}if(![3,5,7,10,14].includes(settings.density))settings.density=7;settings.compactDensity=settings.density===3||settings.compactDensity===3?3:5;if(settings.density===5)settings.compactDensity=5;settings.extendedDensity=settings.density===14||settings.extendedDensity===14?14:10;if(settings.density===10)settings.extendedDensity=10; if(!Object.hasOwn(cities,settings.location))settings.location='pgh';delete settings.provider;if(settings.wvRevision!=='WV-013'){settings.wvRevision='WV-013';}if(!Object.hasOwn(models,settings.model))settings.model='wvcast';
+let settings={model:'wvcast',radarSpeed:1,radarOpacity:75,radarHistory:60,radarFrameSpacing:5,radarHighResZoom:7,radarTheme:'app',theme:'dark',animations:true,showData:true,numberOpacity:45,focusDayOpacity:0,animationProfiles:null,start:0,end:24,timeMode:'custom',customStart:null,customEnd:null,favoriteHours:null,favorites:[],displayTextSize:'large',dataTextSize:'medium',defaultPage:'last',defaultDensity:'last',workOnly:false,density:7,location:'pgh',bands:[...bandOrder],daily:true}, response=null, loadedAt=0, expanded=new Set(), loading=false, lastClock='', lastAttempt=0;
+try{const saved=JSON.parse(localStorage.getItem(PREF)||'null');if(saved&&typeof saved==='object'&&!Array.isArray(saved)&&Object.keys(saved).length){Object.assign(settings,saved);if(!Object.hasOwn(saved,"favorites")&&validFavorite(saved.favoriteHours))settings.favorites=null;if(!Object.hasOwn(saved,"displayTextSize")&&saved.textSize!=null)settings.displayTextSize=saved.textSize;if(!Object.hasOwn(saved,"dataTextSize")&&saved.textSize!=null)settings.dataTextSize=saved.textSize;}else settings.page='hourly';}catch{settings.page='hourly';}settings.animations=settings.animations!==false;settings.showData=settings.showData!==false;for(const [key,fallback] of [["numberOpacity",45],["focusDayOpacity",0]]){const v=settings[key];settings[key]=typeof v==="number"&&Number.isFinite(v)?Math.max(0,Math.min(100,Math.round(v/5)*5)):fallback;} if(!Number.isInteger(settings.start)||!Number.isInteger(settings.end)||settings.start<0||settings.end>24||settings.start>=settings.end){settings.start=0;settings.end=24;}
+const legacyFavorite=validFavorite(settings.favoriteHours)?settings.favoriteHours:null;settings.favorites=(Array.isArray(settings.favorites)?settings.favorites:legacyFavorite?[legacyFavorite]:[]).filter(validFavorite).filter((f,i,a)=>a.findIndex(v=>v.start===f.start&&v.end===f.end)===i).slice(0,3).map(f=>({start:f.start,end:f.end}));if(settings.timeMode==='favorite'){const f=settings.favorites.find(f=>f.start===settings.start&&f.end===settings.end)||legacyFavorite;if(f){settings.customStart=f.start;settings.customEnd=f.end;}else settings.timeMode='custom';}delete settings.favoriteHours;if(!['custom','daylight','all','favorite'].includes(settings.timeMode))settings.timeMode='custom';for(const key of ['displayTextSize','dataTextSize']){const legacy=settings[key]??settings.textSize;settings[key]=['small','medium','large','xlarge'].includes(legacy)?legacy:(key==='displayTextSize'?'large':'medium');}const migrateDataSize=settings.dataTextSize==='xlarge';if(migrateDataSize)settings.dataTextSize='large';delete settings.textSize;if(!['last','daily','hourly'].includes(settings.defaultPage))settings.defaultPage='last';if(!['last','3','5','7','10','14'].includes(String(settings.defaultDensity)))settings.defaultDensity='last';if(settings.defaultDensity!=='last')settings.density=+settings.defaultDensity;if(!Number.isInteger(settings.customStart)||!Number.isInteger(settings.customEnd)||settings.customStart<0||settings.customEnd>24||settings.customStart>=settings.customEnd){settings.customStart=settings.start;settings.customEnd=settings.end;}if(![3,5,7,10,14].includes(settings.density))settings.density=7;settings.compactDensity=settings.density===3||settings.compactDensity===3?3:5;if(settings.density===5)settings.compactDensity=5;settings.extendedDensity=settings.density===14||settings.extendedDensity===14?14:10;if(settings.density===10)settings.extendedDensity=10; if(!Object.hasOwn(cities,settings.location))settings.location='pgh';delete settings.provider;if(settings.wvRevision!=='WV-013'){settings.wvRevision='WV-013';}if(!Object.hasOwn(models,settings.model))settings.model='wvcast';
 if(!Array.isArray(settings.bands))settings.bands=[...bandOrder];else settings.bands=bandOrder.filter(b=>settings.bands.includes(b));settings.daily=settings.daily!==false;let panelMode=settings.defaultPage==='last'?(settings.page==='hourly'?'hourly':'daily'):settings.defaultPage;
 const cityTZ=()=>cities[settings.location].tz;
 const clockFormat=()=>new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -1133,7 +1165,7 @@ for(const band of visible)html+=summaries[band];html+='</div>';html+=`<div class
 $('days').replaceChildren(fragment);if(active)document.querySelector(`[data-date="${active}"]`)?.focus({preventScroll:true});$('days').scrollTop=oldScroll;lastClock=now.date+'T'+now.hour;fitLabels();if(diagDraft)syncDiagnostics();playStartupForecast();}
 // V2.04: animation profiles are separate from normal settings; diagnostic changes save automatically.
 const animationCurves=Object.freeze({linear:'linear','ease-in':'ease-in','ease-out':'ease-out','ease-in-out':'ease-in-out',smooth:'cubic-bezier(.25,.1,.25,1)',snappy:'cubic-bezier(.2,.7,.2,1)'});
-const defaultAnimationProfiles=()=>({hourly:{duration:350,groupDuration:350,delayPercent:57,curve:'ease-in-out',fade:150,numberMode:'at-end',multiplier:true},daily:{duration:400,delayPercent:25,curve:'ease-in-out',fade:975,numberMode:'at-end'}});
+const defaultAnimationProfiles=()=>({hourly:{duration:300,groupDuration:300,delayPercent:68,curve:'ease-in-out',fade:250,numberMode:'at-end',multiplier:true},daily:{duration:400,delayPercent:25,curve:'ease-in-out',fade:400,numberMode:'at-end'}});
 const animationSliderRanges={hourly:{duration:1000,delayPercent:100,fade:1000},daily:{duration:750,delayPercent:50,fade:2000}};
 // Shared monotone easing preserves the ordering of normalized progress whenever
 // the later sweep starts later AND finishes later. Reserve a 25ms baseline margin.
@@ -1711,10 +1743,68 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
  const panel=$('radarPanel'),status=$('radarStatus'),open=$('radarOpen'),nav=$('pageTabs');
  const consent=$('radarConsent');
  const background=[document.querySelector('header'),$('dashboard')];
- let requestId=0,previousInert=[],phase='ask',detected=null,lastGPSCheck=0,lastGPSPoint=null,statusTimer=null; const locationButton=$('radarLocationButton'),yes=$('radarYes'),no=$('radarNo'),consentTitle=$('radarConsentTitle'),consentText=$('radarConsentText');
+ let requestId=0,previousInert=[],phase='idle',detected=null,lastGPSCheck=0,lastGPSPoint=null,statusTimer=null; const locationButton=$('radarLocationButton'),yes=$('radarYes'),no=$('radarNo'),consentTitle=$('radarConsentTitle'),consentText=$('radarConsentText');
  const mapNode=$('radarMap'),stamp=$('radarTimestamp'),slider=$('radarTimeline'),play=$('radarPlay');
+ const speedButton=$('radarSpeed'),radarSpeeds=[0.5,1,2];
+ settings.radarSpeed=radarSpeeds.includes(settings.radarSpeed)?settings.radarSpeed:1;
+ function updateSpeed(){speedButton.textContent=(settings.radarSpeed===0.5?'.5':String(settings.radarSpeed))+'×';speedButton.setAttribute('aria-label','Radar playback speed: '+settings.radarSpeed+' times. Tap to change.');}
+ updateSpeed();
+ const radarMenu=$('radarMenu'),menuButton=$('radarMenuButton');
+ const displayedZoom=z=>13-z;
+ const zoomToast=$('radarZoomToast');let zoomToastTimer;
+ function showZoomToast(z=map?map.getZoom():8){
+  clearTimeout(zoomToastTimer);zoomToast.textContent='Zoom '+displayedZoom(z);zoomToast.hidden=false;
+  zoomToastTimer=setTimeout(()=>{zoomToast.hidden=true;},550);
+ }
+ function applyRadarTheme(){
+  panel.dataset.radarTheme=settings.radarTheme==='app'?(settings.theme==='light'?'light':'dark'):settings.radarTheme;
+  const b=$('radarThemeToggle'),next=settings.theme==='light'?'Dark':'Light';
+  b.textContent=next;b.title='Switch app to '+next.toLowerCase()+' mode';b.setAttribute('aria-label',b.title);
+ }
+ $('radarThemeToggle').addEventListener('click',()=>{
+  settings.theme=settings.theme==='light'?'dark':'light';applyTheme();applyRadarTheme();save();afterControlPaint(fitDays);
+ });
+
+ function setRadarMenu(open){radarMenu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));if(open)updateMenuZoom();}
+ function updateMenuZoom(){const span=frames.length>1&&Number.isFinite(frames[0].time)&&Number.isFinite(frames.at(-1).time)?' · Loop: '+Math.round((frames.at(-1).time-frames[0].time)/60000)+'m':'';$('radarMenuZoom').textContent='Current zoom: '+(map?displayedZoom(map.getZoom()):'—')+span;}
+ menuButton.addEventListener('click',()=>setRadarMenu(radarMenu.hidden));
+ document.addEventListener('pointerdown',e=>{if(!radarMenu.hidden&&!radarMenu.contains(e.target)&&!menuButton.contains(e.target))setRadarMenu(false);},true);
+
+ settings.radarOpacity=Number.isFinite(settings.radarOpacity)?Math.max(0,Math.min(100,Math.round(settings.radarOpacity))):75;
+ const radarOptions={
+  radarOpacity:{format:v=>v+'%',min:0,max:100,step:5,fallback:75},
+  radarHistory:{values:[30,60,90,120],format:v=>v+' min',fallback:60},
+  radarFrameSpacing:{values:[5,10],format:v=>v+' min',fallback:5},
+  radarHighResZoom:{values:[0,13,12,11,10,9,8,7],format:v=>v?'Zoom '+displayedZoom(v):'Off',fallback:7},
+  radarTheme:{values:['light','app','dark'],format:v=>v[0].toUpperCase()+v.slice(1),fallback:'app'}
+ };
+ let radarOptionsTimer;
+ for(const [key,option] of Object.entries(radarOptions)){
+  const minus=$(key+'Minus'),plus=$(key+'Plus'),value=$(key+'Value');
+  if(option.values&&!option.values.includes(settings[key]))settings[key]=option.fallback;
+  const sync=()=>{
+   const v=settings[key],idx=option.values?.indexOf(v);
+   value.textContent=option.format(v);
+   minus.disabled=option.values?idx<=0:v<=option.min;
+   plus.disabled=option.values?idx>=option.values.length-1:v>=option.max;
+  };
+  const step=delta=>{
+   const old=settings[key],next=option.values?option.values[Math.max(0,Math.min(option.values.length-1,option.values.indexOf(old)+delta))]:Math.max(option.min,Math.min(option.max,old+delta*option.step));
+   if(next===old)return;
+   settings[key]=next;sync();save();
+   if(key==='radarOpacity'){if(overlay)overlay.setOpacity(next/100);return;}
+   if(key==='radarTheme'){applyRadarTheme();return;}
+   clearTimeout(radarOptionsTimer);
+   radarOptionsTimer=setTimeout(()=>{if(map&&!panel.hidden)loadFrames(false,false,true);},120);
+  };
+  minus.addEventListener('click',()=>step(-1));plus.addEventListener('click',()=>step(1));sync();
+ }
+
+ const localRadarSites=[["kabr",45.45583,-98.41306],["kabx",35.14972,-106.82389],["kakq",36.98389,-77.0075],["kama",35.23333,-101.70928],["kamx",25.61056,-80.41306],["kapx",44.90635,-84.71953],["karx",43.82278,-91.19111],["katx",48.19461,-122.49569],["kbbx",39.49611,-121.63167],["kbgm",42.19969,-75.98472],["kbhx",40.49833,-124.29217],["kbis",46.77083,-100.76028],["kblx",45.85378,-108.60681],["kbmx",33.17194,-86.76972],["kbox",41.95578,-71.13686],["kbro",25.91556,-97.41861],["kbuf",42.94861,-78.73694],["kbyx",24.59694,-81.70333],["kcae",33.94861,-81.11861],["kcbw",46.03917,-67.80642],["kcbx",43.49022,-116.23603],["kccx",40.92306,-78.00389],["kcle",41.41306,-81.86],["kclx",32.65553,-81.04219],["kcrp",27.78389,-97.51083],["kcxx",44.51111,-73.16639],["kcys",41.15194,-104.80611],["kdax",38.50111,-121.67783],["kddc",37.76083,-99.96889],["kdfx",29.2725,-100.28028],["kdgx",32.28,-89.98444],["kdix",39.94694,-74.41072],["kdlh",46.83694,-92.20972],["kdmx",41.73111,-93.72286],["kdox",38.82556,-75.44],["kdtx",42.7,-83.47167],["kdvn",41.61167,-90.58083],["kdyx",32.53833,-99.25417],["keax",38.81025,-94.26447],["kemx",31.89361,-110.63028],["kenx",42.58656,-74.06408],["keox",31.46056,-85.45939],["kepz",31.87306,-106.698],["kesx",35.70111,-114.89139],["kevx",30.56503,-85.92167],["kewx",29.70406,-98.02861],["keyx",35.09778,-117.56075],["kfcx",37.02417,-80.27417],["kfdr",34.36219,-98.97667],["kfdx",34.63417,-103.61889],["kffc",33.36333,-84.56583],["kfsd",43.58778,-96.72889],["kfsx",34.57433,-111.19844],["kftg",39.78664,-104.54581],["kfws",32.57278,-97.30314],["kggw",48.20636,-106.62469],["kgjx",39.06222,-108.21376],["kgld",39.36694,-101.70028],["kgrb",44.49863,-88.11111],["kgrk",30.72167,-97.38278],["kgrr",42.89389,-85.54489],["kgsp",34.88331,-82.21983],["kgwx",33.89692,-88.32919],["kgyx",43.89131,-70.25636],["khdx",33.077,-106.12003],["khgx",29.47194,-95.07889],["khnx",36.31417,-119.63214],["khpx",36.73667,-87.285],["khtx",34.93056,-86.08361],["kict",37.65444,-97.44306],["kicx",37.59105,-112.86222],["kiln",39.42028,-83.82167],["kilx",40.1505,-89.33679],["kind",39.7075,-86.28028],["kinx",36.175,-95.56414],["kiwa",33.28917,-111.67],["kiwx",41.35861,-85.7],["kjax",30.48463,-81.7019],["kjgx",32.675,-83.35111],["kjkl",37.59083,-83.31306],["klbb",33.65414,-101.81417],["klch",30.12531,-93.21589],["klnx",41.95794,-100.57622],["klot",41.60444,-88.08444],["klrx",40.73972,-116.80278],["klsx",38.69889,-90.68278],["kltx",33.98917,-78.42917],["klvx",37.97528,-85.94389],["klwx",38.97611,-77.4875],["klzk",34.83639,-92.26194],["kmaf",31.94346,-102.18925],["kmax",42.08111,-122.71736],["kmbx",48.3925,-100.86444],["kmhx",34.77583,-76.87639],["kmkx",42.96778,-88.55056],["kmlb",28.11306,-80.65444],["kmob",30.67944,-88.23972],["kmpx",44.84889,-93.56553],["kmqt",46.53111,-87.54833],["kmrx",36.16833,-83.40194],["kmsx",47.04111,-113.98611],["kmtx",41.26278,-112.44778],["kmux",37.15522,-121.89844],["kmvx",47.52806,-97.325],["kmxx",32.53665,-85.78975],["knkx",32.91889,-117.04194],["knqa",35.34472,-89.87333],["koax",41.32028,-96.36681],["kohx",36.24722,-86.5625],["kokx",40.86553,-72.86392],["kotx",47.68056,-117.62583],["kpah",37.06833,-88.77194],["kpbz",40.53167,-80.21794],["kpdt",45.69056,-118.85292],["kpoe",31.15528,-92.97583],["kpux",38.45944,-104.18139],["krax",35.66528,-78.49],["krgx",39.75406,-119.46203],["kriw",43.06611,-108.4773],["krlx",38.31111,-81.72278],["krtx",45.715,-122.965],["ksfx",43.1056,-112.68613],["ksgf",37.23528,-93.40028],["kshv",32.45083,-93.84125],["ksjt",31.37111,-100.49222],["ksox",33.81773,-117.636],["ksrx",35.29042,-94.36189],["ktbw",27.70528,-82.40194],["ktfx",47.45972,-111.38528],["ktlh",30.3975,-84.32889],["ktlx",35.33306,-97.27776],["ktwx",38.99694,-96.2325],["ktyx",43.75583,-75.68],["kudx",44.12472,-102.83],["kuex",40.32083,-98.44194],["kvax",30.89028,-83.00181],["kvbx",34.83855,-120.39792],["kvnx",36.74083,-98.1275],["kvtx",34.41167,-119.17861],["kvwx",38.26025,-87.72453],["kyux",32.49528,-114.65669],["pabc",60.79194,-161.87639],["pacg",56.85278,-135.52917],["paec",64.51139,-165.295],["pahg",60.72591,-151.35147],["paih",59.46077,-146.30345],["pakc",58.67944,-156.62944],["papd",65.03511,-147.50143],["pgua",13.45583,144.81111],["phki",21.89389,-159.5525],["phkm",20.12528,-155.77778],["phmo",21.13278,-157.18028],["phwa",19.095,-155.56889],["tjua",18.11567,-66.07817],["klgx",47.1169,-124.10664],["khdc",30.519,-90.407],["khdc",30.519,-90.407],["khdc",30.519,-90.407],["khdc",30.519,-90.407],["khdc",30.519,-90.407],["khdc",30.519,-90.407],["khdc",30.519,-90.407]];
+ const localService='https://opengeo.ncep.noaa.gov/geoserver',localCatalogs=new Map(),localFailed=new Map();
+ let frameSource='national';
  const service='https://mapservices.weather.noaa.gov/eventdriven/rest/services/radar/radar_base_reflectivity_time/ImageServer';
- let map=null,mapPromise=null,mapCenter=null,gpsDot=null,frames=[],selected=0,playing=false,playTimer=null,frameSerial=0,frameCache=new Map(),overlay=null,viewport=null,refreshTimer=null,mapGeneration=0,framePending=false,frameLoadedKey='',lastFrameQuery=0,frameQueryPromise=null;
+ let map=null,mapPromise=null,mapCenter=null,gpsDot=null,frames=[],catalogFrames=[],selected=0,playing=false,playTimer=null,frameSerial=0,frameCache=new Map(),overlay=null,viewport=null,refreshTimer=null,mapGeneration=0,framePending=false,frameLoadedKey='',lastFrameQuery=0,frameQueryPromise=null,bufferEpoch=0,readyImages=new Map(),loopFrames=[],buffering=false,playEpoch=0,bufferDone=false,viewportChanging=false,pendingImages=new Map();
  function leafletReady(){
   if(window.L)return Promise.resolve(window.L);
   if(mapPromise)return mapPromise;
@@ -1729,20 +1819,22 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
  async function ensureMap(lat,lon){
   const L=await leafletReady();
   if(!map){
-   map=L.map(mapNode,{zoomControl:false,attributionControl:true,minZoom:3,maxZoom:12,worldCopyJump:true,preferCanvas:true}).setView([lat,lon],8);
+   map=L.map(mapNode,{zoomControl:false,attributionControl:true,minZoom:3,maxZoom:13,worldCopyJump:true,preferCanvas:true}).setView([lat,lon],8);
    map.attributionControl.setPrefix(false);
-   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',className:'radar-base-tiles'}).addTo(map);
+   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:13,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',className:'radar-base-tiles'}).addTo(map);
    map.createPane('nwsRadarPane');map.getPane('nwsRadarPane').style.zIndex=350;map.getPane('nwsRadarPane').style.pointerEvents='none';
-   map.on('movestart',()=>{stopPlayback();++frameSerial;framePending=false;});
-   map.on('moveend',()=>{if(!panel.hidden)scheduleViewport();});
-   $('radarZoomIn').onclick=()=>map.zoomIn();$('radarZoomOut').onclick=()=>map.zoomOut();
+   map.on('movestart',()=>{clearTimeout(sliderTimer);viewportChanging=true;cancelPendingImages();pauseForViewport();stamp.textContent='Updating radar…';play.disabled=!playing;slider.disabled=true;++frameSerial;++mapGeneration;++bufferEpoch;framePending=false;});
+   map.on('moveend',()=>{updateMenuZoom();if(!panel.hidden)scheduleViewport();});
+   map.on('zoomend',()=>{if(!panel.hidden)showZoomToast();});
+
+
   }else map.invalidateSize({pan:false});
   return map;
  }
- function scheduleViewport(){clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{if(panel.hidden||!map)return;frameCache.clear();frameLoadedKey='';viewport=null;loadFrames(false);},160);}
+ function scheduleViewport(){clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{if(panel.hidden||!map)return;loadFrames(false);},75);}
  function boundsForMap(){
   const b=map.getBounds(),sw=L.CRS.EPSG3857.project(b.getSouthWest()),ne=L.CRS.EPSG3857.project(b.getNorthEast()),size=map.getSize();
-  const ratio=Math.min(1,1100/Math.max(size.x,size.y));
+  const ratio=Math.min(1,800/Math.max(size.x,size.y));
   return {bounds:b,bbox:[sw.x,sw.y,ne.x,ne.y].map(x=>x.toFixed(2)).join(','),size:Math.max(1,Math.round(size.x*ratio))+','+Math.max(1,Math.round(size.y*ratio))};
  }
  function jsonp(url){
@@ -1756,25 +1848,135 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
   });
  }
  async function getCatalog(){
-  const params=new URLSearchParams({where:'1=1',outFields:'idp_subset,idp_validtime,objectid',returnGeometry:'false',orderByFields:'idp_validtime DESC',resultRecordCount:'75',f:'json'});
+  const params=new URLSearchParams({where:"idp_subset='CONUS'",outFields:'idp_subset,idp_validtime,objectid',returnGeometry:'false',orderByFields:'idp_validtime DESC',resultRecordCount:'100',f:'json'});
   const url=service+'/query?'+params,controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
   let data;
   try{const res=await fetch(url,{signal:controller.signal,cache:'no-store'});if(!res.ok)throw Error('catalog');data=await res.json();}catch{data=await jsonp(url);}finally{clearTimeout(timeout);}
   if(data.error||!Array.isArray(data.features))throw Error('Radar catalog unavailable');
-  return data.features.map(f=>f.attributes).filter(f=>f.idp_subset==='CONUS'&&Number.isFinite(f.idp_validtime)&&Number.isFinite(f.objectid)).sort((a,b)=>a.idp_validtime-b.idp_validtime).filter((f,i,a)=>i===0||f.idp_validtime!==a[i-1].idp_validtime).slice(-12).map(f=>({id:f.objectid,time:f.idp_validtime}));
+  return data.features.map(f=>f.attributes).filter(f=>f.idp_subset==='CONUS'&&Number.isFinite(f.idp_validtime)&&Number.isFinite(f.objectid)).sort((a,b)=>a.idp_validtime-b.idp_validtime).filter((f,i,a)=>i===0||f.idp_validtime!==a[i-1].idp_validtime).map(f=>({id:f.objectid,time:f.idp_validtime}));
+ }
+ function sampleRadarFrames(catalog,history=settings.radarHistory,spacing=settings.radarFrameSpacing){
+  if(!catalog.length||!Number.isFinite(catalog.at(-1).time))return catalog.slice(-1);
+  const latest=catalog.at(-1).time,window=history*60000,step=spacing*60000;
+  const available=catalog.filter(frame=>Number.isFinite(frame.time)&&frame.time>=latest-window&&frame.time<=latest);
+  const picked=new Map();
+  for(let offset=window;offset>=0;offset-=step){
+   const target=latest-offset;
+   let closest=available[0],delta=Infinity;
+   for(const frame of available){
+    const distance=Math.abs(frame.time-target);
+    if(distance<delta){closest=frame;delta=distance;}
+   }
+   if(closest)picked.set(closest.time,closest);
+  }
+  picked.set(latest,catalog.at(-1));
+  return [...picked.values()].sort((a,b)=>a.time-b.time);
+ }
+ function preferredSource(){
+  if(!settings.radarHighResZoom||map.getZoom()<settings.radarHighResZoom)return 'national';
+  const c=map.getCenter(),b=map.getBounds(),corners=[b.getNorthEast(),b.getSouthWest()];
+  let best=null,bestDistance=Infinity;
+  for(const st of localRadarSites){
+   const d=distanceMiles(c.lat,c.lng,st[1],st[2]);
+   if(d<bestDistance){bestDistance=d;best=st;}
+  }
+  // Stay on the national mosaic for large viewports or distant stations.
+  if(!best||bestDistance>120||corners.some(p=>distanceMiles(p.lat,p.lng,best[1],best[2])>200))return 'national';
+  return Date.now()-(localFailed.get(best[0])||0)<180000?'national':best[0];
+ }
+ async function localCatalog(station,force=false){
+  const previous=localCatalogs.get(station);
+  if(!force&&previous&&Date.now()-previous.at<180000)return previous.promise;
+  const promise=(async()=>{
+   const q=new URLSearchParams({service:'WMS',version:'1.3.0',request:'GetCapabilities'});
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),6500);
+   try{
+    const response=await fetch(localService+'/'+station+'/ows?'+q,{signal:controller.signal,cache:'no-store'});
+    if(!response.ok)throw Error('Local radar catalog');
+    const doc=new DOMParser().parseFromString(await response.text(),'application/xml');
+    const layer=Array.from(doc.getElementsByTagNameNS('*','Layer')).find(el=>Array.from(el.children).some(e=>e.localName==='Name'&&e.textContent.trim()===station+'_sr_bref'));
+    const dim=layer&&Array.from(layer.children).find(e=>e.localName==='Dimension'&&e.getAttribute('name')==='time');
+    if(!dim)throw Error('No local radar times');
+    const times=[...new Set(dim.textContent.split(',').map(t=>Date.parse(t.trim())).filter(Number.isFinite))].sort((a,b)=>a-b);
+    if(times.length<2||Date.now()-times.at(-1)>25*60000)throw Error('Local radar stale');
+    return times.map(time=>({station,time}));
+   }finally{clearTimeout(timeout);}
+  })();
+  localCatalogs.set(station,{at:Date.now(),promise});
+  try{return await promise;}catch(e){if(localCatalogs.get(station)?.promise===promise)localCatalogs.delete(station);throw e;}
+ }
+ function updateSource(frame,img){
+  const el=$('radarSource');
+  el.textContent=frame?.station?frame.station.toUpperCase()+' · High-res'+(img?.wvFiltered?' · Weak echoes filtered':' reflectivity'):'CONUS reflectivity (dBZ)';
+  el.title=frame?.station?(img?.wvFiltered?'Approximate color-based filter: below 3 dBZ hidden, 3–10 dBZ faded. Weak precipitation may be hidden; clutter can remain.':'Local base reflectivity can include ground clutter or other non-precipitation echoes.'):'Quality-controlled national radar mosaic';
  }
  function frameURL(frame,v){
+  if(frame.station){
+   const [width,height]=v.size.split(',');
+   const q=new URLSearchParams({service:'WMS',version:'1.3.0',request:'GetMap',layers:frame.station+'_sr_bref',styles:'',format:'image/png',transparent:'true',crs:'EPSG:3857',bbox:v.bbox,width,height,time:new Date(frame.time).toISOString()});
+   return localService+'/'+frame.station+'/ows?'+q;
+  }
+
   const q=new URLSearchParams({bbox:v.bbox,bboxSR:'3857',imageSR:'3857',size:v.size,format:'png32',f:'image',adjustAspectRatio:'false',interpolation:'RSP_NearestNeighbor'});
   if(frame.id!=null){q.set('mosaicRule',JSON.stringify({mosaicMethod:'esriMosaicLockRaster',lockRasterIds:[frame.id]}));q.set('time',String(frame.time));}
   else q.set('_',String(Math.floor(Date.now()/300000)));
   return service+'/exportImage?'+q;
  }
- function getImage(url){
+ const reflectivityPalette=new Uint8Array([141,129,127,141,130,125,141,130,123,142,131,122,142,131,119,143,132,118,143,133,116,144,134,114,144,134,112,144,135,111,144,135,109,145,136,107,145,137,105,146,137,104,146,138,102,146,139,100,146,139,98,147,140,96,147,140,94,148,141,93,148,142,91,149,143,89,149,143,87,149,144,86,149,144,83,150,145,84,151,147,85,153,148,88,153,149,89,155,151,91,156,152,93,157,153,95,158,154,97,159,156,99,160,157,101,162,159,103,162,160,105,164,161,107,165,162,109,166,164,111,167,165,112,168,167,114,169,168,116,171,169,118,171,170,120,173,172,122,174,173,124,175,175,126,176,176,128,177,177,130,178,178,132,180,180,134,181,181,135,182,183,138,183,184,139,185,185,142,186,186,143,187,188,145,188,189,147,190,191,149,191,192,151,193,193,153,194,195,155,195,196,157,196,197,159,198,199,161,199,200,163,200,202,165,201,203,167,203,204,169,204,205,171,205,207,173,206,208,175,208,210,177,209,211,179,209,211,180,208,210,180,206,209,180,205,207,180,204,206,180,202,205,180,201,204,180,199,203,180,198,202,180,197,200,180,196,199,180,194,198,180,193,197,180,191,195,180,190,194,180,189,193,180,187,192,180,186,191,180,185,190,180,183,188,180,182,187,180,180,186,180,179,185,180,178,183,180,177,182,180,175,181,180,174,180,180,173,179,180,172,178,180,170,177,180,170,176,180,168,175,180,167,174,180,166,172,180,165,172,180,164,170,180,163,169,180,162,168,180,161,167,180,159,166,180,158,165,180,157,164,180,156,163,181,155,162,180,154,161,181,153,159,180,152,159,181,150,157,180,150,156,181,148,155,181,147,154,181,145,152,180,143,151,180,141,149,179,139,148,178,137,146,178,135,145,177,133,143,177,131,142,176,129,141,176,127,139,175,125,138,175,123,136,174,121,135,174,119,133,173,117,132,172,115,130,172,113,129,172,112,127,171,109,126,170,108,124,170,105,123,169,104,122,169,101,120,168,100,119,168,98,117,167,97,116,167,95,115,167,94,114,167,93,113,166,92,113,166,90,111,165,89,111,165,88,109,165,87,109,164,85,107,164,84,107,164,83,106,163,82,105,163,80,104,162,79,103,162,77,102,162,76,101,162,75,100,161,74,99,161,72,98,160,71,97,160,70,96,159,69,95,159,67,94,159,67,95,160,68,98,161,69,102,164,70,105,165,72,108,167,72,111,169,74,114,171,75,117,173,76,121,175,77,124,177,78,127,179,79,130,181,80,133,183,81,136,184,82,140,187,83,143,188,85,146,191,85,149,192,87,152,194,88,155,196,89,159,198,90,161,200,91,165,202,92,168,204,93,171,206,93,173,206,93,175,204,92,177,202,92,179,201,91,180,198,91,182,197,90,183,195,90,185,193,89,186,191,89,188,190,89,190,188,88,192,186,88,193,184,87,195,183,87,196,181,86,198,179,86,200,177,85,201,175,85,203,173,84,205,172,84,206,170,83,208,168,83,210,166,83,211,165,82,213,162,80,214,159,78,214,153,75,214,148,72,214,142,70,214,136,67,214,130,64,214,125,61,214,119,59,214,114,56,214,108,53,214,102,50,214,96,48,214,91,45,214,85,42,214,80,39,214,73,37,214,68,34,214,62,32,214,57,29,214,51,26,214,45,23,214,39,21,214,34,18,214,28,15,214,23,14,212,20,14,209,20,13,206,19,13,203,19,13,200,19,13,197,19,13,193,18,13,190,18,13,187,18,13,184,18,12,181,17,12,178,18,12,175,17,12,172,17,12,168,17,12,165,17,12,162,16,12,159,16,11,156,16,11,153,16,11,150,16,11,147,16,11,143,15,11,140,15,11,137,15,11,135,15,10,133,14,11,132,14,10,130,14,11,128,14,10,126,13,10,125,13,10,123,13,10,122,13,10,120,12,10,118,12,10,116,12,10,115,12,9,113,11,10,111,11,9,110,11,10,108,11,9,106,10,9,105,10,9,103,10,9,101,10,9,99,9,9,98,9,9,96,9,9,95,9,13,96,8,24,102,8,33,107,8,43,112,8,53,117,7,63,123,7,73,128,6,83,133,6,92,138,5,102,144,5,112,149,5,122,155,5,132,160,4,142,165,4,151,170,3,161,176,3,171,181,3,181,186,3,191,191,2,201,197,2,210,202,1,220,207,1,230,212,1,240,218,0,250,223,0,254,225,1,253,223,2,253,221,4,252,219,6,251,217,8,250,215,10,249,214,12,248,211,13,248,210,15,247,208,17,246,206,19,245,204,21,244,202,23,243,200,24,243,199,27,242,196,28,241,195,30,240,193,32,239,191,34,238,189,35,238,187,38,237,185,39,236,184,41,235,181,43,234,180,45,234,179,45,235,179,43,236,178,41,237,179,39,237,178,37,238,178,36,239,178,34,240,178,32,241,178,30,242,178,28,242,178,26,243,178,25,244,178,23,245,178,21,246,177,19,247,178,17,247,177,15,249,177,14,249,177,11,250,177,10,251,177,8,252,177,6,252,177,4,254,177,3,254,177,1,253,0,0,249,0,1,245,1,1,242,2,2,238,3,3,234,3,3,231,4,4,227,4,5,223,5,6,219,6,6,216,7,7,212,7,7,208,8,8,204,8,9,201,9,10,197,10,10,193,10,11,189,11,11,186,12,12,182,12,13,179,13,14,175,13,14,171,14,15,167,15,16,164,16,17,162,15,16,163,15,16,163,14,15,164,14,14,164,13,13,165,12,13,166,11,12,166,11,12,167,10,11,167,10,10,168,9,9,169,8,9,169,8,8,170,7,8,170,6,7,171,6,6,171,5,5,172,5,5,173,4,4,174,3,4,174,2,3,175,2,2,175,1,1,176,1,1,176,0,0,254,252,255,253,246,254,252,241,255,251,235,254,250,230,254,248,224,254,248,219,254,246,213,254,245,208,254,244,202,253,243,196,254,242,191,253,241,185,253,239,180,253,239,174,253,237,168,253,236,163,253,235,157,252,234,152,253,233,146,252,232,141,252,231,135,252,230,130,252,228,124,252,227,119,252,227,116,252,229,116,252,229,116,252,231,116,252,232,116,252,233,116,253,234,116,252,235,116,253,236,116,253,237,116,253,238,116,253,240,116,253,241,116,253,242,116,253,243,116,253,244,116,254,245,116,254,246,117,254,247,116,254,249,117,254,250,116,254,251,117,254,252,116,254,253,117,255,254,117,255,170,0,251,167,0,249,163,0,248,160,0,246,157,0,244,153,0,242,150,0,241,147,0,239,144,0,238,140,0,236,137,0,234,133,0,232,130,0,231,127,0,229,124,0,227,120,0,226,117,0,224,113,0,222,110,0,221,107,0,219,104,0,217,100,0,215,97,0,214,94,0,212,91,0,211]),weakEchoAlpha=new Map();
+ function weakEchoOpacity(r,g,b){
+  const key=(r<<16)|(g<<8)|b;
+  if(weakEchoAlpha.has(key))return weakEchoAlpha.get(key);
+  let best=Infinity,index=0;
+  for(let i=0;i<reflectivityPalette.length;i+=3){
+   const dr=r-reflectivityPalette[i],dg=g-reflectivityPalette[i+1],db=b-reflectivityPalette[i+2],d=dr*dr+dg*dg+db*db;
+   if(d<best){best=d;index=i/3;if(!d)break;}
+  }
+  // A color-derived estimate, not a modification of NOAA's underlying radar.
+  // Unknown colors are deliberately left alone.
+  const dbz=(index-137)/5,alpha=best>200?255:Math.round(255*Math.max(0,Math.min(1,(dbz-3)/7)));
+  if(weakEchoAlpha.size>=4096)weakEchoAlpha.clear();
+  weakEchoAlpha.set(key,alpha);return alpha;
+ }
+ async function filterLocalImage(img){
+  try{
+   const canvas=document.createElement('canvas');
+   canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});
+   ctx.drawImage(img,0,0);
+   const pixels=ctx.getImageData(0,0,canvas.width,canvas.height),data=pixels.data;
+   for(let i=0;i<data.length;i+=4){
+    if(data[i+3])data[i+3]=Math.round(data[i+3]*weakEchoOpacity(data[i],data[i+1],data[i+2])/255);
+   }
+   ctx.putImageData(pixels,0,0);
+   // Encode and decode once during buffering, never during animation.
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+   if(!blob)return img;
+   const url=URL.createObjectURL(blob);
+   try{
+    const filtered=new Image();
+    await new Promise((resolve,reject)=>{filtered.onload=resolve;filtered.onerror=reject;filtered.src=url;});
+    if(filtered.decode)await filtered.decode().catch(()=>{});
+    filtered.wvFiltered=true;return filtered;
+   }finally{URL.revokeObjectURL(url);}
+  }catch{return img;}
+ }
+ function cancelPendingImages(){
+  for(const cancel of [...pendingImages.values()])cancel();
+ }
+ function getImage(url,priority='auto'){
   if(frameCache.has(url))return frameCache.get(url);
   const promise=new Promise((resolve,reject)=>{
-   const img=new Image();let timer=setTimeout(()=>{img.onload=img.onerror=null;reject(Error('Radar image timed out'));},15000);
-   img.onload=()=>{clearTimeout(timer);resolve(img);};img.onerror=()=>{clearTimeout(timer);reject(Error('Radar image unavailable'));};img.src=url;
-  }).catch(e=>{frameCache.delete(url);throw e;});
+   const img=new Image(),local=url.startsWith(localService+'/');
+   if(local)img.crossOrigin='anonymous';
+   img.fetchPriority=priority;
+   let timer;
+   const clean=()=>{clearTimeout(timer);if(pendingImages.get(url)===cancel)pendingImages.delete(url);img.onload=img.onerror=null;};
+   const cancel=()=>{clean();img.removeAttribute('src');reject(Error('Radar image cancelled'));};
+   pendingImages.set(url,cancel);
+   timer=setTimeout(()=>{cancel();},15000);
+   img.onload=async()=>{clean();if(img.decode)await img.decode().catch(()=>{});resolve(local?await filterLocalImage(img):img);};
+   img.onerror=()=>{clean();reject(Error('Radar image unavailable'));};img.src=url;
+  }).catch(e=>{if(frameCache.get(url)===promise)frameCache.delete(url);throw e;});
   frameCache.set(url,promise);return promise;
  }
  function timestampText(f){
@@ -1784,81 +1986,188 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
   return time+' · '+(age===0?'Now':age+'m ago');
  }
  function updatePlaybackControls(){
-  slider.max=String(Math.max(0,frames.length-1));slider.value=String(selected);slider.disabled=frames.length<2;
-  play.disabled=frames.length<2;play.setAttribute('aria-pressed',String(playing));play.setAttribute('aria-label',playing?'Pause radar animation':'Play radar animation');play.textContent=playing?'Ⅱ':'▶';
+  slider.max=String(Math.max(0,frames.length-1));slider.value=String(selected);slider.disabled=viewportChanging||frames.length<2;
+  play.disabled=!playing&&(viewportChanging||frames.length<2);play.setAttribute('aria-pressed',String(playing));play.setAttribute('aria-label',playing?'Pause radar animation':'Play radar animation');play.textContent=playing?'Ⅱ':'▶';
  }
- function stopPlayback(){playing=false;clearTimeout(playTimer);playTimer=null;updatePlaybackControls();}
+ function pauseForViewport(){
+  if(!playing)return;
+  buffering=true;bufferDone=false;loopFrames=[];
+  ++playEpoch;clearTimeout(playTimer);playTimer=null;
+  play.setAttribute('aria-pressed','true');play.setAttribute('aria-label','Pause radar animation');play.textContent='Ⅱ';play.disabled=false;
+  stamp.textContent='Updating radar…';
+ }
+ function stopPlayback(){playing=false;buffering=false;++playEpoch;clearTimeout(playTimer);playTimer=null;updatePlaybackControls();if(frames[selected]&&frameLoadedKey)stamp.textContent=timestampText(frames[selected]);}
+ function displayFrame(index,img,v,url){
+  $('radarRetry').hidden=true;updateSource(frames[index],img);
+  if(frameLoadedKey===url&&overlay){selected=index;updatePlaybackControls();stamp.textContent=timestampText(frames[index]);return;}
+  const next=L.imageOverlay(img,v.bounds,{opacity:settings.radarOpacity/100,pane:'nwsRadarPane',interactive:false,alt:'NOAA weather radar reflectivity'}).addTo(map);
+  if(overlay)overlay.remove();overlay=next;frameLoadedKey=url;selected=index;updatePlaybackControls();stamp.textContent=timestampText(frames[index]);
+ }
+ function readyIndices(){return frames.map((f,i)=>readyImages.has(frameURL(f,viewport))?i:-1).filter(i=>i>=0);}
+ function bufferStatus(){
+  if(!buffering)return;
+  const count=readyIndices().length;
+  stamp.textContent='Preparing radar · '+count+'/'+frames.length;
+ }
  async function showFrame(index){
   if(!map||panel.hidden||!frames.length)return false;
-  const num=Math.max(0,Math.min(index,frames.length-1)),frame=frames[num],v=viewport||(viewport=boundsForMap()),url=frameURL(frame,v),serial=++frameSerial;
-  selected=num;updatePlaybackControls();framePending=true;
-  if(frameLoadedKey===url){framePending=false;stamp.textContent=timestampText(frame);return true;}
-  stamp.textContent='Loading radar…';
+  const num=Math.max(0,Math.min(index,frames.length-1)),frame=frames[num],v=viewport||(viewport=boundsForMap()),url=frameURL(frame,v),serial=++frameSerial,epoch=bufferEpoch;
+  framePending=true;
+  if(frameLoadedKey===url){updateSource(frame,readyImages.get(url));selected=num;updatePlaybackControls();framePending=false;stamp.textContent=timestampText(frame);return true;}
+  if(!frameLoadedKey)stamp.textContent='Loading latest radar…';
   try{
-   const img=await getImage(url);if(serial!==frameSerial||panel.hidden)return false;
-   if(overlay)overlay.remove();
-   overlay=L.imageOverlay(img,v.bounds,{opacity:.78,pane:'nwsRadarPane',interactive:false,alt:'NOAA weather radar reflectivity'}).addTo(map);
-   frameLoadedKey=url;stamp.textContent=timestampText(frame);return true;
-  }catch{if(serial===frameSerial){stamp.textContent='Radar unavailable · tap retry';stopPlayback();}return false;}
-  finally{if(serial===frameSerial)framePending=false;}
+   const img=readyImages.get(url)||await getImage(url,'high');if(panel.hidden||viewport!==v||epoch!==bufferEpoch||viewportChanging)return false;
+   readyImages.set(url,img);if(serial!==frameSerial)return false;displayFrame(num,img,v,url);if(buffering)tryStartPlayback();return true;
+  }catch{
+   if(serial===frameSerial&&!frameLoadedKey&&!buffering)stamp.textContent='Waiting for radar…';
+   return false;
+  }finally{if(serial===frameSerial)framePending=false;}
  }
- async function loadFrames(force=false){
+ async function loadFrames(force=false,forceNational=false,reselect=false){
   if(!map||panel.hidden)return;
-  const generation=++mapGeneration,wasLatest=selected>=frames.length-1,oldTime=frames[selected]?.time;
-  if(force||!frames.length||Date.now()-lastFrameQuery>=180000){
-   if(!frameQueryPromise)frameQueryPromise=getCatalog().finally(()=>{frameQueryPromise=null;});
-   let next;
-   try{next=await frameQueryPromise;if(!next.length)throw Error('empty');}catch{next=frames.length?frames:[{id:null,time:null}];}
+  $('radarRetry').hidden=true;
+  const generation=++mapGeneration,v=boundsForMap(),changed=!viewport||v.bbox!==viewport.bbox||v.size!==viewport.size;
+  let source=forceNational?'national':preferredSource();
+  const wasLatest=reselect||changed||!frames.length||selected>=frames.length-1,oldTime=frames[selected]?.time;
+  // Cancel obsolete buffers before changing their shared frame catalog.
+  ++bufferEpoch;++frameSerial;framePending=false;bufferDone=false;
+  viewportChanging=true;pauseForViewport();play.disabled=!playing;slider.disabled=true;
+  if(changed||source!==frameSource){cancelPendingImages();stamp.textContent='Loading latest radar…';}
+  if(force||reselect||source!==frameSource||!frames.length||Date.now()-lastFrameQuery>=180000){
+   let next,catalogReused=!force&&source===frameSource&&catalogFrames.length&&Date.now()-lastFrameQuery<180000;
+   if(catalogReused)next=catalogFrames;
+   if(!next&&source!=='national'){
+    try{next=await localCatalog(source,force);}catch{localFailed.set(source,Date.now());source='national';}
+   }
+   if(!next&&source==='national'){
+    if(!force&&frameSource==='national'&&frames.length&&Date.now()-lastFrameQuery<180000){next=catalogFrames.length?catalogFrames:frames;catalogReused=true;}
+    else{
+     if(!frameQueryPromise)frameQueryPromise=getCatalog().finally(()=>{frameQueryPromise=null;});
+     try{next=await frameQueryPromise;if(!next.length)throw Error('empty');}catch{next=frameSource==='national'&&catalogFrames.length?catalogFrames:[{id:null,time:null}];}
+    }
+   }
    if(generation!==mapGeneration||panel.hidden)return;
-   frames=next;lastFrameQuery=Date.now();
-   selected=wasLatest?frames.length-1:Math.max(0,frames.findIndex(f=>f.time===oldTime));if(!Number.isFinite(selected))selected=frames.length-1;
-  }
+   const switched=source!==frameSource;
+   catalogFrames=next;frames=sampleRadarFrames(next);updateMenuZoom();frameSource=source;if(!catalogReused)lastFrameQuery=Date.now();
+   const match=frames.findIndex(f=>f.time===oldTime);
+   selected=wasLatest||switched||match<0?frames.length-1:match;
+   if(switched){frameCache.clear();readyImages.clear();frameLoadedKey='';}
+  }else if(changed)selected=frames.length-1;
   if(generation!==mapGeneration||panel.hidden)return;
-  viewport=boundsForMap();updatePlaybackControls();await showFrame(selected);
+  if(changed){frameCache.clear();readyImages.clear();frameLoadedKey='';}
+  viewport=v;viewportChanging=false;const keep=new Set(frames.map(f=>frameURL(f,v)));
+  for(const key of frameCache.keys())if(!keep.has(key))frameCache.delete(key);
+  for(const key of readyImages.keys())if(!keep.has(key))readyImages.delete(key);
+  bufferDone=false;const epoch=++bufferEpoch;
+  updatePlaybackControls();
+  const wanted=selected,current=()=>epoch===bufferEpoch&&!panel.hidden;
+  // Give the newest visible frame uncontested network/decoding priority.
+  // History begins only when the initial frame has been displayed or failed.
+  await showFrame(wanted);
+  if(!current())return;
+  const queue=frames.map((f,i)=>i).reverse().filter(i=>i!==wanted);
+  const worker=async()=>{while(current()&&queue.length){
+   const i=queue.shift(),url=frameURL(frames[i],v);
+   try{
+    const img=readyImages.get(url)||await getImage(url);
+    if(!current())return;
+    readyImages.set(url,img);
+    if(!frameLoadedKey&&!framePending){displayFrame(i,img,v,url);}
+    if(buffering)tryStartPlayback();
+   }catch{}
+  }};
+  await Promise.all(Array.from({length:3},worker));
+  if(!current())return;
+  bufferDone=true;
+  if(frameSource!=='national'&&!readyIndices().length){
+   localFailed.set(frameSource,Date.now());pauseForViewport();
+   await loadFrames(false,true);return;
+  }
+  if(!frameLoadedKey&&!playing){
+   const ready=readyIndices();if(ready.length)await showFrame(ready.at(-1));else{stamp.textContent='Radar unavailable · tap retry';$('radarRetry').hidden=false;}
+  }
+  if(buffering)tryStartPlayback();
  }
- function playTick(){
-  if(!playing||panel.hidden)return;
-  const next=selected>=frames.length-1?0:selected+1;
-  showFrame(next).then(ok=>{if(playing&&ok)playTimer=setTimeout(playTick,next===frames.length-1?1000:340);});
+ function tryStartPlayback(){
+  if(!playing||!buffering||panel.hidden||!viewport||viewportChanging)return;
+  const ready=readyIndices();
+  // Start with a useful recent loop; add newly loaded frames at the next wrap.
+  if(ready.length<Math.min(4,frames.length)&&!bufferDone){bufferStatus();return;}
+  if(ready.length<2){stopPlayback();stamp.textContent='Not enough radar frames · tap retry';$('radarRetry').hidden=false;return;}
+  buffering=false;loopFrames=ready;playTick(true,playEpoch);
  }
- play.addEventListener('click',()=>{if(playing){stopPlayback();return;}if(frames.length<2)return;playing=true;updatePlaybackControls();playTick();});
+ function playTick(first=false,epoch=playEpoch){
+  if(!playing||buffering||panel.hidden||epoch!==playEpoch)return;
+  let idx=loopFrames.indexOf(selected),next;
+  if(first||idx<0||idx===loopFrames.length-1){
+   loopFrames=readyIndices();next=loopFrames[0];
+  }else next=loopFrames[idx+1];
+  if(next===undefined){stopPlayback();return;}
+  const frame=frames[next],url=frameURL(frame,viewport),img=readyImages.get(url);
+  if(!img){stopPlayback();return;}
+  // All playback images are decoded and resident before being put on the map.
+  ++frameSerial;framePending=false;displayFrame(next,img,viewport,url);
+  schedulePlayback(epoch);
+ }
+ function schedulePlayback(epoch=playEpoch){
+  clearTimeout(playTimer);
+  if(playing&&!buffering&&!panel.hidden&&epoch===playEpoch){
+   const delay=(selected===loopFrames.at(-1)?650:220)/settings.radarSpeed;
+   playTimer=setTimeout(()=>playTick(false,epoch),delay);
+  }
+ }
+ speedButton.addEventListener('click',()=>{
+  settings.radarSpeed=radarSpeeds[(radarSpeeds.indexOf(settings.radarSpeed)+1)%radarSpeeds.length];
+  updateSpeed();save();schedulePlayback();
+ });
+ play.addEventListener('click',()=>{clearTimeout(sliderTimer);if(playing){stopPlayback();return;}if(frames.length<2)return;++frameSerial;framePending=false;playing=true;buffering=true;++playEpoch;updatePlaybackControls();tryStartPlayback();});
  let sliderTimer;
- slider.addEventListener('input',()=>{stopPlayback();clearTimeout(sliderTimer);const value=+slider.value;sliderTimer=setTimeout(()=>showFrame(value),100);});
- $('radarRetry').addEventListener('click',()=>{if(!map){const c=forecastCity();showMap(c.lat,c.lon,true);return;}stopPlayback();frameCache.clear();frameLoadedKey='';loadFrames(true);});
+ slider.addEventListener('input',()=>{
+  const value=+slider.value;
+  stopPlayback();clearTimeout(sliderTimer);++frameSerial;framePending=false;
+  slider.value=String(value);
+  const v=viewport,epoch=bufferEpoch,frame=frames[value];
+  if(!v||!frame||viewportChanging)return;
+  const url=frameURL(frame,v);
+  if(frameLoadedKey===url||readyImages.has(url)){showFrame(value);return;}
+  stamp.textContent='Loading selected frame…';framePending=true;
+  sliderTimer=setTimeout(async()=>{
+   if(panel.hidden||viewport!==v||epoch!==bufferEpoch||viewportChanging)return;
+   const requestedSerial=frameSerial+1;
+   if(!await showFrame(value)&&frameSerial===requestedSerial){
+    updatePlaybackControls();stamp.textContent='Selected frame unavailable';
+   }
+  },50);
+ });
+ $('radarRetry').addEventListener('click',()=>{if(!map){const c=forecastCity();showMap(c.lat,c.lon,true);return;}stopPlayback();++bufferEpoch;cancelPendingImages();frameCache.clear();readyImages.clear();frameLoadedKey='';loadFrames(true);});
  let focusSerial=0;
- async function showMap(lat,lon,force=false,isGPS=false){
+ async function showMap(lat,lon,force=false,isGPS=false,zoom=8){
   const serial=++focusSerial;
   try{
    const m=await ensureMap(lat,lon);if(serial!==focusSerial||panel.hidden)return;
    const changed=!mapCenter||Math.abs(mapCenter.lat-lat)>0.0005||Math.abs(mapCenter.lon-lon)>0.0005;
    mapCenter={lat,lon};
-   if(force||changed)m.setView([lat,lon],8,{animate:false});else m.invalidateSize({pan:false});
+   if(force||changed)m.setView([lat,lon],zoom,{animate:false});else m.invalidateSize({pan:false});
    if(gpsDot){gpsDot.remove();gpsDot=null;}
    if(isGPS)gpsDot=L.circleMarker([lat,lon],{radius:6,color:'#fff',weight:2,fillColor:'#168cff',fillOpacity:1,interactive:false}).addTo(m);
-   if(!frames.length||changed||force)scheduleViewport();else{viewport=null;scheduleViewport();}
-  }catch{if(serial===focusSerial&&!panel.hidden)stamp.textContent='Map unavailable · tap retry';}
+   if(!frames.length||changed||force)scheduleViewport();else scheduleViewport();
+  }catch{if(serial===focusSerial&&!panel.hidden){stamp.textContent='Map unavailable · tap retry';$('radarRetry').hidden=false;}}
  }
- function suspendMap(){stopPlayback();++focusSerial;++mapGeneration;++frameSerial;clearTimeout(refreshTimer);clearTimeout(sliderTimer);framePending=false;}
+ function suspendMap(){cancelPendingImages();stopPlayback();++focusSerial;++mapGeneration;++frameSerial;++bufferEpoch;clearTimeout(refreshTimer);clearTimeout(sliderTimer);framePending=false;}
  setInterval(()=>{if(!panel.hidden&&map&&!playing&&!framePending)loadFrames(false);},180000);
  function forecastCity(){return cities[settings.location]||cities.pgh;}
- function centerCity(force=false){const city=forecastCity();showMap(city.lat,city.lon,force);return city.name;}
+ function centerCity(force=false,zoom=8){const city=forecastCity();showMap(city.lat,city.lon,force,false,zoom);return city.name;}
  function setRadarStatus(message,linger=false){clearTimeout(statusTimer);status.textContent=message;status.hidden=!message;if(message&&!linger)statusTimer=setTimeout(()=>{status.hidden=true;},5000);}
- function updateLocationButton(){const using=settings.radarUseGPS===true,label=using?'Reset to '+forecastCity().name:'Center on my location';locationButton.title=label;locationButton.setAttribute('aria-label',label);locationButton.setAttribute('aria-pressed',String(using));}
+ function updateLocationButton(){const using=settings.radarUseGPS===true,label='Choose radar location'+(using?' (using GPS)':'');locationButton.title=label+' · approximate city/ZIP lookup via BigDataCloud';locationButton.setAttribute('aria-label',label+'; approximate city and ZIP lookup via BigDataCloud');locationButton.setAttribute('aria-pressed',String(using));const recenter=$('radarRecenter'),recenterLabel=using?'Recenter on my location':'Recenter on '+forecastCity().name;recenter.title=recenterLabel;recenter.setAttribute('aria-label',recenterLabel);}
  function distanceMiles(lat1,lon1,lat2,lon2){
  const rad=Math.PI/180, dLat=(lat2-lat1)*rad,dLon=(lon2-lon1)*rad;
  const a=Math.sin(dLat/2)**2+Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLon/2)**2;
  return 3958.7613*2*Math.asin(Math.sqrt(Math.max(0,Math.min(1,a))));
 }
- function showConsent(){
-  phase='ask';detected=null;consent.hidden=false;yes.disabled=false;
-  consentTitle.textContent='Find my location?';
-  consentText.textContent='Your device location is sent to BigDataCloud for city/ZIP lookup (it uses location and IP data to improve its services), and used to center the radar if within 50 miles of '+forecastCity().name+'.';
-  no.textContent='Cancel';yes.textContent='Find location';yes.focus({preventScroll:true});
- }
  async function lookupLocation(latitude,longitude){
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),4500);
   try{
-   const q=new URLSearchParams({latitude:String(latitude),longitude:String(longitude),localityLanguage:'en'});
+   const q=new URLSearchParams({latitude:latitude.toFixed(3),longitude:longitude.toFixed(3),localityLanguage:'en'});
    const r=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?'+q,{signal:controller.signal,credentials:'omit',cache:'no-store'});
    if(!r.ok)throw Error('lookup');
    const data=await r.json();
@@ -1870,12 +2179,12 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
   }catch{return '';}finally{clearTimeout(timeout);}
  }
  function prettyAccuracy(m){if(!Number.isFinite(m)||m<0)return 'Accuracy unknown';const ft=m*3.28084;return 'Accuracy ±'+(ft<5280?Math.round(ft)+' ft':(ft/5280).toFixed(1)+' mi');}
- function centerGPS(review=false){
+ function centerGPS(review=false,recenter=false){
   const id=++requestId,current=()=>id===requestId&&!panel.hidden;
-  if(review){phase='locating';consentTitle.textContent='Finding location…';consentText.textContent='Waiting for your device.';yes.disabled=true;no.textContent='Cancel';}
+  if(review){phase='locating';detected=null;consent.hidden=true;setRadarStatus('Finding location… · approximate city/ZIP lookup by BigDataCloud',true);}
   else setRadarStatus('Finding location…',true);
-  const fallback=()=>{if(!current())return;lastGPSCheck=Date.now();lastGPSPoint=null;centerCity();setRadarStatus('Location unavailable · '+forecastCity().name);
-   if(review){phase='failed';consentTitle.textContent='Location unavailable';consentText.textContent='Check location permission or use an HTTPS page.';no.textContent='Use '+forecastCity().name;yes.textContent='Retry';yes.disabled=false;}
+  const fallback=()=>{if(!current())return;lastGPSCheck=Date.now();lastGPSPoint=null;centerCity(recenter,recenter?9:8);setRadarStatus('Location unavailable · '+forecastCity().name);
+   if(review){phase='failed';consent.hidden=false;setRadarStatus('');consentTitle.textContent='Location unavailable';consentText.textContent='Check location permission or use an HTTPS page.';no.textContent='Use '+forecastCity().name;yes.textContent='Retry';yes.disabled=false;}
    updateLocationButton();
   };
   if(!navigator.geolocation||!window.isSecureContext){fallback();return;}
@@ -1889,13 +2198,13 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
    if(!current())return;
    const label=(place||coords)+' · '+distance.toFixed(1)+' mi from '+city.name;
    if(review){
-    detected={latitude,longitude,within,label};phase='review';consentTitle.textContent='Detected location';
+    detected={latitude,longitude,within,label};phase='review';consent.hidden=false;setRadarStatus('');consentTitle.textContent='Detected location';
     consentText.textContent=(place||coords)+'\n'+distance.toFixed(1)+' miles from '+city.name+'\n'+prettyAccuracy(accuracy)+(within?'':'\nOutside 50 miles — radar will use '+city.name+'.');
     yes.textContent='Use location';yes.disabled=!within;no.textContent='Use '+city.name;
    }else{
     lastGPSCheck=Date.now();
-    if(within){if(!lastGPSPoint||distanceMiles(lastGPSPoint.latitude,lastGPSPoint.longitude,latitude,longitude)>=1){showMap(latitude,longitude,false,true);lastGPSPoint={latitude,longitude};}setRadarStatus(label);}
-    else{lastGPSPoint=null;centerCity();setRadarStatus(label+' · Using '+city.name);}
+    if(within){if(recenter||!lastGPSPoint||distanceMiles(lastGPSPoint.latitude,lastGPSPoint.longitude,latitude,longitude)>=1){showMap(latitude,longitude,recenter,true,recenter?9:8);lastGPSPoint={latitude,longitude};}setRadarStatus(label);}
+    else{lastGPSPoint=null;centerCity(recenter,recenter?9:8);setRadarStatus(label+' · Using '+city.name);}
    }
   },fallback,{enableHighAccuracy:true,timeout:8000,maximumAge:0});}catch{fallback();}
  }
@@ -1904,7 +2213,7 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
   if(!panel.hidden)return;
   previousInert=background.map(el=>el.inert);
   for(const el of background)el.inert=true;
-  panel.hidden=false;nav.classList.add('radar-active');open.setAttribute('aria-pressed','true');
+  panel.hidden=false;applyRadarTheme();nav.classList.add('radar-active');open.setAttribute('aria-pressed','true');
   $('dailyFocus').setAttribute('aria-pressed','false');$('hourlyFocus').setAttribute('aria-pressed','false');
   sizeRadar();
   consent.hidden=true;setRadarStatus('');locationButton.hidden=false;updateLocationButton();
@@ -1914,7 +2223,7 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
  }
  function closeRadar(){
   if(panel.hidden)return;
-  ++requestId;suspendMap();panel.hidden=true;consent.hidden=true;locationButton.hidden=true;setRadarStatus('');
+  ++requestId;suspendMap();setRadarMenu(false);clearTimeout(zoomToastTimer);zoomToast.hidden=true;panel.hidden=true;consent.hidden=true;locationButton.hidden=true;setRadarStatus('');
   nav.classList.remove('radar-active');open.setAttribute('aria-pressed','false');
   background.forEach((el,i)=>el.inert=previousInert[i]);
   bandOptions();
@@ -1922,11 +2231,20 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
  open.setAttribute('aria-controls','radarPanel');open.setAttribute('aria-pressed','false');
  open.addEventListener('click',openRadar);
  function resetLocation(){++requestId;detected=null;consent.hidden=true;settings.radarUseGPS=false;settings.radarLookupConsent=false;save();lastGPSCheck=0;lastGPSPoint=null;setRadarStatus('');centerCity(true);updateLocationButton();}
- locationButton.addEventListener('click',()=>{if(settings.radarUseGPS)resetLocation();else showConsent();});
- no.addEventListener('click',()=>{++requestId;consent.hidden=true;detected=null;setRadarStatus('');centerCity();updateLocationButton();locationButton.focus({preventScroll:true});});
+ locationButton.addEventListener('click',()=>centerGPS(true));
+ $('radarRecenter').addEventListener('click',()=>{
+  showZoomToast(9);
+  if(!map){if(settings.radarUseGPS)centerGPS(false,true);else centerCity(true,9);return;}
+  if(settings.radarUseGPS&&!lastGPSPoint){centerGPS(false,true);return;}
+  const city=forecastCity(),point=settings.radarUseGPS?lastGPSPoint:{latitude:city.lat,longitude:city.lon};
+  // Displayed zoom is 13 minus Leaflet zoom; return to displayed Zoom 4.
+  map.setView([point.latitude,point.longitude],9,{animate:false});
+ });
+
+ no.addEventListener('click',()=>{resetLocation();phase='idle';locationButton.focus({preventScroll:true});});
  yes.addEventListener('click',()=>{
   if(consent.hidden)return;
-  if(phase==='ask'||phase==='failed'){centerGPS(true);return;}
+  if(phase==='failed'){centerGPS(true);return;}
   if(phase==='review'&&detected?.within){
    settings.radarUseGPS=true;settings.radarLookupConsent=true;save();
    showMap(detected.latitude,detected.longitude,true,true);lastGPSCheck=Date.now();lastGPSPoint={latitude:detected.latitude,longitude:detected.longitude};setRadarStatus(detected.label);
@@ -1934,7 +2252,7 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
   }
  });
  for(const id of ['dailyFocus','hourlyFocus'])$(id).addEventListener('click',closeRadar,true);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopImmediatePropagation();closeRadar();open.focus({preventScroll:true});}},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopImmediatePropagation();if(!radarMenu.hidden){setRadarMenu(false);menuButton.focus({preventScroll:true});return;}closeRadar();open.focus({preventScroll:true});}},true);
  new ResizeObserver(sizeRadar).observe(nav);window.addEventListener('resize',sizeRadar);
 })();
 // WeatherView is an app interface, not a text editor.

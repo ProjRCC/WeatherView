@@ -824,7 +824,7 @@ html[data-theme="light"] #radarConsent #radarYes{background:#bdc5ce;color:#111;}
 #pageTabs.hourly-active:not(.radar-active) #dailyFocus .daily-icon{width:18px;height:18px;flex:none;}
 /* All three full-width view tabs share identical display typography. */
 :root #pageTabs:is(.radar-active,:not(.hourly-active)) :is(#radarOpen,#dailyFocus,#hourlyFocus){font-size:calc(13px * var(--settings-scale,1))!important;font-weight:650;line-height:1.1;}
-/* V3.09: flat navigation with a whitespace-only separation between views and categories. */
+/* V3.10: flat navigation with a whitespace-only separation between views and categories. */
 #pageTabs.hourly-active:not(.radar-active){grid-template-columns:minmax(0,.8fr) minmax(0,1fr) clamp(5px,1.4vw,12px) minmax(0,.8fr) repeat(4,minmax(0,1.15fr));}
 #pageTabs.hourly-active:not(.radar-active)::after{display:none!important;}
 #hourlyPanel{position:relative;}
@@ -877,7 +877,7 @@ html[data-theme="light"] #pageTabs.radar-active #radarLocationButton[aria-presse
 #radarConsent h2{font-size:15px;margin-bottom:4px;}
 #radarConsent p{font-size:12px;margin-bottom:8px;}
 #radarConsent button{min-height:32px;font-size:12px;}
-/* V3.09: native radar map, no third-party website iframe or navigation. */
+/* V3.10: native radar map, no third-party website iframe or navigation. */
 #pageTabs.radar-active{grid-template-columns:repeat(3,minmax(0,1fr));}
 #pageTabs.radar-active #radarOpen{grid-column:1;}
 #pageTabs.radar-active #dailyFocus{grid-column:2;}
@@ -924,12 +924,12 @@ html[data-theme="light"] #pageTabs.radar-active #radarLocationButton[aria-presse
 #radarPanel[data-radar-theme="dark"] #radarMap{background:#14181d;}
 #radarMap a{touch-action:manipulation;}
 #radarStatus{top:9px;left:8px;transform:none;max-width:calc(100% - 64px);text-align:left;}
-/* V3.09: daily temperature, radar, hourly categories. */
+/* V3.10: daily temperature, radar, hourly categories. */
 #pageTabs #dailyFocus,#pageTabs.radar-active #dailyFocus,#pageTabs.hourly-active:not(.radar-active) #dailyFocus{grid-column:1;}
 #pageTabs #radarOpen,#pageTabs.radar-active #radarOpen,#pageTabs.hourly-active:not(.radar-active) #radarOpen{grid-column:2;}
 #pageTabs.hourly-active:not(.radar-active){grid-template-columns:minmax(0,1.18fr) minmax(0,.85fr) minmax(0,4.4fr);}
 
-/* V3.09: slightly taller bottom navigation and radar controls. */
+/* V3.10: slightly taller bottom navigation and radar controls. */
 #pageTabs :is(#radarOpen,#dailyFocus,#hourlyFocus),#pageTabs #hourlyBands button{min-height:38px;}
 #radarPlaybackRow button{height:38px;}
 #radarTimeline{min-height:24px;}
@@ -954,10 +954,6 @@ html[data-theme="light"] #pageTabs.radar-active #radarLocationButton[aria-presse
 @media(max-width:360px){
  #radarPanel #radarStatus,#radarZoomToast{max-width:calc(100% - 90px);}
 }
-
-/* The old forecast must not paint during bottom-navigation preparation. */
-#dashboard[data-forecast-preparing]{opacity:0!important;transition:none!important;}
-
 /* Small neutral bullet separators, not dividers or additional controls. */
 #hourlyPanel .controls .spacer,html[data-theme="light"] #hourlyPanel .controls .spacer{
  display:grid;place-items:center;width:auto;height:auto;min-width:5px;background:none;color:var(--muted);font-size:11px;line-height:1;align-self:center;justify-self:center;
@@ -968,6 +964,9 @@ html[data-theme="light"] #pageTabs.radar-active #radarLocationButton[aria-presse
 #pageTabs.hourly-active:not(.radar-active){grid-template-columns:minmax(0,1.18fr) 6px minmax(0,.85fr) 6px minmax(0,4.4fr);column-gap:2px;}
 #pageTabs #radarOpen,#pageTabs.radar-active #radarOpen,#pageTabs.hourly-active:not(.radar-active) #radarOpen{grid-column:3;}
 #pageTabs #hourlyFocus,#pageTabs.radar-active #hourlyFocus,#pageTabs.hourly-active:not(.radar-active) #hourlyBands{grid-column:5;}
+
+/* Clear the graph without hiding the header, controls or changing its geometry. */
+#dashboard[data-forecast-preparing] :is(#days,#dailyList){opacity:0!important;transition:none!important;}
 </style></head><body><div id="pullRefreshHint" role="status" hidden></div>
 <header><div class="top"><div id="cityGroup"><span id="cityLabel">Pittsburgh</span></div><input type="hidden" id="location" value="pgh"><div class="updated header-details"><span id="updated">14-day outlook</span></div><button id="headerAnimationToggle" type="button" aria-label="Animations" aria-pressed="true" title="Turn animations off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg></button><button id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">Light</button><button id="settingsOpen" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.5 3 2 .9 2.5-1.5 2.8 2.8-1.5 2.5.9 2 3 .5v4l-3 .5-.9 2 1.5 2.5-2.8 2.8-2.5-1.5-2 .9-.5 3h-4l-.5-3-2-.9-2.5 1.5-2.8-2.8 1.5-2.5-.9-2-3-.5v-4l3-.5.9-2-1.5-2.5 2.8-2.8 2.5 1.5 2-.9z" transform="translate(2 0) scale(.83)"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="scale" id="temperatureScale"><div class="caption">°F</div><div class="scale-inner"><div class="gradient"></div><div class="ticks" id="tempTicks"></div></div><div class="caption">SUMMARY</div></div><div id="status" role="status"></div></header>
 <div id="dashboard" class="daily-only"><aside id="dailyPanel" aria-label="Daily temperature ranges"><div class="daily-scale"><div class="ticks" id="dailyTicks"></div></div><div class="daily-list" id="dailyList"></div></aside><section id="hourlyPanel" aria-label="Hourly forecast" hidden><div class="controls"><div class="time-controls"><button type="button" class="hour-choice" id="start" aria-label="Show from" aria-expanded="false" aria-controls="hourMenu">12A</button><span class="hour-dash" aria-hidden="true">–</span><button type="button" class="hour-choice" id="end" aria-label="Show until" aria-expanded="false" aria-controls="hourMenu">12A</button><div class="time-presets"><button type="button" id="favoriteHours" aria-pressed="false" aria-label="Save current hours" title="Save current hours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.4 3.3 6.7 7.4 1.1-5.35 5.2 1.26 7.3L12 18.25 5.39 21.7l1.26-7.3L1.3 9.2l7.4-1.1Z"/><text id="favoriteNumber" x="12" y="14.8" text-anchor="middle"></text></svg></button><button type="button" data-time-mode="daylight" aria-pressed="false" title="Sunrise to sunset" aria-label="Sunrise to sunset"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button><button type="button" data-time-mode="all" aria-pressed="false" aria-label="Show all 24 hours" title="Show all 24 hours">24h</button></div></div><span class="spacer" aria-hidden="true">•</span><div class="density-buttons" aria-label="Days per screen"><button type="button" id="compactDensity" data-density="5" aria-pressed="false" aria-label="5 days; tap for 5 days, hold for 3 days" title="Tap for 5D; hold for 3D">5d</button><button type="button" data-density="7" aria-pressed="true" aria-label="7 days">7d</button><button type="button" id="extendedDensity" data-density-slot="extended" data-density="10" aria-pressed="false" aria-label="10 days; tap for 10 days, hold for 14 days" title="Tap for 10D; hold for 14D">10d</button></div><button id="summaryMode" title="Switch daily statistics between all hours and displayed hours" aria-label="24-hour totals"><span class="total-caption">Total</span><span class="total-range">24h</span></button></div><div id="noBands" hidden>Choose an hourly category above.</div><div id="forecastScrollWrap"><main id="days"><div id="empty"><strong>Getting forecast…</strong><br>Internet access is needed for the live forecast.</div></main><div id="forecastScrollTrack" hidden aria-hidden="true"><div id="forecastScrollThumb"></div></div></div>
@@ -981,7 +980,7 @@ html[data-theme="light"] #pageTabs.radar-active #radarLocationButton[aria-presse
 
 </section>
 <section id="animationDiagnostics" hidden role="dialog" aria-modal="true" aria-label="Animation settings"><div class="diag-sheet"><div class="diag-head"><strong>Animation settings</strong><span class="diag-mode" id="diagMode"></span><button id="diagClose" type="button" aria-label="Close diagnostics">✕</button></div><div class="diag-tabs" aria-label="Animation profile"><button type="button" id="diagHourly" aria-pressed="true">Hourly forecast</button><button type="button" id="diagDaily" aria-pressed="false">Daily temperature</button></div><div id="diagReferenceRow"><span id="diagReference" class="diag-note">3D × 5/4 · 5D × 1 · 7D × 6/7 · 10D × 7/10 · 14D × 7/14</span><button id="diagMultiplier" type="button" aria-pressed="true" aria-label="Animation timing multiplier">Multiplier On</button></div><div class="diag-controls"><label><span id="diagDurationTitle">Build time per day</span><output id="diagDurationLabel"></output><input type="range" id="diagDuration" min="50" max="10000" step="25" value="400"></label><label>Curve<select id="diagCurve"><option value="linear">Linear</option><option value="ease-in">Ease in</option><option value="ease-out">Ease out</option><option value="ease-in-out">Ease in/out</option><option value="smooth">Smooth</option><option value="snappy">Snappy</option></select></label><label id="diagGroupControl" hidden><span>Precip / Wind / Sun</span><output id="diagGroupLabel"></output><input type="range" id="diagGroupDuration" min="50" max="1000" step="25" value="1000"></label><div id="diagGroupNote" class="diag-note" hidden>Temperature first, then the other enabled bands together.</div><label><span id="diagDelayTitle">Start next day at</span><output id="diagDelayLabel"></output><input type="range" id="diagDelay" min="0" max="100" step="1" value="35" aria-label="Next day start percentage of build time" aria-describedby="diagGroupNote"></label><div class="diag-mode">Estimated total <output id="diagTotalLabel" style="display:block;font-weight:650;color:var(--text)"></output></div><label><span>Number fade</span><output id="diagFadeLabel"></output><input type="range" id="diagFade" min="0" max="2000" step="25" value="250"></label><label>Numbers appear<select id="diagNumberMode"><option value="per-day">Per day</option><option value="at-end">At end</option></select><span id="diagDailyNumbers" hidden>At end</span></label></div><div id="diagDensityBlock"><div class="diag-note">Preview day count</div><div class="diag-tabs" aria-label="Preview day count"><button type="button" data-diag-density="3">3D</button><button type="button" data-diag-density="5">5D</button><button type="button" data-diag-density="7">7D</button><button type="button" data-diag-density="10">10D</button><button type="button" data-diag-density="14">14D</button></div><div id="diagEstimates" class="diag-note"></div></div><div class="diag-actions"><button id="diagReplay" type="button">▶ Preview</button><button id="diagReset" type="button">Reset</button></div><div id="diagStatus" role="status">Changes save automatically. Preview to test.</div></div></section><div id="diagPreviewShield" hidden><button id="diagReturn" type="button">‹ Animation settings</button></div>
-<div class="dialog" id="dialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WeatherView help"><h2>WeatherView · V3.09</h2><div class="help-content">
+<div class="dialog" id="dialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WeatherView help"><h2>WeatherView · V3.10</h2><div class="help-content">
 <section><h3>Choose a view</h3>
 <p><b>Radar:</b> See recent and current precipitation. Zoom in for higher-resolution nearby radar. Very weak echoes are filtered approximately; light precipitation and some clutter may remain. Tap the GPS icon to choose your location. Once enabled, tap to confirm it or hold to turn GPS off. Your choice is remembered. Tap the blue dot to show your location and recenter at Zoom 4. Pinch to zoom. The Light/Dark button changes the app theme. Tap the speed button to change radar playback speed. Use radar options to adjust opacity, history, scan spacing and the high-resolution zoom threshold. Approximate coordinates go to BigDataCloud for city/ZIP lookup.</p>
 <p><b>14d Temp:</b> Daily highs and lows.</p>
@@ -1001,7 +1000,7 @@ html[data-theme="light"] #pageTabs.radar-active #radarLocationButton[aria-presse
 </div><button id="close">Close</button></div></div>
 <div id="hourMenu" role="group" aria-label="Choose hour" hidden></div>
 <div class="dialog" id="wvDialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WVcast equations"><h2>WVcast Logic</h2><div id="wvDetails"></div><button id="wvClose" type="button">Close</button></div></div>
-<div class="dialog" id="settingsDialog" hidden><div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">✕</button></div><div class="settings-body"><div class="settings-main"><section class="compact-section forecast-settings"><h3>Forecast</h3><div class="setting-row"><label for="forecastModel">Forecast model</label><select id="forecastModel" aria-label="Forecast model" title="Choose forecast model"><option value="wvcast">WVcast</option><option value="ifs">IFS</option><option value="aifs">AIFS</option><option value="gfs">GFS</option><option value="aigfs">AIGFS</option></select></div><div class="setting-row"><span>Mathematical revision</span><div class="revision-control"><span id="wvRevisionLabel"></span><button id="wvInfo" type="button" title="WVcast equations" aria-label="WVcast equations">ⓘ</button></div></div></section><section class="compact-section display-settings"><h3>Display</h3><div class="setting-row"><label for="displayTextSize">Display text size</label><select id="displayTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="dataTextSize">Data Text</label><select id="dataTextSize"><option value="small">Condensed</option><option value="medium">Regular</option><option value="large">Comfort</option></select></div><div class="setting-row"><label for="defaultPage">Default view</label><select id="defaultPage"><option value="last">Last used</option><option value="daily">14d Temp</option><option value="radar">Radar</option><option value="hourly">14d Hourly</option></select></div><div class="setting-row"><label for="defaultDensity">Default density</label><select id="defaultDensity"><option value="last">Last used</option><option value="3">3D</option><option value="5">5D</option><option value="7">7D</option><option value="10">10D</option><option value="14">14D</option></select></div></section><section class="settings-appearance"><h3>Animation &amp; opacity</h3><div class="setting-row animation-setting-row"><span>Animations</span><button id="animationToggle" type="button" aria-pressed="true">On</button><button id="animationAdjust" type="button">Adjust animations</button></div><div class="setting-row numbers-setting-row"><span>Show hourly numbers</span><button id="dataToggle" type="button" aria-pressed="true" aria-label="Show hourly graph numbers">On</button></div><div class="opacity-setting"><label for="numberOpacityValue">Number opacity</label><div class="opacity-stepper" role="group" aria-label="Number opacity"><button id="numberOpacityMinus" type="button" aria-label="Decrease number opacity">−</button><output id="numberOpacityValue" aria-live="polite">100%</output><button id="numberOpacityPlus" type="button" aria-label="Increase number opacity">+</button></div></div><div class="opacity-setting"><label for="focusDayOpacityValue">Focus day opacity</label><div class="opacity-stepper" role="group" aria-label="Focus day opacity"><button id="focusDayOpacityMinus" type="button" aria-label="Decrease focus day opacity">−</button><output id="focusDayOpacityValue" aria-live="polite">20%</output><button id="focusDayOpacityPlus" type="button" aria-label="Increase focus day opacity">+</button></div></div></section><section class="favorite-settings"><h3>Favorite time periods</h3><div id="favoriteList"></div><div class="favorite-create"><label>From<select id="favoriteCreateStart" aria-label="New favorite start hour"></select></label><label>Until<select id="favoriteCreateEnd" aria-label="New favorite end hour"></select></label><button id="favoriteAdd" type="button">+ Create</button></div><p id="favoriteCreateStatus" role="status"></p><p class="settings-note">Drag or use arrows to reorder. Tap a time to edit.</p></section><section class="settings-actions"><div class="setting-row"><span>How to use</span><button id="info" type="button">Open</button></div><button id="resetSettings" type="button">Reset settings</button></section><div class="settings-version"><span>WeatherView</span><span class="version" aria-label="WeatherView version 3.09">V3.09</span></div></div></div></div></div>
+<div class="dialog" id="settingsDialog" hidden><div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">✕</button></div><div class="settings-body"><div class="settings-main"><section class="compact-section forecast-settings"><h3>Forecast</h3><div class="setting-row"><label for="forecastModel">Forecast model</label><select id="forecastModel" aria-label="Forecast model" title="Choose forecast model"><option value="wvcast">WVcast</option><option value="ifs">IFS</option><option value="aifs">AIFS</option><option value="gfs">GFS</option><option value="aigfs">AIGFS</option></select></div><div class="setting-row"><span>Mathematical revision</span><div class="revision-control"><span id="wvRevisionLabel"></span><button id="wvInfo" type="button" title="WVcast equations" aria-label="WVcast equations">ⓘ</button></div></div></section><section class="compact-section display-settings"><h3>Display</h3><div class="setting-row"><label for="displayTextSize">Display text size</label><select id="displayTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="dataTextSize">Data Text</label><select id="dataTextSize"><option value="small">Condensed</option><option value="medium">Regular</option><option value="large">Comfort</option></select></div><div class="setting-row"><label for="defaultPage">Default view</label><select id="defaultPage"><option value="last">Last used</option><option value="daily">14d Temp</option><option value="radar">Radar</option><option value="hourly">14d Hourly</option></select></div><div class="setting-row"><label for="defaultDensity">Default density</label><select id="defaultDensity"><option value="last">Last used</option><option value="3">3D</option><option value="5">5D</option><option value="7">7D</option><option value="10">10D</option><option value="14">14D</option></select></div></section><section class="settings-appearance"><h3>Animation &amp; opacity</h3><div class="setting-row animation-setting-row"><span>Animations</span><button id="animationToggle" type="button" aria-pressed="true">On</button><button id="animationAdjust" type="button">Adjust animations</button></div><div class="setting-row numbers-setting-row"><span>Show hourly numbers</span><button id="dataToggle" type="button" aria-pressed="true" aria-label="Show hourly graph numbers">On</button></div><div class="opacity-setting"><label for="numberOpacityValue">Number opacity</label><div class="opacity-stepper" role="group" aria-label="Number opacity"><button id="numberOpacityMinus" type="button" aria-label="Decrease number opacity">−</button><output id="numberOpacityValue" aria-live="polite">100%</output><button id="numberOpacityPlus" type="button" aria-label="Increase number opacity">+</button></div></div><div class="opacity-setting"><label for="focusDayOpacityValue">Focus day opacity</label><div class="opacity-stepper" role="group" aria-label="Focus day opacity"><button id="focusDayOpacityMinus" type="button" aria-label="Decrease focus day opacity">−</button><output id="focusDayOpacityValue" aria-live="polite">20%</output><button id="focusDayOpacityPlus" type="button" aria-label="Increase focus day opacity">+</button></div></div></section><section class="favorite-settings"><h3>Favorite time periods</h3><div id="favoriteList"></div><div class="favorite-create"><label>From<select id="favoriteCreateStart" aria-label="New favorite start hour"></select></label><label>Until<select id="favoriteCreateEnd" aria-label="New favorite end hour"></select></label><button id="favoriteAdd" type="button">+ Create</button></div><p id="favoriteCreateStatus" role="status"></p><p class="settings-note">Drag or use arrows to reorder. Tap a time to edit.</p></section><section class="settings-actions"><div class="setting-row"><span>How to use</span><button id="info" type="button">Open</button></div><button id="resetSettings" type="button">Reset settings</button></section><div class="settings-version"><span>WeatherView</span><span class="version" aria-label="WeatherView version 3.10">V3.10</span></div></div></div></div></div>
 <div class="dialog" id="replaceFavorite" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="Replace favorite"><h2>Replace a favorite?</h2><p>All three favorites are saved. Choose one to replace with <b id="replacementRange"></b>.</p><div id="replacementList"></div><button id="replacementCancel" type="button">Cancel</button></div></div>
 <script>
 'use strict';
@@ -1267,18 +1266,13 @@ function animationTiming(profile,count,mode=panelMode,density=settings.density,b
 let startupForecastShown=false, startupAnimations=[], animationGeneration=0, animationWait=null, diagDraft=null, diagEditMode="hourly", diagPreviewDensity=5;var diagPreviewState=null;if(migrateDataSize)save();
 function stopStartupAnimations(){animationGeneration++;for(const animation of startupAnimations)animation.cancel();startupAnimations=[];animationWait=null;}
 function forecastRows(){const panel=panelMode==='hourly'?$('hourlyPanel'):$('dailyPanel');const viewport=(panelMode==='hourly'?$('days'):$('dailyList')).getBoundingClientRect();return [...panel.querySelectorAll(panelMode==='hourly'?'.day':'.daily-row')].filter(row=>{const r=row.getBoundingClientRect();return r.height>0&&r.bottom>viewport.top&&r.top<viewport.bottom;});}
-function playForecastAnimation(profile,force=false,onlyBand=null,staged=false){
+function playForecastAnimation(profile,force=false,onlyBand=null){
  stopStartupAnimations();
  if((!force&&(!settings.animations||matchMedia('(prefers-reduced-motion: reduce)').matches))||typeof Element.prototype.animate!=='function')return null;
  const rows=forecastRows();if(!rows.length)return null;
  const {build,groupBuild,groupOffset,dayBuild,stagger,fade,colors}=animationTiming(profile,rows.length,panelMode,settings.density,settings.bands,onlyBand),ease=animationCurves[profile.curve]||'ease-out',generation=animationGeneration;
  const time=document.timeline.currentTime;
- function animate(el,frames,options){
-  const a=el.animate(frames,options);
-  if(staged){a.pause();a.currentTime=0;}
-  else if(time!==null)a.startTime=time;
-  startupAnimations.push(a);
- }
+ function animate(el,frames,options){const a=el.animate(frames,options);if(time!==null)a.startTime=time;startupAnimations.push(a);}
  // Visibility prevents outlined/filtered past precipitation text from leaking during the delay.
  // Fade the inner text independently of its outer label's past-hour filter and dimming.
  function revealLabel(el,delay){const target=el.querySelector('.forecast-label-text')||el;animate(target,[{visibility:'hidden',opacity:0},{visibility:'visible',opacity:1}],{delay,duration:fade,easing:'ease-out',fill:'backwards'});}
@@ -1319,38 +1313,40 @@ function afterControlPaint(work){
  if(document.hidden){work();return;}
  requestAnimationFrame(()=>requestAnimationFrame(work));
 }
-let bottomRevealGeneration=0;
-function cancelBottomReveal(){
- ++bottomRevealGeneration;
+let forecastRevealToken=0,forecastRevealPending=false,forecastRefreshQueued=false;
+function cancelForecastReveal(){
+ ++forecastRevealToken;forecastRevealPending=false;forecastRefreshQueued=false;
  delete $('dashboard').dataset.forecastPreparing;
 }
-function renderSelection(onlyBand=null){cancelBottomReveal();startupForecastShown=true;const generation=bottomRevealGeneration;afterControlPaint(()=>{if(generation===bottomRevealGeneration){render();replaySelection(onlyBand);}});}
-// Bottom navigation is a fresh reveal, even if the selected view was already active.
-// First paint an empty forecast, prepare every animation at time zero, then release
-// the mask and playback together on a new frame. This keeps render time off the animation clock.
-function navigateBottomForecast(mode,bands=settings.bands){
- const generation=++bottomRevealGeneration,dashboard=$('dashboard');
+function prepareForecastReveal(work,onlyBand=null){
+ const token=++forecastRevealToken,dashboard=$('dashboard');
  const animated=settings.animations&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof Element.prototype.animate==='function';
- if(animated)dashboard.dataset.forecastPreparing='true';else delete dashboard.dataset.forecastPreparing;
- stopStartupAnimations();startupForecastShown=true;
- panelMode=mode;settings.page=mode;settings.bands=bands;save();bandOptions();syncDiagnostics();
- if(!animated){afterControlPaint(()=>{if(generation===bottomRevealGeneration&&$('radarPanel').hidden){render();fitDays();}});return;}
+ startupForecastShown=true;
+ if(!animated){forecastRevealPending=false;forecastRefreshQueued=false;delete dashboard.dataset.forecastPreparing;work();return;}
+ forecastRevealPending=true;dashboard.dataset.forecastPreparing='true';
+ stopStartupAnimations();
+ const current=()=>token===forecastRevealToken&&$('radarPanel').hidden;
+ const finish=()=>{
+  if(!current())return;
+  forecastRevealPending=false;delete dashboard.dataset.forecastPreparing;
+  if(forecastRefreshQueued){forecastRefreshQueued=false;renderAfterAnimation();}
+ };
+ // Keep the controls responsive; never expose the old graph in its new geometry.
  afterControlPaint(()=>{
-  if(generation!==bottomRevealGeneration||!$('radarPanel').hidden)return;
-  try{
-   render();fitDays();
-   playForecastAnimation(settings.animationProfiles[mode],false,null,true);
-   const prepared=[...startupAnimations],animationId=animationGeneration;
-   requestAnimationFrame(()=>{
-    if(generation!==bottomRevealGeneration||!$('radarPanel').hidden)return;
-    if(animationId===animationGeneration)for(const animation of prepared)animation.play();
-    delete dashboard.dataset.forecastPreparing;
-   });
-  }catch(error){delete dashboard.dataset.forecastPreparing;stopStartupAnimations();console.error('Forecast reveal',error);}
+  if(!current())return;
+  try{work();}catch(error){finish();console.error('Forecast preparation',error);return;}
+  // Rendering and sizing have finished before starting the original animation.
+  requestAnimationFrame(()=>{if(!current())return;try{replaySelection(onlyBand);}finally{finish();}});
  });
 }
+function renderSelection(onlyBand=null){prepareForecastReveal(()=>{render();fitDays();},onlyBand);}
 // A network refresh must not replace the DOM during the opening reveal or a diagnostic replay.
-function renderAfterAnimation(){const pending=animationWait;if(pending){pending.then(()=>{if(animationWait&&animationWait!==pending)renderAfterAnimation();else render();});}else render();}
+function renderAfterAnimation(){
+ if(forecastRevealPending){forecastRefreshQueued=true;return;}
+ const pending=animationWait;
+ if(pending){pending.then(()=>{if(forecastRevealPending){forecastRefreshQueued=true;return;}if(animationWait&&animationWait!==pending)renderAfterAnimation();else render();});}
+ else render();
+}
 function syncDiagnostics(){if(!diagDraft)return;const mode=diagEditMode,v=diagDraft[mode],hourly=mode==='hourly',n=hourly?diagPreviewDensity:14;
  if(hourly)constrainHourlyProfile(v);
  const safeMin=hourly?minimumSafeOffset(v.duration,v.groupDuration):0;
@@ -1734,7 +1730,7 @@ for(const axis of panel.querySelectorAll('.day-time-axis,footer .ticks'))fitTime
 fitSummaries();}
 const dataSizes=['small','medium','large'];
 function setDataSize(size){if(!dataSizes.includes(size)||settings.dataTextSize===size)return;settings.dataTextSize=size;$('dataTextSize').value=size;save();fitDays();}
-function fitDays(){const available=$('days').clientHeight;document.documentElement.style.setProperty('--available-height',Math.max(0,available)+'px');fitLabels();}let lastFitDimensions="";const sizeObserver=new ResizeObserver(()=>{const dims=[window.innerWidth,window.innerHeight,$('days').clientWidth,$('days').clientHeight,document.querySelector('header').clientHeight,document.querySelector('footer').clientHeight].join(':');if(dims!==lastFitDimensions){lastFitDimensions=dims;fitDays();}});sizeObserver.observe(document.querySelector('header'));sizeObserver.observe(document.querySelector('footer'));sizeObserver.observe($('days'));window.addEventListener('resize',fitDays);function selectDensity(density){const pane=$('days'),anchor=[...pane.querySelectorAll('.day')].find(el=>el.getBoundingClientRect().bottom>pane.getBoundingClientRect().top);settings.density=density;if(density===3||density===5)settings.compactDensity=density;if(density===10||density===14)settings.extendedDensity=density;save();options();afterControlPaint(()=>{if(settings.density!==density)return;fitDays();if(anchor?.isConnected)pane.scrollTop+=anchor.getBoundingClientRect().top-pane.getBoundingClientRect().top;replaySelection();});}
+function fitDays(){const available=$('days').clientHeight;document.documentElement.style.setProperty('--available-height',Math.max(0,available)+'px');fitLabels();}let lastFitDimensions="";const sizeObserver=new ResizeObserver(()=>{const dims=[window.innerWidth,window.innerHeight,$('days').clientWidth,$('days').clientHeight,document.querySelector('header').clientHeight,document.querySelector('footer').clientHeight].join(':');if(dims!==lastFitDimensions){lastFitDimensions=dims;fitDays();}});sizeObserver.observe(document.querySelector('header'));sizeObserver.observe(document.querySelector('footer'));sizeObserver.observe($('days'));window.addEventListener('resize',fitDays);function selectDensity(density){const pane=$('days'),anchor=[...pane.querySelectorAll('.day')].find(el=>el.getBoundingClientRect().bottom>pane.getBoundingClientRect().top);settings.density=density;if(density===3||density===5)settings.compactDensity=density;if(density===10||density===14)settings.extendedDensity=density;save();options();prepareForecastReveal(()=>{if(settings.density!==density)return;fitDays();if(anchor?.isConnected)pane.scrollTop+=anchor.getBoundingClientRect().top-pane.getBoundingClientRect().top;});}
 for(const el of document.querySelectorAll('button[data-density]')){
  if(!['extendedDensity','compactDensity'].includes(el.id)){el.addEventListener('click',()=>selectDensity(+el.dataset.density));continue;}
  let press=null,skip=false;
@@ -1751,18 +1747,15 @@ for(const el of document.querySelectorAll('button[data-density]')){
 // The Hourly header restores all bands only when already in Hourly.
 function selectHourlyBands(next,onlyBand=null,force=false){
  const selected=bandOrder.filter(b=>next.includes(b));if(!selected.length)return;
- navigateBottomForecast('hourly',selected);
+ if(!settings.animations&&!force&&panelMode==='hourly'&&selected.length===settings.bands.length&&selected.every((b,i)=>b===settings.bands[i]))return;
+ stopStartupAnimations();panelMode='hourly';settings.page='hourly';settings.bands=selected;save();bandOptions();syncDiagnostics();renderSelection();
 }
-$('dailyFocus').addEventListener('click',()=>navigateBottomForecast('daily'));
+$('dailyFocus').addEventListener('click',()=>{stopStartupAnimations();panelMode='daily';settings.page='daily';save();bandOptions();syncDiagnostics();renderSelection();});
 $('hourlyFocus').addEventListener('click',()=>selectHourlyBands(settings.bands,null,true));
 $('hourlyFocus').title='Show saved hourly categories';
 $('allBands').onclick=()=>selectHourlyBands(bandOrder,null,true);
 $('dataToggle').onclick=()=>{settings.showData=!settings.showData;syncDataToggle();save();};
-function toggleHourlyBand(b){
- const adding=!settings.bands.includes(b),next=adding?[...settings.bands,b]:settings.bands.filter(v=>v!==b);
- // Keep at least one category; reselecting the last one still replays it.
- selectHourlyBands(next.length?next:settings.bands,null,true);
-}
+function toggleHourlyBand(b){const adding=!settings.bands.includes(b);const next=adding?[...settings.bands,b]:settings.bands.filter(v=>v!==b);if(!next.length){if(settings.animations)renderSelection();return;}selectHourlyBands(next,null,true);}
 for(const el of document.querySelectorAll('[data-band]')){
  const b=el.dataset.band;let press=null,skip=false;
  el.title='Tap to add or remove '+el.textContent+'; hold to show only this category';
@@ -2304,7 +2297,7 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
  function openRadar(){
   if(!panel.hidden)return;
   settings.lastForecastPage=panelMode;settings.page='radar';save();
-  cancelBottomReveal();stopStartupAnimations();startupForecastShown=true;
+  cancelForecastReveal();stopStartupAnimations();startupForecastShown=true;
   previousInert=background.map(el=>el.inert);
   for(const el of background)el.inert=true;
   panel.hidden=false;applyRadarTheme();nav.classList.add('radar-active');open.setAttribute('aria-pressed','true');
@@ -2364,7 +2357,7 @@ $('summaryMode').onclick=()=>{if(settings.start===0&&settings.end===24)return;se
   }
  });
  for(const id of ['dailyFocus','hourlyFocus'])$(id).addEventListener('click',closeRadar,true);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopImmediatePropagation();if(!radarMenu.hidden){setRadarMenu(false);menuButton.focus({preventScroll:true});return;}closeRadar();navigateBottomForecast(panelMode);open.focus({preventScroll:true});}},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopImmediatePropagation();if(!radarMenu.hidden){setRadarMenu(false);menuButton.focus({preventScroll:true});return;}closeRadar();renderSelection();open.focus({preventScroll:true});}},true);
  new ResizeObserver(sizeRadar).observe(nav);window.addEventListener('resize',sizeRadar);
  if(startupPage==='radar')openRadar();
 })();

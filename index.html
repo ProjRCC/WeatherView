@@ -1258,7 +1258,7 @@ button,input,select,textarea,output{font-family:Oswald,"Arial Narrow",sans-serif
 #radarVectorRetry{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1001;max-width:calc(100% - 100px);padding:9px 12px;border-radius:7px;background:var(--panel);color:var(--text);border:1px solid var(--line);font-size:calc(13px * var(--radar-display-scale));}
 #radarVectorRetry[hidden]{display:none!important;}
 
-/* V3.93: discreet map controls and app identity. */
+/* V3.95: discreet map controls and app identity. */
 #radarMapActions button:focus-visible{opacity:1;}
 #settingsDialog .settings-version{align-items:center;}
 .wv-brand-logo{display:block;width:calc(118px * var(--settings-scale));max-width:55%;height:auto;background:#1b1b1b;border-radius:5px;}
@@ -1279,7 +1279,7 @@ button,input,select,textarea,output{font-family:Oswald,"Arial Narrow",sans-serif
 
 </section>
 <section id="animationDiagnostics" hidden role="dialog" aria-modal="true" aria-label="Animation settings"><div class="diag-sheet"><div class="diag-head"><strong>Animation settings</strong><span class="diag-mode" id="diagMode"></span><button id="diagClose" type="button" aria-label="Close diagnostics">✕</button></div><div class="diag-tabs" aria-label="Animation profile"><button type="button" id="diagHourly" aria-pressed="true">Hourly forecast</button><button type="button" id="diagDaily" aria-pressed="false">Daily temperature</button></div><div id="diagReferenceRow"><span id="diagReference" class="diag-note">3D × 5/4 · 5D × 1 · 7D × 6/7 · 10D × 7/10 · 14D × 7/14</span><button id="diagMultiplier" type="button" aria-pressed="true" aria-label="Animation timing multiplier">Multiplier On</button></div><div class="diag-controls"><label><span id="diagDurationTitle">Build time per day</span><output id="diagDurationLabel"></output><input type="range" id="diagDuration" min="50" max="10000" step="25" value="400"></label><label>Curve<select id="diagCurve"><option value="linear">Linear</option><option value="ease-in">Ease in</option><option value="ease-out">Ease out</option><option value="ease-in-out">Ease in/out</option><option value="smooth">Smooth</option><option value="snappy">Snappy</option></select></label><label id="diagGroupControl" hidden><span>Precip / Wind / Sun</span><output id="diagGroupLabel"></output><input type="range" id="diagGroupDuration" min="50" max="1000" step="25" value="1000"></label><div id="diagGroupNote" class="diag-note" hidden>Temperature first, then the other enabled bands together.</div><label><span id="diagDelayTitle">Start next day at</span><output id="diagDelayLabel"></output><input type="range" id="diagDelay" min="0" max="100" step="1" value="35" aria-label="Next day start percentage of build time" aria-describedby="diagGroupNote"></label><div class="diag-mode">Estimated total <output id="diagTotalLabel" style="display:block;font-weight:650;color:var(--text)"></output></div><label><span>Number fade</span><output id="diagFadeLabel"></output><input type="range" id="diagFade" min="0" max="2000" step="25" value="250"></label><label>Numbers appear<select id="diagNumberMode"><option value="per-day">Per day</option><option value="at-end">At end</option></select><span id="diagDailyNumbers" hidden>At end</span></label></div><div id="diagDensityBlock"><div class="diag-note">Preview day count</div><div class="diag-tabs" aria-label="Preview day count"><button type="button" data-diag-density="3">3D</button><button type="button" data-diag-density="5">5D</button><button type="button" data-diag-density="7">7D</button><button type="button" data-diag-density="10">10D</button><button type="button" data-diag-density="14">14D</button></div><div id="diagEstimates" class="diag-note"></div></div><div class="diag-actions"><button id="diagReplay" type="button">▶ Preview</button><button id="diagReset" type="button">Reset</button></div><div id="diagStatus" role="status">Changes save automatically. Preview to test.</div></div></section><div id="diagPreviewShield" hidden><button id="diagReturn" type="button">‹ Animation settings</button></div>
-<div class="dialog" id="dialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="wXIView help"><h2>wXIView · V3.93</h2><div class="help-content">
+<div class="dialog" id="dialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="wXIView help"><h2>wXIView · V3.95</h2><div class="help-content">
 <section><h3>Choose a view</h3>
 <p><b>Radar:</b> See recent and current precipitation. Composite+ uses one 5K nationwide mosaic; enable Local+ for higher-resolution nearby radar. Very weak echoes are filtered approximately; light precipitation and some clutter may remain. Tap the GPS icon to choose your location. Once enabled, tap to confirm it or hold to turn GPS off. Your choice is remembered. Tap the blue dot to show your location and recenter at Zoom 4. Pinch to zoom. The Light/Dark button changes the app theme. Tap the speed button to change radar playback speed. Use radar options to adjust opacity, history, scan spacing and the high-resolution zoom threshold. Approximate coordinates go to BigDataCloud for city/ZIP lookup.</p>
 <p><b>14d Temp:</b> Daily highs and lows.</p>
@@ -1299,7 +1299,7 @@ button,input,select,textarea,output{font-family:Oswald,"Arial Narrow",sans-serif
 </div><button id="close">Close</button></div></div>
 <div id="hourMenu" role="group" aria-label="Choose hour" hidden></div>
 <div class="dialog" id="wvDialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WVcast equations"><h2>WVcast Logic</h2><div id="wvDetails"></div><button id="wvClose" type="button">Close</button></div></div>
-<div class="dialog" id="settingsDialog" hidden><div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">✕</button></div><div class="settings-body"><div class="settings-scroll-shell"><div class="settings-main wv-scroll-content" id="settingsScroll"><section class="compact-section forecast-settings"><h3>Forecast</h3><div class="setting-row"><label for="forecastModel">Forecast model</label><select id="forecastModel" aria-label="Forecast model" title="Choose forecast model"><option value="wvcast">WVcast</option><option value="ifs">IFS</option><option value="aifs">AIFS</option><option value="gfs">GFS</option><option value="aigfs">AIGFS</option></select></div><div class="setting-row"><span>Mathematical revision</span><div class="revision-control"><span id="wvRevisionLabel"></span><button id="wvInfo" type="button" title="WVcast equations" aria-label="WVcast equations">ⓘ</button></div></div></section><section class="compact-section display-settings"><h3>Display</h3><div class="setting-row"><label for="displayTextSize">Display text size</label><select id="displayTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="dataTextSize">Data Text</label><select id="dataTextSize"><option value="small">Condensed</option><option value="medium">Regular</option><option value="large">Comfort</option></select></div><div class="setting-row"><label for="defaultPage">Default view</label><select id="defaultPage"><option value="last">Last used</option><option value="daily">14d Temp</option><option value="radar">Radar</option><option value="hourly">14d Hourly</option></select></div><div class="setting-row"><label for="defaultDensity">Default density</label><select id="defaultDensity"><option value="last">Last used</option><option value="3">3D</option><option value="5">5D</option><option value="7">7D</option><option value="10">10D</option><option value="14">14D</option></select></div></section><section class="settings-appearance"><h3>Animation &amp; opacity</h3><div class="setting-row animation-setting-row"><span>Animations</span><button id="animationToggle" type="button" aria-pressed="true">On</button><button id="animationAdjust" type="button">Adjust animations</button></div><div class="setting-row numbers-setting-row"><span>Show hourly numbers</span><button id="dataToggle" type="button" aria-pressed="true" aria-label="Show hourly graph numbers">On</button></div><div class="opacity-setting"><label for="numberOpacityValue">Number opacity</label><div class="opacity-stepper" role="group" aria-label="Number opacity"><button id="numberOpacityMinus" type="button" aria-label="Decrease number opacity">−</button><output id="numberOpacityValue" aria-live="polite">100%</output><button id="numberOpacityPlus" type="button" aria-label="Increase number opacity">+</button></div></div><div class="opacity-setting"><label for="focusDayOpacityValue">Focus day opacity</label><div class="opacity-stepper" role="group" aria-label="Focus day opacity"><button id="focusDayOpacityMinus" type="button" aria-label="Decrease focus day opacity">−</button><output id="focusDayOpacityValue" aria-live="polite">20%</output><button id="focusDayOpacityPlus" type="button" aria-label="Increase focus day opacity">+</button></div></div></section><section class="favorite-settings"><h3>Favorite time periods</h3><div id="favoriteList"></div><div class="favorite-create"><label>From<select id="favoriteCreateStart" aria-label="New favorite start hour"></select></label><label>Until<select id="favoriteCreateEnd" aria-label="New favorite end hour"></select></label><button id="favoriteAdd" type="button">+ Create</button></div><p id="favoriteCreateStatus" role="status"></p><p class="settings-note">Drag or use arrows to reorder. Tap a time to edit.</p></section><section class="settings-actions"><div class="setting-row"><span>How to use</span><button id="info" type="button">Open</button></div><button id="resetSettings" type="button">Reset settings</button></section><div class="settings-version"><img class="wv-brand-logo" src="./logo.svg" alt="wXIView — 14 Day Weather View"><span class="version" aria-label="wXIView version 3.93">V3.93</span></div></div><div class="wv-scroll-rail" aria-hidden="true"><div class="wv-scroll-thumb"></div></div></div></div></div></div>
+<div class="dialog" id="settingsDialog" hidden><div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">✕</button></div><div class="settings-body"><div class="settings-scroll-shell"><div class="settings-main wv-scroll-content" id="settingsScroll"><section class="compact-section forecast-settings"><h3>Forecast</h3><div class="setting-row"><label for="forecastModel">Forecast model</label><select id="forecastModel" aria-label="Forecast model" title="Choose forecast model"><option value="wvcast">WVcast</option><option value="ifs">IFS</option><option value="aifs">AIFS</option><option value="gfs">GFS</option><option value="aigfs">AIGFS</option></select></div><div class="setting-row"><span>Mathematical revision</span><div class="revision-control"><span id="wvRevisionLabel"></span><button id="wvInfo" type="button" title="WVcast equations" aria-label="WVcast equations">ⓘ</button></div></div></section><section class="compact-section display-settings"><h3>Display</h3><div class="setting-row"><label for="displayTextSize">Display text size</label><select id="displayTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="dataTextSize">Data Text</label><select id="dataTextSize"><option value="small">Condensed</option><option value="medium">Regular</option><option value="large">Comfort</option></select></div><div class="setting-row"><label for="defaultPage">Default view</label><select id="defaultPage"><option value="last">Last used</option><option value="daily">14d Temp</option><option value="radar">Radar</option><option value="hourly">14d Hourly</option></select></div><div class="setting-row"><label for="defaultDensity">Default density</label><select id="defaultDensity"><option value="last">Last used</option><option value="3">3D</option><option value="5">5D</option><option value="7">7D</option><option value="10">10D</option><option value="14">14D</option></select></div></section><section class="settings-appearance"><h3>Animation &amp; opacity</h3><div class="setting-row animation-setting-row"><span>Animations</span><button id="animationToggle" type="button" aria-pressed="true">On</button><button id="animationAdjust" type="button">Adjust animations</button></div><div class="setting-row numbers-setting-row"><span>Show hourly numbers</span><button id="dataToggle" type="button" aria-pressed="true" aria-label="Show hourly graph numbers">On</button></div><div class="opacity-setting"><label for="numberOpacityValue">Number opacity</label><div class="opacity-stepper" role="group" aria-label="Number opacity"><button id="numberOpacityMinus" type="button" aria-label="Decrease number opacity">−</button><output id="numberOpacityValue" aria-live="polite">100%</output><button id="numberOpacityPlus" type="button" aria-label="Increase number opacity">+</button></div></div><div class="opacity-setting"><label for="focusDayOpacityValue">Focus day opacity</label><div class="opacity-stepper" role="group" aria-label="Focus day opacity"><button id="focusDayOpacityMinus" type="button" aria-label="Decrease focus day opacity">−</button><output id="focusDayOpacityValue" aria-live="polite">20%</output><button id="focusDayOpacityPlus" type="button" aria-label="Increase focus day opacity">+</button></div></div></section><section class="favorite-settings"><h3>Favorite time periods</h3><div id="favoriteList"></div><div class="favorite-create"><label>From<select id="favoriteCreateStart" aria-label="New favorite start hour"></select></label><label>Until<select id="favoriteCreateEnd" aria-label="New favorite end hour"></select></label><button id="favoriteAdd" type="button">+ Create</button></div><p id="favoriteCreateStatus" role="status"></p><p class="settings-note">Drag or use arrows to reorder. Tap a time to edit.</p></section><section class="settings-actions"><div class="setting-row"><span>How to use</span><button id="info" type="button">Open</button></div><button id="resetSettings" type="button">Reset settings</button></section><div class="settings-version"><img class="wv-brand-logo" src="./logo.svg" alt="wXIView — 14 Day Weather View"><span class="version" aria-label="wXIView version 3.95">V3.95</span></div></div><div class="wv-scroll-rail" aria-hidden="true"><div class="wv-scroll-thumb"></div></div></div></div></div></div>
 <div class="dialog" id="replaceFavorite" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="Replace favorite"><h2>Replace a favorite?</h2><p>All three favorites are saved. Choose one to replace with <b id="replacementRange"></b>.</p><div id="replacementList"></div><button id="replacementCancel" type="button">Cancel</button></div></div>
 <script>
 'use strict';
@@ -1475,7 +1475,7 @@ function getWVDays(r){if((r.revision!==WV.mathematical_revision&&!(r.publishedSn
  applyWUBackfill(map,now);
  return [...map];}
 function wvEquation(spec){return Object.entries(spec.weights).filter(([,w])=>w>0).map(([m,w])=>Object.keys(spec.weights).length===1?m:m+' '+Number((100*w).toFixed(1))+'%').join(' + ');}
-function wvDetails(){const t=WV.daily_equations,groups=[];for(let d=1;d<=14;d++){const spec=t[d].temp_f,label=wvEquation(spec),last=groups.at(-1);if(last&&last.label===label)last.end=d;else groups.push({start:d,end:d,label});}const stamp=new Intl.DateTimeFormat('en-US',{timeZone:cityTZ(),month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date(WV.generated_utc));$('wvDetails').innerHTML=`<p><b>${WV.mathematical_revision}</b> · ${stamp} ET<br>Source snapshot #${WV.source_snapshot}</p><p class="sub">Live data use the official WV-013 equations. Offline fallback is the genuine published slot 42 WV-013 snapshot. Lead days are rolling 24-hour periods from the refresh, not calendar dates.</p><h3>TEMP</h3><table>${groups.map(g=>`<tr><td>${g.start===g.end?'Day '+g.start:'Days '+g.start+'–'+g.end}</td><td>${g.label}</td></tr>`).join('')}</table><p class="sub">Eligible temperature and wind lead days use 50% WU agreement / 50% actual regional station accuracy (IEM, validated against NWS). For ineligible lead days, existing WU-based selection and fallback apply. Official bias adjustment: 0°F. Experimental day-one correction ${t[1].temp_f.bias.shadow_additive.toFixed(2)}°F is not applied.</p><h3>PRECIP</h3><table><tr><td>Rain / snow / amount</td><td>${wvEquation(t[1].rain_in)}</td></tr><tr><td>Probability</td><td>IFS ensemble</td></tr></table><p class="sub">Precipitation weights remain unchanged. Liquid precipitation includes both rain and showers; if unavailable, total less snow water equivalent is used, consistent with individual models. Wind direction follows the selected wind-speed weights; cloud cover uses the published WV-013 weights.</p><p class="sub">wXIView V3.93</p>`;}
+function wvDetails(){const t=WV.daily_equations,groups=[];for(let d=1;d<=14;d++){const spec=t[d].temp_f,label=wvEquation(spec),last=groups.at(-1);if(last&&last.label===label)last.end=d;else groups.push({start:d,end:d,label});}const stamp=new Intl.DateTimeFormat('en-US',{timeZone:cityTZ(),month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date(WV.generated_utc));$('wvDetails').innerHTML=`<p><b>${WV.mathematical_revision}</b> · ${stamp} ET<br>Source snapshot #${WV.source_snapshot}</p><p class="sub">Live data use the official WV-013 equations. Offline fallback is the genuine published slot 42 WV-013 snapshot. Lead days are rolling 24-hour periods from the refresh, not calendar dates.</p><h3>TEMP</h3><table>${groups.map(g=>`<tr><td>${g.start===g.end?'Day '+g.start:'Days '+g.start+'–'+g.end}</td><td>${g.label}</td></tr>`).join('')}</table><p class="sub">Eligible temperature and wind lead days use 50% WU agreement / 50% actual regional station accuracy (IEM, validated against NWS). For ineligible lead days, existing WU-based selection and fallback apply. Official bias adjustment: 0°F. Experimental day-one correction ${t[1].temp_f.bias.shadow_additive.toFixed(2)}°F is not applied.</p><h3>PRECIP</h3><table><tr><td>Rain / snow / amount</td><td>${wvEquation(t[1].rain_in)}</td></tr><tr><td>Probability</td><td>IFS ensemble</td></tr></table><p class="sub">Precipitation weights remain unchanged. Liquid precipitation includes both rain and showers; if unavailable, total less snow water equivalent is used, consistent with individual models. Wind direction follows the selected wind-speed weights; cloud cover uses the published WV-013 weights.</p><p class="sub">wXIView V3.95</p>`;}
 $('wvInfo').onclick=()=>{wvDetails();$('wvDialog').hidden=false;};$('wvClose').onclick=()=>$('wvDialog').hidden=true;$('wvDialog').onclick=e=>{if(e.target===$('wvDialog'))$('wvDialog').hidden=true;};
 
 function getDays(r){if(r.wvcast===true)return getWVDays(r);const H=r.hourly;if(!H||!Array.isArray(H.time))throw Error('Forecast has no hourly data');const today=clock().date, map=new Map();const get=(f,i)=>valid(H[f]?.[i])?H[f][i]:null;const snowUnit=r.hourly_units?.snowfall||'inch';const snowFactor=snowUnit.toLowerCase().includes('cm')?1/2.54:1;
@@ -2760,7 +2760,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
  }
  async function unpackNationalQuad(entry,v,partial=false){
   const visible=visibleTileIndices(v),ids=partial?visible.filter(i=>entry.wvTiles[i]):visible,tiles=Array(v.tiles.length).fill(null);
-  await Promise.all(ids.map(async i=>{
+  for(let offset=0;offset<ids.length;offset+=2)await Promise.all(ids.slice(offset,offset+2).map(async i=>{
    const item=entry.wvTiles[i];if(!item)throw Error('Radar tile missing');
    tiles[i]=await decodeNationalTile(item);
   }));
@@ -2824,8 +2824,32 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   if(buffering)tryStartPlayback();
   if((!playing||buffering)&&frames[selected]&&frameURL(frames[selected],st.baseV)===frameURL(frame,st.baseV))queueProgressivePaint(st);
  }
+ function prepareIEMBase(st){
+  if(st.baseJob||!activeProgressive(st)||!st.frames.length)return st.baseJob;
+  const v=st.baseV,sequence=st.frames.slice().reverse();let interrupted=false;
+  const job=(async()=>{
+   for(const frame of sequence){
+    if(!activeProgressive(st)||document.hidden)return;
+    const url=frameURL(frame,v);if(st.base.has(url))continue;
+    if(progressiveMoving){await new Promise(r=>setTimeout(r,180));if(progressiveMoving){interrupted=true;break;}}
+    try{
+     const result=await progressiveFetch(JSON.parse(url.slice(7))[0],'high',true);
+     if(!activeProgressive(st))return;
+     if(result.wvTiles?.length!==v.tiles.length)throw Error('Radar tile count mismatch');
+     saveBase(st,frame,result,url);onProgressiveReady(st,frame);
+    }catch(e){console.warn('Radar scan skipped',String(e));}
+    // Let the browser paint and reclaim temporary worker allocations.
+    await new Promise(r=>setTimeout(r,80));
+   }
+  })().finally(()=>{
+   if(st.baseJob===job)st.baseJob=null;
+   if(activeProgressive(st)){syncProgressive(st);queueProgressivePaint(st);if(interrupted&&!progressiveMoving){prepareBase(st);return;}if(buffering)tryStartPlayback();}
+  });
+  st.baseJob=job;return job;
+ }
  function prepareBase(st,limit=Infinity,visibleOnly=false){
   if(localForeground()||st.baseJob||!activeProgressive(st)||!st.frames.length)return st.baseJob;
+  if(st.baseV?.iem)return prepareIEMBase(st);
   const sequence=st.frames.slice().reverse(),v=st.baseV,startedTime=st.frames.at(-1)?.time;
   const job=(async()=>{
    const plans=sequence.map(frame=>{
@@ -2932,6 +2956,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   // decoding from the existing cache as the camera moves.
  }
  function progressiveMove(){
+  if(progressiveMoving||liteZoomActive)return;
   if(!overlayAttached()||!overlay.getBounds().contains(map.getBounds())||(overlay._wvQuad&&overlay._wvTileKey!==visibleTileKey(progressiveState().baseV))){
    const st=progressiveState();if(frames[selected])paintProgressive(st,selected,true);
   }
@@ -3091,7 +3116,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    if(layer._wvRaf){cancelAnimationFrame(layer._wvRaf);layer._wvRaf=0;}
    const sz=m.getSize(),w=sz.x+2*PAD,h=sz.y+2*PAD;
    if(sz.x<1||sz.y<1)return;
-   const dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1),Math.sqrt(6500000/(w*h)));
+   const dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1),Math.sqrt(3500000/(w*h)));
    const dw=Math.ceil(w*dpr),dh=Math.ceil(h*dpr);
    if(canvas.width!==dw||canvas.height!==dh){canvas.width=dw;canvas.height=dh;canvas.style.width=w+'px';canvas.style.height=h+'px';}
    const origin=m.containerPointToLayerPoint(L.point(-PAD,-PAD));
@@ -3135,8 +3160,14 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    layer.updateFinish(e.zoom,e.center.lat,scale);
    L.DomUtil.setTransform(canvas,offset,scale);
   };
-  layer.onViewportChange=()=>{if(!layer._wvMap?._animatingZoom)layer.schedule();};
-  layer.onViewportEnd=()=>layer.redraw();
+  layer.onViewportChange=()=>{
+   const m=layer._wvMap;if(!m||m._animatingZoom||!layer._wvTopLeft)return;
+   const scale=m.getZoomScale(m.getZoom(),layer._wvDrawZoom);
+   if(scale!==1){L.DomUtil.setTransform(canvas,m.latLngToLayerPoint(layer._wvTopLeft),scale);return;}
+   const p=m.latLngToContainerPoint(layer._wvTopLeft);
+   if(Math.abs(p.x+PAD)>PAD*.7||Math.abs(p.y+PAD)>PAD*.7)layer.schedule();
+  };
+  layer.onViewportEnd=()=>layer.schedule();
   layer.onAdd=m=>{
    layer._wvMap=m;layer.redraw();m.getPane('nwsRadarPane').appendChild(canvas);
    m.on('move zoom resize',layer.onViewportChange);m.on('moveend zoomend',layer.onViewportEnd);m.on('zoomanim',layer.onZoomAnimation);
@@ -3270,8 +3301,15 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
  function prepareLiteZoom(){if(!liteZoomAllowed())return;liteZoomActive=true;mapNode.classList.add('wv-lite-zoom');clearTimeout(liteZoomTimer);if(!liteZoomRunning)settleLiteZoom(250);}
  function beginLiteZoom(){if(!liteZoomAllowed())return;prepareLiteZoom();liteZoomRunning=true;clearTimeout(liteZoomTimer);}
  function endLiteZoom(){if(!liteZoomActive)return;liteZoomRunning=false;settleLiteZoom(100);}
- // Preserve all vector geometry at rest and during zoom.
+ // Our displayed zoom is 13 minus the underlying tile zoom.
+ // Preserve all boundary layers; secondary and neighborhood roads only at 0/1.
  function mapStyleVisible(){return true;}
+ const majorRoadClasses=new Set(['motorway','trunk','primary','motorway_link','trunk_link','primary_link']);
+ function vectorFeatureNeeded(name,props,z){
+  if(z>=12||!['transportation','transportation_name'].includes(name))return true;
+  if(majorRoadClasses.has(props.class))return true;
+  return name==='transportation_name'&&props.class==null&&['us-interstate','us-highway'].includes(props.network);
+ }
   // Mapbox Vector Tile protobuf reader; it does not require WebGL, workers or a second library.
  class WVProto{
   constructor(bytes){this.b=bytes;this.i=0;this.v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);}
@@ -3284,8 +3322,8 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
  function wvValue(bytes){const p=new WVProto(bytes);let value=null;p.fields((f,w)=>{if(f===1)value=p.str();else if(f===2){value=p.v.getFloat32(p.i,true);p.i+=4;}else if(f===3){value=p.v.getFloat64(p.i,true);p.i+=8;}else if(f===4||f===5)value=p.varint();else if(f===6){const n=p.varint();value=n%2?-(n+1)/2:n/2;}else if(f===7)value=!!p.varint();else p.skip(w);});return value;}
  function wvPacked(bytes){const p=new WVProto(bytes),out=[];while(p.i<p.b.length)out.push(p.varint());return out;}
  function wvGeometry(a,type){let x=0,y=0,i=0,lines=[],line=null;const zig=n=>n%2?-(n+1)/2:n/2;while(i<a.length){const cmd=a[i++],kind=cmd%8,count=Math.floor(cmd/8);if(kind===7){if(line&&line.length)line.push(line[0]);continue;}if(kind!==1&&kind!==2)throw Error('Invalid vector geometry');for(let j=0;j<count;j++){x+=zig(a[i++]);y+=zig(a[i++]);if(kind===1||!line){line=[];lines.push(line);}line.push([x,y]);}}return lines;}
- function decodeVector(bytes){const p=new WVProto(bytes),out={};p.fields((f,w)=>{if(f!==3){p.skip(w);return;}const l=new WVProto(p.bytes()),keys=[],vals=[],features=[];let name='',extent=4096;l.fields((f,w)=>{if(f===1)name=l.str();else if(f===2)features.push(l.bytes());else if(f===3)keys.push(l.str());else if(f===4)vals.push(wvValue(l.bytes()));else if(f===5)extent=l.varint();else l.skip(w);});if(!name)return;
-  const items=[];for(const raw of features){const r=new WVProto(raw),tags=[];let type=0,g=[];r.fields((f,w)=>{if(f===2)tags.push(...wvPacked(r.bytes()));else if(f===3)type=r.varint();else if(f===4)g=wvPacked(r.bytes());else r.skip(w);});const props={};for(let i=0;i+1<tags.length;i+=2)if(keys[tags[i]]!==undefined)props[keys[tags[i]]]=vals[tags[i+1]];if(type&&g.length)items.push({props,type,geometry:wvGeometry(g,type),extent});}
+ function decodeVector(bytes,z){const p=new WVProto(bytes),out={};p.fields((f,w)=>{if(f!==3){p.skip(w);return;}const l=new WVProto(p.bytes()),keys=[],vals=[],features=[];let name='',extent=4096;l.fields((f,w)=>{if(f===1)name=l.str();else if(f===2)features.push(l.bytes());else if(f===3)keys.push(l.str());else if(f===4)vals.push(wvValue(l.bytes()));else if(f===5)extent=l.varint();else l.skip(w);});if(!name||!vectorSourceLayers.has(name))return;
+  const items=[];for(const raw of features){const r=new WVProto(raw),tags=[];let type=0,g=null;r.fields((f,w)=>{if(f===2)tags.push(...wvPacked(r.bytes()));else if(f===3)type=r.varint();else if(f===4)g=r.bytes();else r.skip(w);});const props={};for(let i=0;i+1<tags.length;i+=2)if(keys[tags[i]]!==undefined)props[keys[tags[i]]]=vals[tags[i+1]];if(type&&g?.length&&vectorFeatureNeeded(name,props,z))items.push({props,type,geometry:wvGeometry(wvPacked(g),type),extent});}
   out[name]=items;
  });return out;}
  const vectorFallbackURL="https://tiles.openfreemap.org/planet/20261227_080001_pt/{z}/{x}/{y}.pbf";
@@ -3299,7 +3337,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
  function vectorTile(coords){
   const key=coords.z+'/'+coords.x+'/'+coords.y;
   if(vectorCache.has(key)){const v=vectorCache.get(key);vectorCache.delete(key);vectorCache.set(key,v);return v;}
-  const promise=(async()=>{const url=(await getVectorTemplate()).replace('{z}',coords.z).replace('{x}',coords.x).replace('{y}',coords.y);const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);try{const r=await fetch(url,{signal:ctrl.signal});if(!r.ok)throw Error('tile HTTP '+r.status);return decodeVector(new Uint8Array(await r.arrayBuffer()));}finally{clearTimeout(timer);}})();
+  const promise=(async()=>{const url=(await getVectorTemplate()).replace('{z}',coords.z).replace('{x}',coords.x).replace('{y}',coords.y);const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);try{const r=await fetch(url,{signal:ctrl.signal});if(!r.ok)throw Error('tile HTTP '+r.status);return decodeVector(new Uint8Array(await r.arrayBuffer()),coords.z);}finally{clearTimeout(timer);}})();
   vectorCache.set(key,promise);promise.catch(()=>{if(vectorCache.get(key)===promise)vectorCache.delete(key);});
   while(vectorCache.size>32)vectorCache.delete(vectorCache.keys().next().value);return promise;
  }
@@ -3318,6 +3356,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    default:return a;
   }}
  const vectorGeometryStyles=wvVectorStyle.layers.filter(l=>l.type!=='symbol'),vectorLabelStyles=wvVectorStyle.layers.filter(l=>l.type==='symbol').reverse();
+ const vectorSourceLayers=new Set(wvVectorStyle.layers.map(l=>l['source-layer']).filter(Boolean));
  // Native state/province boundaries exist at wide zooms; keep smaller divisions
  // at the original detailed zoom threshold.
  const wideBoundaryIndex=vectorGeometryStyles.findIndex(l=>l.id==='boundary_3');
@@ -3341,7 +3380,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   return l['source-layer']==='transportation'&&['line','fill'].includes(l.type)&&!/^railway/.test(l.id);
  }
  const zVisible=(l,z)=>z>=(l.minzoom??0)&&z<(l.maxzoom??24)&&l.layout?.visibility!=='none';
- function vectorCanvas(tile,cls,pad=0,tier='full'){const c=document.createElement('canvas'),n=VEC_SIZE+2*pad,dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1));c.className=cls;c.width=Math.round(n*dpr);c.height=Math.round(n*dpr);c.style.cssText='position:absolute;left:'+(-pad)+'px;top:'+(-pad)+'px;width:'+n+'px;height:'+n+'px;pointer-events:none';tile.appendChild(c);const ctx=c.getContext('2d');ctx.scale(dpr,dpr);if(pad)ctx.translate(pad,pad);return ctx;}
+ function vectorCanvas(tile,cls,pad=0,tier='full'){const c=document.createElement('canvas'),n=VEC_SIZE+2*pad,dpr=Math.min(cls.includes('label')?2:1.5,Math.max(1,window.devicePixelRatio||1));c.className=cls;c.width=Math.round(n*dpr);c.height=Math.round(n*dpr);c.style.cssText='position:absolute;left:'+(-pad)+'px;top:'+(-pad)+'px;width:'+n+'px;height:'+n+'px;pointer-events:none';tile.appendChild(c);const ctx=c.getContext('2d');ctx.scale(dpr,dpr);if(pad)ctx.translate(pad,pad);return ctx;}
  function drawVectorGeometry(ctx,data,z,roadsOnly=false,tier='full',detail='all'){const empty={props:{},type:0};
   for(const l of vectorGeometryStyles){if(!zVisible(l,z)||!mapStyleVisible(l,tier)||roadLayer(l)!==roadsOnly)continue;if(detail==='border'&&l['source-layer']!=='boundary'||detail==='road'&&l['source-layer']==='boundary')continue;const p=l.paint||{};if(l.type==='background'){ctx.fillStyle=vecExpr(p['background-color'],empty,z)||'#eee';ctx.fillRect(0,0,256,256);continue;}
    if(!['fill','line'].includes(l.type))continue;
@@ -3386,7 +3425,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   else drawVectorGeometry(ctx,data,z,true,tier,detail);
   if(typeof WeakRef==='function')roadTileRaster.set(data,{tier,detail,ref:new WeakRef(ctx.canvas)});
  }
- function createVectorGrid(role,tier=mapPerformanceTier()){const labels=role==='labels',roads=role==='roads';let success=0,failed=0;const allLabels=new Map();const layer=L.gridLayer({pane:labels?'wvVectorLabelPane':roads?'wvVectorRoadPane':'wvVectorBasePane',tileSize:256,maxZoom:13,minZoom:3,keepBuffer:0,updateWhenIdle:true,updateWhenZooming:false,opacity:0,className:labels?'wv-vector-labels':roads?'wv-vector-roads':'wv-vector-base',attribution:role==='base'?vectorAttribution:''});
+ function createVectorGrid(role,tier=mapPerformanceTier()){const labels=role==='labels',roads=role==='roads';let success=0,failed=0;const allLabels=new Map();const layer=L.gridLayer({pane:labels?'wvVectorLabelPane':roads?'wvVectorRoadPane':'wvVectorBasePane',tileSize:256,maxZoom:13,minZoom:3,keepBuffer:labels?0:1,updateWhenIdle:true,updateWhenZooming:false,opacity:0,className:labels?'wv-vector-labels':roads?'wv-vector-roads':'wv-vector-base',attribution:role==='base'?vectorAttribution:''});
   if(labels){
    // Keep the current text tiles during a zoom gesture. Leaflet transforms
    // the existing levels without loading or sizing intermediate label sets.
@@ -3466,7 +3505,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   if(!v?.tiles)return [];
   const all=v.tiles.map((_,i)=>i),b=map?.getBounds();if(!b)return all;
   const list=all.filter(i=>v.tiles[i].core.intersects(b));
-  return list.length?list:all;
+  return list;
  }
  function visibleTileKey(v){return v?.tiles?visibleTileIndices(v).join(','):'';}
  function nationalTargetWidth(z){return isNationwideEcho()?2048:1280;}
@@ -3929,14 +3968,25 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   if(typed.length)try{pal=await observedTypePalette(typed.at(-1));}catch{}
   return base.map(f=>({...f,product:mode,echoMode:mode,typeFrame:pal?closestTypeTime(f,typed):null,typePalette:pal}));
  }
+ function iemTileRects(w,h){
+  const tile=1024,gutter=2,out=[];
+  for(let cy=0;cy<h;cy+=tile)for(let cx=0;cx<w;cx+=tile){
+   const cw=Math.min(tile,w-cx),ch=Math.min(tile,h-cy),x=Math.max(0,cx-gutter),y=Math.max(0,cy-gutter);
+   out.push({cx,cy,cw,ch,x,y,w:Math.min(w,cx+cw+gutter)-x,h:Math.min(h,cy+ch+gutter)-y});
+  }
+  return out;
+ }
  function iemViewport(grid=iemMRMSGrid){
   const crs=L.CRS.EPSG3857,sw=crs.project(L.latLng(grid.north-grid.h*grid.step,grid.west)),ne=crs.project(L.latLng(grid.north,grid.west+grid.w*grid.step)),w=NATIONAL_LOOP_WIDTH;
   const v=radarViewport(sw,ne,w,w*(ne.y-sw.y)/(ne.x-sw.x),{overview:true,overviewWidth:w,iem:true});
-  return {...v,tiles:[{...v,overview:false,core:v.bounds}]};
+  const [ow,oh]=v.size.split(',').map(Number),[west,south,east,north]=v.bbox.split(',').map(Number);
+  const box=(x,y,width,height)=>radarViewport(L.point(west+x/ow*(east-west),north-(y+height)/oh*(north-south)),L.point(west+(x+width)/ow*(east-west),north-y/oh*(north-south)),width,height);
+  const tiles=iemTileRects(ow,oh).map(r=>({...box(r.x,r.y,r.w,r.h),core:box(r.cx,r.cy,r.cw,r.ch).bounds}));
+  return {...v,tiles};
  }
  // Runs in a worker: decode the palette indices, project once, and retain
  // only the 5K result. No RGBA allocation for the full 66-million-cell source.
- async function iemRaster(buffer,bbox,size,lut,grid={w:7000,h:3500,west:-130,north:55,step:.01},phase=null){
+ async function iemRaster(buffer,bbox,size,lut,grid={w:7000,h:3500,west:-130,north:55,step:.01},phase=null,onRow=null){
   const bytes=new Uint8Array(buffer),dv=new DataView(buffer),parts=[];
   if(bytes[0]!==137||dv.getUint32(12)!==0x49484452)throw Error('Invalid IEM PNG');
   const w=dv.getUint32(16),h=dv.getUint32(20);
@@ -3957,7 +4007,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   const xm=new Int32Array(ow),ym=new Int32Array(oh),R=6378137;
   for(let x=0;x<ow;x++){const lon=(west+(x+.5)/ow*(east-west))/R*180/Math.PI;xm[x]=Math.max(0,Math.min(w-1,Math.floor((lon-grid.west)/grid.step)));}
   for(let y=0;y<oh;y++){const m=north-(y+.5)/oh*(north-south),lat=(2*Math.atan(Math.exp(m/R))-Math.PI/2)*180/Math.PI;ym[y]=Math.max(0,Math.min(h-1,Math.floor((grid.north-lat)/grid.step)));}
-  const out=new Uint32Array(ow*oh),pal=new Uint32Array(lut.buffer,lut.byteOffset,lut.byteLength/4);
+  const out=onRow?null:new Uint32Array(ow*oh),rowPixels=onRow?new Uint32Array(ow):null,pal=new Uint32Array(lut.buffer,lut.byteOffset,lut.byteLength/4);
   let classified=0,unknown=0;
   let prev=new Uint8Array(w),row=new Uint8Array(w),oy=0;
   for(let y=0;y<h;y++){
@@ -3968,17 +4018,18 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    else if(f===4){for(let x=0;x<w;x++){const a=x?row[x-1]:0,b=prev[x],c=x?prev[x-1]:0,p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);row[x]+=pa<=pb&&pa<=pc?a:pb<=pc?b:c;}}
    else if(f!==0)throw Error('Unknown PNG row filter');
    while(oy<oh&&ym[oy]===y){
-    const base=oy*ow,phaseRow=phase?Math.min(phase.h-1,Math.floor((oy+.5)*phase.h/oh))*phase.w:0;
+    const target=onRow?rowPixels:out,base=onRow?0:oy*ow,phaseRow=phase?Math.min(phase.h-1,Math.floor((oy+.5)*phase.h/oh))*phase.w:0;
+    if(onRow)rowPixels.fill(0);
     for(let x=0;x<ow;x++){const index=row[xm[x]],color=pal[index];if(!color)continue;
      const cls=phase?phase.data[phaseRow+Math.min(phase.w-1,Math.floor((x+.5)*phase.w/ow))]:0;
-     out[base+x]=cls?pal[cls*256+index]:color;
+     target[base+x]=cls?pal[cls*256+index]:color;
      if(cls)classified++;else unknown++;
-    }oy++;
+    }if(onRow)await onRow(oy,rowPixels);oy++;
    }
    const swap=prev;prev=row;row=swap;
   }
   if(offset!==chunk.length||!(await reader.read()).done)throw Error('Unexpected IEM data length');
-  return {pixels:new Uint8ClampedArray(out.buffer),w:ow,h:oh,classified,unknown};
+  return {pixels:out?new Uint8ClampedArray(out.buffer):null,w:ow,h:oh,classified,unknown};
  }
  async function iemPhaseMask(blob,palette){
   if(!blob||!palette?.length)return null;
@@ -3999,13 +4050,30 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    return {w,h,data:result};
   }catch{return null;}finally{bm?.close();}
  }
+ async function encodeIEMTiles(buffer,bbox,size,lut,grid,phase){
+  const [ow,oh]=size.split(',').map(Number),rects=iemTileRects(ow,oh),blobs=Array(rects.length),active=new Map();
+  const result=await iemRaster(buffer,bbox,size,lut,grid,phase,async(y,row)=>{
+   for(let i=0;i<rects.length;i++){
+    const t=rects[i];if(y<t.y||y>=t.y+t.h)continue;
+    let pixels=active.get(i);if(!pixels){pixels=new Uint32Array(t.w*t.h);active.set(i,pixels);}
+    pixels.set(row.subarray(t.x,t.x+t.w),(y-t.y)*t.w);
+    if(y===t.y+t.h-1){
+     const c=new OffscreenCanvas(t.w,t.h);
+     try{c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(pixels.buffer),t.w,t.h),0,0);blobs[i]=await c.convertToBlob({type:'image/png'});}
+     finally{c.width=c.height=0;active.delete(i);}
+    }
+   }
+  });
+  if(blobs.filter(Boolean).length!==rects.length)throw Error('Incomplete radar tiles');
+  return {blobs,classified:result.classified,unknown:result.unknown,hasMask:!!phase};
+ }
  function runIEMWorker(buffer,bbox,size,lut,grid,mask,palette){
-  const script='const raster='+iemRaster.toString()+';const mask='+iemPhaseMask.toString()+';self.onmessage=async e=>{try{const [b,box,size,lut,grid,blob,palette]=e.data;const phase=await mask(blob,palette);const a=await raster(b,box,size,lut,grid,phase);const c=new OffscreenCanvas(a.w,a.h);c.getContext("2d").putImageData(new ImageData(a.pixels,a.w,a.h),0,0);self.postMessage({blob:await c.convertToBlob({type:"image/png"}),classified:a.classified,unknown:a.unknown,hasMask:!!phase});}catch(err){self.postMessage({error:String(err)});}};';
+  const script=[iemRaster,iemPhaseMask,iemTileRects,encodeIEMTiles].map(f=>f.toString()).join('\n')+'\nself.onmessage=async e=>{try{const [b,box,size,lut,grid,blob,palette]=e.data;const phase=await iemPhaseMask(blob,palette);self.postMessage(await encodeIEMTiles(b,box,size,lut,grid,phase));}catch(err){self.postMessage({error:String(err)});}};';
   const url=URL.createObjectURL(new Blob([script],{type:'text/javascript'}));
   return new Promise((resolve,reject)=>{
    let worker,timer;
    const finish=(error,result)=>{clearTimeout(timer);worker?.terminate();URL.revokeObjectURL(url);error?reject(Error(error)):resolve(result);};
-   try{worker=new Worker(url);worker.onmessage=e=>finish(e.data.error,e.data);worker.onerror=e=>finish(e.message||'IEM worker error');timer=setTimeout(()=>finish('IEM render timeout'),25000);worker.postMessage([buffer,bbox,size,lut,grid,mask,palette],[buffer]);}catch(e){finish(String(e));}
+   try{worker=new Worker(url);worker.onmessage=e=>finish(e.data.error,e.data);worker.onerror=e=>finish(e.message||'IEM worker error');timer=setTimeout(()=>finish('IEM render timeout'),45000);worker.postMessage([buffer,bbox,size,lut,grid,mask,palette],[buffer]);}catch(e){finish(String(e));}
   });
  }
  function iemColorTable(kind,cutoff,boost){
@@ -4029,7 +4097,8 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    const lut=iemColorTable(kind,cutoff,boost);
    const output=await runIEMWorker(await blob.arrayBuffer(),bbox,size,lut,grid,mask,palette);
    // No decoded image is created during download/preparation.
-   return {radarBlob:output.blob,meta:{wvFiltered:cutoff>=0,wvUnclassified:mode==='combined'&&output.unknown>0,wvCombined:mode==='combined'&&output.hasMask}};
+   const meta={wvFiltered:cutoff>=0,wvUnclassified:mode==='combined'&&output.unknown>0,wvCombined:mode==='combined'&&output.hasMask};
+   return {...meta,wvTiles:output.blobs.map(radarBlob=>({radarBlob,meta}))};
   });
   iemRenderTail=task.catch(()=>{});return task;
  }
@@ -4040,7 +4109,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   let memo=radarURLMemo.get(frame);if(!memo){memo=new Map();radarURLMemo.set(frame,memo);}
   if(memo.has(signature))return memo.get(signature);
   let result;
-  if(v.tiles)result='wvquad:'+JSON.stringify(v.tiles.map(tile=>frameURL(frame,tile)));
+  if(v.tiles)result='wvquad:'+JSON.stringify(v.iem?[frameURL(frame,{...v,tiles:null})]:v.tiles.map(tile=>frameURL(frame,tile)));
   else if(frame.iem){
    const composite=mode==='combined',cutoff=composite?settings.radarIEMDBZ:settings.radarDBZ,boost=composite?settings.radarIEMColorBoost:0;
    const [w,h]=v.size.split(',').map(Number),mw=Math.min(2048,w),mh=Math.round(h*mw/w);
@@ -4556,7 +4625,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    const i=loopFrames.indexOf(selected),next=i<0||i===loopFrames.length-1?loopFrames[0]:loopFrames[i+1];
    if(next!==undefined&&frames[next]&&viewport){
     const choice=currentChoice(next),url=choice?.url,entry=choice?.entry;
-    if(entry&&!(playPrefetch?.epoch===epoch&&playPrefetch.url===url))playPrefetch={epoch,url,promise:unpackChoice(entry,choice.v).catch(()=>null)};
+    if(entry&&(!choice.v.tiles||visibleTileIndices(choice.v).length<=6)&&!(playPrefetch?.epoch===epoch&&playPrefetch.url===url))playPrefetch={epoch,url,promise:unpackChoice(entry,choice.v).catch(()=>null)};
    }
    const delay=(selected===loopFrames.at(-1)?650:220)/settings.radarSpeed;
    playTimer=setTimeout(()=>playTick(false,epoch),delay);

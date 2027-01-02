@@ -1207,7 +1207,7 @@ button,input,select,textarea,output{font-family:Oswald,"Arial Narrow",sans-serif
 #radarConsent h2{font-size:calc(15px * var(--radar-display-scale));}
 #radarConsent p,#radarConsent button{font-size:calc(12px * var(--radar-display-scale));}
 :root #pageTabs.radar-active :is(#radarOpen,#dailyFocus,#hourlyFocus){font-size:calc(13px * var(--radar-display-scale))!important;min-height:calc(38px * var(--radar-display-scale));}
-@media(min-width:900px) and (min-aspect-ratio:4/3){
+@media(min-width:768px){
  :root{--radar-display-base:1.25;--desktop-display:calc(1.30 * var(--settings-scale));--nav-label-size:calc(13px * var(--desktop-display));}
  #settingsDialog .settings-sheet{font-size:calc(14px * var(--desktop-display));}
  #settingsDialog .settings-heading h2{font-size:calc(20px * var(--desktop-display));}
@@ -1258,7 +1258,7 @@ button,input,select,textarea,output{font-family:Oswald,"Arial Narrow",sans-serif
 #radarVectorRetry{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1001;max-width:calc(100% - 100px);padding:9px 12px;border-radius:7px;background:var(--panel);color:var(--text);border:1px solid var(--line);font-size:calc(13px * var(--radar-display-scale));}
 #radarVectorRetry[hidden]{display:none!important;}
 
-/* V3.92: discreet map controls and app identity. */
+/* V3.93: discreet map controls and app identity. */
 #radarMapActions button:focus-visible{opacity:1;}
 #settingsDialog .settings-version{align-items:center;}
 .wv-brand-logo{display:block;width:calc(118px * var(--settings-scale));max-width:55%;height:auto;background:#1b1b1b;border-radius:5px;}
@@ -1279,7 +1279,7 @@ button,input,select,textarea,output{font-family:Oswald,"Arial Narrow",sans-serif
 
 </section>
 <section id="animationDiagnostics" hidden role="dialog" aria-modal="true" aria-label="Animation settings"><div class="diag-sheet"><div class="diag-head"><strong>Animation settings</strong><span class="diag-mode" id="diagMode"></span><button id="diagClose" type="button" aria-label="Close diagnostics">✕</button></div><div class="diag-tabs" aria-label="Animation profile"><button type="button" id="diagHourly" aria-pressed="true">Hourly forecast</button><button type="button" id="diagDaily" aria-pressed="false">Daily temperature</button></div><div id="diagReferenceRow"><span id="diagReference" class="diag-note">3D × 5/4 · 5D × 1 · 7D × 6/7 · 10D × 7/10 · 14D × 7/14</span><button id="diagMultiplier" type="button" aria-pressed="true" aria-label="Animation timing multiplier">Multiplier On</button></div><div class="diag-controls"><label><span id="diagDurationTitle">Build time per day</span><output id="diagDurationLabel"></output><input type="range" id="diagDuration" min="50" max="10000" step="25" value="400"></label><label>Curve<select id="diagCurve"><option value="linear">Linear</option><option value="ease-in">Ease in</option><option value="ease-out">Ease out</option><option value="ease-in-out">Ease in/out</option><option value="smooth">Smooth</option><option value="snappy">Snappy</option></select></label><label id="diagGroupControl" hidden><span>Precip / Wind / Sun</span><output id="diagGroupLabel"></output><input type="range" id="diagGroupDuration" min="50" max="1000" step="25" value="1000"></label><div id="diagGroupNote" class="diag-note" hidden>Temperature first, then the other enabled bands together.</div><label><span id="diagDelayTitle">Start next day at</span><output id="diagDelayLabel"></output><input type="range" id="diagDelay" min="0" max="100" step="1" value="35" aria-label="Next day start percentage of build time" aria-describedby="diagGroupNote"></label><div class="diag-mode">Estimated total <output id="diagTotalLabel" style="display:block;font-weight:650;color:var(--text)"></output></div><label><span>Number fade</span><output id="diagFadeLabel"></output><input type="range" id="diagFade" min="0" max="2000" step="25" value="250"></label><label>Numbers appear<select id="diagNumberMode"><option value="per-day">Per day</option><option value="at-end">At end</option></select><span id="diagDailyNumbers" hidden>At end</span></label></div><div id="diagDensityBlock"><div class="diag-note">Preview day count</div><div class="diag-tabs" aria-label="Preview day count"><button type="button" data-diag-density="3">3D</button><button type="button" data-diag-density="5">5D</button><button type="button" data-diag-density="7">7D</button><button type="button" data-diag-density="10">10D</button><button type="button" data-diag-density="14">14D</button></div><div id="diagEstimates" class="diag-note"></div></div><div class="diag-actions"><button id="diagReplay" type="button">▶ Preview</button><button id="diagReset" type="button">Reset</button></div><div id="diagStatus" role="status">Changes save automatically. Preview to test.</div></div></section><div id="diagPreviewShield" hidden><button id="diagReturn" type="button">‹ Animation settings</button></div>
-<div class="dialog" id="dialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="wXIView help"><h2>wXIView · V3.92</h2><div class="help-content">
+<div class="dialog" id="dialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="wXIView help"><h2>wXIView · V3.93</h2><div class="help-content">
 <section><h3>Choose a view</h3>
 <p><b>Radar:</b> See recent and current precipitation. Composite+ uses one 5K nationwide mosaic; enable Local+ for higher-resolution nearby radar. Very weak echoes are filtered approximately; light precipitation and some clutter may remain. Tap the GPS icon to choose your location. Once enabled, tap to confirm it or hold to turn GPS off. Your choice is remembered. Tap the blue dot to show your location and recenter at Zoom 4. Pinch to zoom. The Light/Dark button changes the app theme. Tap the speed button to change radar playback speed. Use radar options to adjust opacity, history, scan spacing and the high-resolution zoom threshold. Approximate coordinates go to BigDataCloud for city/ZIP lookup.</p>
 <p><b>14d Temp:</b> Daily highs and lows.</p>
@@ -1299,7 +1299,7 @@ button,input,select,textarea,output{font-family:Oswald,"Arial Narrow",sans-serif
 </div><button id="close">Close</button></div></div>
 <div id="hourMenu" role="group" aria-label="Choose hour" hidden></div>
 <div class="dialog" id="wvDialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WVcast equations"><h2>WVcast Logic</h2><div id="wvDetails"></div><button id="wvClose" type="button">Close</button></div></div>
-<div class="dialog" id="settingsDialog" hidden><div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">✕</button></div><div class="settings-body"><div class="settings-scroll-shell"><div class="settings-main wv-scroll-content" id="settingsScroll"><section class="compact-section forecast-settings"><h3>Forecast</h3><div class="setting-row"><label for="forecastModel">Forecast model</label><select id="forecastModel" aria-label="Forecast model" title="Choose forecast model"><option value="wvcast">WVcast</option><option value="ifs">IFS</option><option value="aifs">AIFS</option><option value="gfs">GFS</option><option value="aigfs">AIGFS</option></select></div><div class="setting-row"><span>Mathematical revision</span><div class="revision-control"><span id="wvRevisionLabel"></span><button id="wvInfo" type="button" title="WVcast equations" aria-label="WVcast equations">ⓘ</button></div></div></section><section class="compact-section display-settings"><h3>Display</h3><div class="setting-row"><label for="displayTextSize">Display text size</label><select id="displayTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="dataTextSize">Data Text</label><select id="dataTextSize"><option value="small">Condensed</option><option value="medium">Regular</option><option value="large">Comfort</option></select></div><div class="setting-row"><label for="defaultPage">Default view</label><select id="defaultPage"><option value="last">Last used</option><option value="daily">14d Temp</option><option value="radar">Radar</option><option value="hourly">14d Hourly</option></select></div><div class="setting-row"><label for="defaultDensity">Default density</label><select id="defaultDensity"><option value="last">Last used</option><option value="3">3D</option><option value="5">5D</option><option value="7">7D</option><option value="10">10D</option><option value="14">14D</option></select></div></section><section class="settings-appearance"><h3>Animation &amp; opacity</h3><div class="setting-row animation-setting-row"><span>Animations</span><button id="animationToggle" type="button" aria-pressed="true">On</button><button id="animationAdjust" type="button">Adjust animations</button></div><div class="setting-row numbers-setting-row"><span>Show hourly numbers</span><button id="dataToggle" type="button" aria-pressed="true" aria-label="Show hourly graph numbers">On</button></div><div class="opacity-setting"><label for="numberOpacityValue">Number opacity</label><div class="opacity-stepper" role="group" aria-label="Number opacity"><button id="numberOpacityMinus" type="button" aria-label="Decrease number opacity">−</button><output id="numberOpacityValue" aria-live="polite">100%</output><button id="numberOpacityPlus" type="button" aria-label="Increase number opacity">+</button></div></div><div class="opacity-setting"><label for="focusDayOpacityValue">Focus day opacity</label><div class="opacity-stepper" role="group" aria-label="Focus day opacity"><button id="focusDayOpacityMinus" type="button" aria-label="Decrease focus day opacity">−</button><output id="focusDayOpacityValue" aria-live="polite">20%</output><button id="focusDayOpacityPlus" type="button" aria-label="Increase focus day opacity">+</button></div></div></section><section class="favorite-settings"><h3>Favorite time periods</h3><div id="favoriteList"></div><div class="favorite-create"><label>From<select id="favoriteCreateStart" aria-label="New favorite start hour"></select></label><label>Until<select id="favoriteCreateEnd" aria-label="New favorite end hour"></select></label><button id="favoriteAdd" type="button">+ Create</button></div><p id="favoriteCreateStatus" role="status"></p><p class="settings-note">Drag or use arrows to reorder. Tap a time to edit.</p></section><section class="settings-actions"><div class="setting-row"><span>How to use</span><button id="info" type="button">Open</button></div><button id="resetSettings" type="button">Reset settings</button></section><div class="settings-version"><img class="wv-brand-logo" src="./logo.svg" alt="wXIView — 14 Day Weather View"><span class="version" aria-label="wXIView version 3.92">V3.92</span></div></div><div class="wv-scroll-rail" aria-hidden="true"><div class="wv-scroll-thumb"></div></div></div></div></div></div>
+<div class="dialog" id="settingsDialog" hidden><div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">✕</button></div><div class="settings-body"><div class="settings-scroll-shell"><div class="settings-main wv-scroll-content" id="settingsScroll"><section class="compact-section forecast-settings"><h3>Forecast</h3><div class="setting-row"><label for="forecastModel">Forecast model</label><select id="forecastModel" aria-label="Forecast model" title="Choose forecast model"><option value="wvcast">WVcast</option><option value="ifs">IFS</option><option value="aifs">AIFS</option><option value="gfs">GFS</option><option value="aigfs">AIGFS</option></select></div><div class="setting-row"><span>Mathematical revision</span><div class="revision-control"><span id="wvRevisionLabel"></span><button id="wvInfo" type="button" title="WVcast equations" aria-label="WVcast equations">ⓘ</button></div></div></section><section class="compact-section display-settings"><h3>Display</h3><div class="setting-row"><label for="displayTextSize">Display text size</label><select id="displayTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="dataTextSize">Data Text</label><select id="dataTextSize"><option value="small">Condensed</option><option value="medium">Regular</option><option value="large">Comfort</option></select></div><div class="setting-row"><label for="defaultPage">Default view</label><select id="defaultPage"><option value="last">Last used</option><option value="daily">14d Temp</option><option value="radar">Radar</option><option value="hourly">14d Hourly</option></select></div><div class="setting-row"><label for="defaultDensity">Default density</label><select id="defaultDensity"><option value="last">Last used</option><option value="3">3D</option><option value="5">5D</option><option value="7">7D</option><option value="10">10D</option><option value="14">14D</option></select></div></section><section class="settings-appearance"><h3>Animation &amp; opacity</h3><div class="setting-row animation-setting-row"><span>Animations</span><button id="animationToggle" type="button" aria-pressed="true">On</button><button id="animationAdjust" type="button">Adjust animations</button></div><div class="setting-row numbers-setting-row"><span>Show hourly numbers</span><button id="dataToggle" type="button" aria-pressed="true" aria-label="Show hourly graph numbers">On</button></div><div class="opacity-setting"><label for="numberOpacityValue">Number opacity</label><div class="opacity-stepper" role="group" aria-label="Number opacity"><button id="numberOpacityMinus" type="button" aria-label="Decrease number opacity">−</button><output id="numberOpacityValue" aria-live="polite">100%</output><button id="numberOpacityPlus" type="button" aria-label="Increase number opacity">+</button></div></div><div class="opacity-setting"><label for="focusDayOpacityValue">Focus day opacity</label><div class="opacity-stepper" role="group" aria-label="Focus day opacity"><button id="focusDayOpacityMinus" type="button" aria-label="Decrease focus day opacity">−</button><output id="focusDayOpacityValue" aria-live="polite">20%</output><button id="focusDayOpacityPlus" type="button" aria-label="Increase focus day opacity">+</button></div></div></section><section class="favorite-settings"><h3>Favorite time periods</h3><div id="favoriteList"></div><div class="favorite-create"><label>From<select id="favoriteCreateStart" aria-label="New favorite start hour"></select></label><label>Until<select id="favoriteCreateEnd" aria-label="New favorite end hour"></select></label><button id="favoriteAdd" type="button">+ Create</button></div><p id="favoriteCreateStatus" role="status"></p><p class="settings-note">Drag or use arrows to reorder. Tap a time to edit.</p></section><section class="settings-actions"><div class="setting-row"><span>How to use</span><button id="info" type="button">Open</button></div><button id="resetSettings" type="button">Reset settings</button></section><div class="settings-version"><img class="wv-brand-logo" src="./logo.svg" alt="wXIView — 14 Day Weather View"><span class="version" aria-label="wXIView version 3.93">V3.93</span></div></div><div class="wv-scroll-rail" aria-hidden="true"><div class="wv-scroll-thumb"></div></div></div></div></div></div>
 <div class="dialog" id="replaceFavorite" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="Replace favorite"><h2>Replace a favorite?</h2><p>All three favorites are saved. Choose one to replace with <b id="replacementRange"></b>.</p><div id="replacementList"></div><button id="replacementCancel" type="button">Cancel</button></div></div>
 <script>
 'use strict';
@@ -1475,7 +1475,7 @@ function getWVDays(r){if((r.revision!==WV.mathematical_revision&&!(r.publishedSn
  applyWUBackfill(map,now);
  return [...map];}
 function wvEquation(spec){return Object.entries(spec.weights).filter(([,w])=>w>0).map(([m,w])=>Object.keys(spec.weights).length===1?m:m+' '+Number((100*w).toFixed(1))+'%').join(' + ');}
-function wvDetails(){const t=WV.daily_equations,groups=[];for(let d=1;d<=14;d++){const spec=t[d].temp_f,label=wvEquation(spec),last=groups.at(-1);if(last&&last.label===label)last.end=d;else groups.push({start:d,end:d,label});}const stamp=new Intl.DateTimeFormat('en-US',{timeZone:cityTZ(),month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date(WV.generated_utc));$('wvDetails').innerHTML=`<p><b>${WV.mathematical_revision}</b> · ${stamp} ET<br>Source snapshot #${WV.source_snapshot}</p><p class="sub">Live data use the official WV-013 equations. Offline fallback is the genuine published slot 42 WV-013 snapshot. Lead days are rolling 24-hour periods from the refresh, not calendar dates.</p><h3>TEMP</h3><table>${groups.map(g=>`<tr><td>${g.start===g.end?'Day '+g.start:'Days '+g.start+'–'+g.end}</td><td>${g.label}</td></tr>`).join('')}</table><p class="sub">Eligible temperature and wind lead days use 50% WU agreement / 50% actual regional station accuracy (IEM, validated against NWS). For ineligible lead days, existing WU-based selection and fallback apply. Official bias adjustment: 0°F. Experimental day-one correction ${t[1].temp_f.bias.shadow_additive.toFixed(2)}°F is not applied.</p><h3>PRECIP</h3><table><tr><td>Rain / snow / amount</td><td>${wvEquation(t[1].rain_in)}</td></tr><tr><td>Probability</td><td>IFS ensemble</td></tr></table><p class="sub">Precipitation weights remain unchanged. Liquid precipitation includes both rain and showers; if unavailable, total less snow water equivalent is used, consistent with individual models. Wind direction follows the selected wind-speed weights; cloud cover uses the published WV-013 weights.</p><p class="sub">wXIView V3.92</p>`;}
+function wvDetails(){const t=WV.daily_equations,groups=[];for(let d=1;d<=14;d++){const spec=t[d].temp_f,label=wvEquation(spec),last=groups.at(-1);if(last&&last.label===label)last.end=d;else groups.push({start:d,end:d,label});}const stamp=new Intl.DateTimeFormat('en-US',{timeZone:cityTZ(),month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date(WV.generated_utc));$('wvDetails').innerHTML=`<p><b>${WV.mathematical_revision}</b> · ${stamp} ET<br>Source snapshot #${WV.source_snapshot}</p><p class="sub">Live data use the official WV-013 equations. Offline fallback is the genuine published slot 42 WV-013 snapshot. Lead days are rolling 24-hour periods from the refresh, not calendar dates.</p><h3>TEMP</h3><table>${groups.map(g=>`<tr><td>${g.start===g.end?'Day '+g.start:'Days '+g.start+'–'+g.end}</td><td>${g.label}</td></tr>`).join('')}</table><p class="sub">Eligible temperature and wind lead days use 50% WU agreement / 50% actual regional station accuracy (IEM, validated against NWS). For ineligible lead days, existing WU-based selection and fallback apply. Official bias adjustment: 0°F. Experimental day-one correction ${t[1].temp_f.bias.shadow_additive.toFixed(2)}°F is not applied.</p><h3>PRECIP</h3><table><tr><td>Rain / snow / amount</td><td>${wvEquation(t[1].rain_in)}</td></tr><tr><td>Probability</td><td>IFS ensemble</td></tr></table><p class="sub">Precipitation weights remain unchanged. Liquid precipitation includes both rain and showers; if unavailable, total less snow water equivalent is used, consistent with individual models. Wind direction follows the selected wind-speed weights; cloud cover uses the published WV-013 weights.</p><p class="sub">wXIView V3.93</p>`;}
 $('wvInfo').onclick=()=>{wvDetails();$('wvDialog').hidden=false;};$('wvClose').onclick=()=>$('wvDialog').hidden=true;$('wvDialog').onclick=e=>{if(e.target===$('wvDialog'))$('wvDialog').hidden=true;};
 
 function getDays(r){if(r.wvcast===true)return getWVDays(r);const H=r.hourly;if(!H||!Array.isArray(H.time))throw Error('Forecast has no hourly data');const today=clock().date, map=new Map();const get=(f,i)=>valid(H[f]?.[i])?H[f][i]:null;const snowUnit=r.hourly_units?.snowfall||'inch';const snowFactor=snowUnit.toLowerCase().includes('cm')?1/2.54:1;
@@ -2449,13 +2449,21 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
  if(!settings.radarCombinedIntroduced){if(settings.radarLayer==='reflectivity')settings.radarLayer='combined';settings.radarCombinedIntroduced=true;save();}
  function syncLayerButtons(){$('radarSettingsHeading').textContent=settings.radarLayer==='local'?'Local+ settings':'Radar settings';$('radarSourcePrefix').hidden=settings.radarLayer==='temperature';for(const b of layerSelect.querySelectorAll('[data-layer]'))b.setAttribute('aria-pressed',String(b.dataset.layer===settings.radarLayer));for(const sync of radarLayerControlSyncs)sync();}
  syncLayerButtons();
+ function releaseRadarCaches(){
+  nationalDecoded.clear();nationalDecodedPixels=0;
+  radarResident.clear();residentPixels=0;encodedRadar.clear();encodedBytes=0;
+  rawRadarBlobs.clear();rawRadarBytes=0;iemRaw.clear();iemRawBytes=0;
+  progressiveStates.clear();partialNationalQuads.clear();overviewRecords.clear();overviewChecks.clear();
+  readyImages.clear();frameCache.clear();temperatureImages.clear();temperatureGrids.clear();temperatureBoundaryMasks.clear();
+  localWarmEntries.clear();localWarmBytes=0;playPrefetch=null;
+ }
  function selectRadarLayer(value){
   if(!Object.hasOwn(radarProducts,value)||value===settings.radarLayer)return;
   if(value==='local')settings.radarLastNationwide=settings.radarLayer;else settings.radarLastNationwide=value;
   if(settings.radarLayer==='local'){readyImages.clear();frameCache.clear();}
   const keepPrevious=(value==='local'||settings.radarLayer==='local')&&overlayAttached();
   settings.radarLayer=value;progressiveMoving=false;syncStationButton();$('radarSourcePrefix').hidden=value==='temperature';for(const id of ['radarLegend','radarCombinedLegend','radarTempLegend'])$(id).open=false;syncLayerButtons();save();clearTimeout(radarOptionsTimer);
-  clearTimeout(sliderTimer);stopPlayback();++mapGeneration;++bufferEpoch;++frameSerial;cancelPendingImages();
+  clearTimeout(sliderTimer);stopPlayback();++mapGeneration;++bufferEpoch;++frameSerial;cancelPendingImages(true);releaseRadarCaches();
   frameSource='';catalogFrames=[];frames=[];selected=0;
   if(keepPrevious){
    // Keep the previous image geographically anchored until the replacement
@@ -2532,9 +2540,9 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
  let map=null,mapPromise=null,mapCenter=null,gpsDot=null,cityDot=null,frames=[],catalogFrames=[],selected=0,playing=false,playTimer=null,frameSerial=0,frameCache=new Map(),overlay=null,viewport=null,refreshTimer=null,mapGeneration=0,framePending=false,frameLoadedKey='',lastFrameQuery=0,frameQueryPromise=null,bufferEpoch=0,readyImages=new Map(),loopFrames=[],buffering=false,playEpoch=0,bufferDone=false,viewportChanging=false,pendingImages=new Map();
  // Bounded decoded and compressed frame caches, plus separately cached raw radar PNGs.
  const radarResident=new Map(),overviewRecords=new Map(),overviewJobs=new Map(),overviewChecks=new Map(),encodedRadar=new Map();
- let encodedBytes=0;const ENCODED_LIMIT=48*1024*1024;
+ let encodedBytes=0;const ENCODED_LIMIT=20*1024*1024;
  const localWarmEntries=new Map(),warmTasks=new Map();
- const LOCAL_WARM_LIMIT=64*1024*1024,WARM_INTERVAL=5*60000;
+ const LOCAL_WARM_LIMIT=24*1024*1024,WARM_INTERVAL=5*60000;
  let localWarmBytes=0,warmJob=null,warmTimer=null,warmEpoch=0,warmAgain=false,localHistoryJob=null;
  function localKeyInfo(url){
   if(!url.startsWith('wvcombo:'))return null;
@@ -2565,7 +2573,9 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
  }
  function invalidateWarm(){++warmEpoch;pruneLocalWarm();scheduleWarm(350);}
  function scheduleWarm(delay=1600){
-  clearTimeout(warmTimer);warmTimer=setTimeout(()=>{if(document.hidden)return;if(warmJob){warmAgain=true;return;}warmRadarCaches();},delay);
+  clearTimeout(warmTimer);
+  if(panel.hidden||document.hidden||settings.radarLayer!=='local')return;
+  warmTimer=setTimeout(()=>{if(!document.hidden&&localForeground()&&viewport?.station&&frames.length&&!bufferDone)startLocalHistory();},delay);
  }
  async function warmImage(url){
   if(localWarmEntries.has(url))return;
@@ -2591,54 +2601,11 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
     syncWarmReady();if(buffering)tryStartPlayback();
    }
   };
-  state.promise=Promise.all([run(),run()]).finally(()=>{
+  state.promise=run().finally(()=>{
    if(localHistoryJob===state)localHistoryJob=null;
    if(current()){bufferDone=true;if(buffering)tryStartPlayback();}
   });
   return state.promise;
- }
- function warmRadarCaches(){
-  if(warmJob||document.hidden)return;
-  const epoch=warmEpoch,station=cityRadarStation()?.[0],source=station+':local';
-  const valid=()=>epoch===warmEpoch&&!document.hidden&&station===cityRadarStation()?.[0];
-  const job=(async()=>{
-   await leafletReady();if(!valid())return;
-   const types=localCatalog('conus:precip').catch(()=>[]);
-   // The local station gets first claim on the cache. National metadata can
-   // arrive concurrently, but only one background raster is rendered at a time.
-   const local=localCatalog(source).then(async base=>prepareEchoFrames(base,'local',types)).catch(()=>[]);
-   const warmMode=settings.radarLayer==='reflectivity'?'reflectivity':'combined';
-   const national=localForeground()?Promise.resolve([]):compositeCatalog(false,types,warmMode).catch(()=>[]);
-   // Start the national current scan as soon as its own catalog arrives;
-   // it does not wait for the local station's first image to finish.
-   const st=progressiveState(warmMode);
-   const nationalTask=national.then(nc=>{if(valid()&&!localForeground()&&nc.length){installProgressive(st,nc);if(!st.baseJob)prepareBase(st,1);}}).catch(()=>{});
-   let catalog=await local;if(!valid())return;
-   let v=stationViewport(source);
-   const latest=catalog.at(-1);
-   if(latest){
-    const url=frameURL(latest,v);
-    try{await warmImage(url);}
-    catch(e){if(valid()&&!/cancelled/i.test(String(e))&&Number(v.size.split(',')[0])>2048){radarRasterCaps.set(source,2048);v=stationViewport(source);try{await warmImage(frameURL(latest,v));}catch{}}}
-    if(!valid())return;syncWarmReady();if(buffering)tryStartPlayback();
-   }
-   if(!valid())return;
-   // Preload the full configured Local+ history on any WeatherView tab.
-   // When Local+ is selected, its dedicated foreground queue takes over.
-   if(localForeground()&&viewport?.station&&frames.length)startLocalHistory();
-   const loop=sampleRadarFrames(catalog,settings.radarHistory,5).reverse();
-   for(const f of loop){
-    if(!valid()||(localForeground()&&localHistoryJob))break;
-    const url=frameURL(f,v);
-    if(!localWarmEntries.has(url))try{await warmImage(url);}catch{}
-    if(!valid())return;syncWarmReady();if(buffering)tryStartPlayback();
-    await new Promise(resolve=>setTimeout(resolve,150));
-   }
-   pruneLocalWarm();
-   // Never keep the local warm job occupied by the whole national history.
-   nationalTask.then(async()=>{if(valid()&&!localForeground()){await st.baseJob;if(valid()&&!localForeground())prepareBase(st);}}).catch(()=>{});
-  })().catch(()=>{}).finally(()=>{if(warmJob===job)warmJob=null;if(warmAgain){warmAgain=false;scheduleWarm(400);}});
-  warmJob=job;
  }
  // Single stable nationwide cache for both paused and moving images.
  // Displayed zoom 3 is the smoothing reference, not a separate raster request.
@@ -2732,10 +2699,11 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   bufferDone=bestLoop(st).indices.length===frames.length;updatePlaybackControls();
  }
  const nationalDecoded=new Map();let nationalDecodedPixels=0;
- const NATIONAL_DECODE_LIMIT=64000000;
+ const NATIONAL_DECODE_LIMIT=8000000;
  function keepNationalDecoded(entry,img){
   if(!entry?.radarBlob)return;
   const key=entry.radarBlob,old=nationalDecoded.get(key),pixels=img.naturalWidth*img.naturalHeight;
+  if(pixels>NATIONAL_DECODE_LIMIT)return;
   if(old){nationalDecodedPixels-=old.pixels;nationalDecoded.delete(key);}
   nationalDecoded.set(key,{img,pixels});nationalDecodedPixels+=pixels;
   while(nationalDecodedPixels>NATIONAL_DECODE_LIMIT&&nationalDecoded.size>1){
@@ -2772,7 +2740,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    const img=await progressiveFetch(tileURL,visible?'high':'low',true);
    if(!validProgressive(st)||!st.frames.some(f=>frameURL(f,st.baseV)===url))return;
    const wasReady=activeProgressive(st)&&!!tierChoice(baseTier(st),frame);
-   const entry=packedRadar(img);parts[i]=entry;if(visible)keepNationalDecoded(entry,img);
+   const entry=packedRadar(img);parts[i]=entry;
    if(parts.every(Boolean)){
     saveBase(st,frame,{...quadMetadata(parts.map(p=>p.meta||p)),wvTiles:parts},url);
     partialNationalQuads.delete(url);st.partialKeys?.delete(url);
@@ -2857,7 +2825,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   if((!playing||buffering)&&frames[selected]&&frameURL(frames[selected],st.baseV)===frameURL(frame,st.baseV))queueProgressivePaint(st);
  }
  function prepareBase(st,limit=Infinity,visibleOnly=false){
-  if(localForeground()||st.baseJob||!validProgressive(st)||!st.frames.length)return st.baseJob;
+  if(localForeground()||st.baseJob||!activeProgressive(st)||!st.frames.length)return st.baseJob;
   const sequence=st.frames.slice().reverse(),v=st.baseV,startedTime=st.frames.at(-1)?.time;
   const job=(async()=>{
    const plans=sequence.map(frame=>{
@@ -2887,7 +2855,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
     return best<0?null:remaining.splice(best,1)[0];
    }
    const run=async lane=>{
-    while(validProgressive(st)&&!document.hidden&&!localForeground()){
+    while(activeProgressive(st)&&!document.hidden&&!localForeground()){
      const task=nextTask(lane);
      if(!task){
       if(lane!==0&&remaining.length&&activeProgressive(st)&&playing&&!buffering){await new Promise(r=>setTimeout(r,120));continue;}
@@ -2901,7 +2869,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
     const k=remaining.findIndex(t=>t.rank===0);
     if(k>=0){const task=remaining.splice(k,1)[0];await fetchNationalTile(st,task);if(!task.parts[task.i]&&validProgressive(st)&&!localForeground()){task.retried=true;remaining.unshift(task);}}
    }
-   await Promise.all(Array.from({length:v.iem?2:4},(_,lane)=>run(lane)));
+   await run(0);
    if(localForeground())st.pausedForLocal=true;
   })().finally(()=>{
    if(st.baseJob===job)st.baseJob=null;
@@ -2968,7 +2936,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    const st=progressiveState();if(frames[selected])paintProgressive(st,selected,true);
   }
  }
- const rawRadarBlobs=new Map();let rawRadarBytes=0;const RAW_LIMIT=24*1024*1024;
+ const rawRadarBlobs=new Map();let rawRadarBytes=0;const RAW_LIMIT=12*1024*1024;
  const radarRasterCaps=new Map();
  const RADAR_CACHE_PIXELS=6000000,OVERVIEW_MAX_AGE=25*60000,OVERVIEW_ZOOM=3;
  let residentPixels=0,overlayFrame=null,overlayIsFallback=false,overlayOverviewKey='',playPrefetch=null;
@@ -3123,7 +3091,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    if(layer._wvRaf){cancelAnimationFrame(layer._wvRaf);layer._wvRaf=0;}
    const sz=m.getSize(),w=sz.x+2*PAD,h=sz.y+2*PAD;
    if(sz.x<1||sz.y<1)return;
-   const dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1));
+   const dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1),Math.sqrt(6500000/(w*h)));
    const dw=Math.ceil(w*dpr),dh=Math.ceil(h*dpr);
    if(canvas.width!==dw||canvas.height!==dh){canvas.width=dw;canvas.height=dh;canvas.style.width=w+'px';canvas.style.height=h+'px';}
    const origin=m.containerPointToLayerPoint(L.point(-PAD,-PAD));
@@ -3175,7 +3143,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   };
   layer.onRemove=m=>{
    m.off('move zoom resize',layer.onViewportChange);m.off('moveend zoomend',layer.onViewportEnd);m.off('zoomanim',layer.onZoomAnimation);
-   if(layer._wvRaf)cancelAnimationFrame(layer._wvRaf);layer._wvRaf=0;canvas.remove();layer._wvMap=null;
+   if(layer._wvRaf)cancelAnimationFrame(layer._wvRaf);layer._wvRaf=0;canvas.remove();canvas.width=canvas.height=0;layer._wvImage=null;layer._wvMap=null;
   };
   layer.setRadarFrame(img,bounds,v,mode);return layer;
  }
@@ -3228,6 +3196,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
  }
  function getResident(key){const entry=radarResident.get(key);if(!entry)return null;radarResident.delete(key);radarResident.set(key,entry);return entry.img;}
  function packedRadar(img){
+  if(img?.radarBlob)return img;
   if(!img?.wvBlob||img.naturalWidth*img.naturalHeight<700000)return img;
   const meta={};for(const k of ['wvCombined','wvFiltered','wvInferred','wvTempUsed','wvUnclassified','wvCombinedIssue'])meta[k]=img[k];
   return {radarBlob:img.wvBlob,meta,phase:img.wvPhase};
@@ -3267,7 +3236,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
  let vectorBase=null,vectorRoads=null,vectorLabels=null,vectorAttempt=0,vectorPending=false,vectorFailed=false,vectorTileJSON=null;
  const vectorAttribution='© <a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
  const vectorCache=new Map(),utf8=new TextDecoder(),VEC_SIZE=256,LABEL_PAD=44;
- const wideDisplay=matchMedia('(min-width:900px) and (min-aspect-ratio:4/3)');
+ const wideDisplay=matchMedia('(min-width:768px)');
  const vectorLabelScale=()=>({small:.85,medium:1,large:1.15,xlarge:1.30}[settings.displayTextSize]||1)*(wideDisplay.matches?1.25:1);
  let renderedLabelScale=vectorLabelScale();
  function refreshVectorText(){
@@ -3332,7 +3301,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   if(vectorCache.has(key)){const v=vectorCache.get(key);vectorCache.delete(key);vectorCache.set(key,v);return v;}
   const promise=(async()=>{const url=(await getVectorTemplate()).replace('{z}',coords.z).replace('{x}',coords.x).replace('{y}',coords.y);const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);try{const r=await fetch(url,{signal:ctrl.signal});if(!r.ok)throw Error('tile HTTP '+r.status);return decodeVector(new Uint8Array(await r.arrayBuffer()));}finally{clearTimeout(timer);}})();
   vectorCache.set(key,promise);promise.catch(()=>{if(vectorCache.get(key)===promise)vectorCache.delete(key);});
-  while(vectorCache.size>48)vectorCache.delete(vectorCache.keys().next().value);return promise;
+  while(vectorCache.size>32)vectorCache.delete(vectorCache.keys().next().value);return promise;
  }
  // Evaluate the small set of expressions used by the downloaded Positron style.
  function vecExpr(a,f,z){if(!Array.isArray(a))return a;const op=a[0],e=x=>vecExpr(x,f,z);
@@ -3384,11 +3353,18 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    }
   }ctx.globalAlpha=1;
  }
- function drawVectorLabels(ctx,data,z,tier='full'){const occupied=[];const overlaps=(x,y,w,h)=>occupied.some(b=>x<b.x+b.w&&x+w>b.x&&y<b.y+b.h&&y+h>b.y);
+ function drawVectorLabels(ctx,data,z,tier='full',coords,allLabels,tile){
+  const occupied=[];allLabels.set(tile,{z,boxes:occupied});
+  const ox=coords.x*VEC_SIZE,oy=coords.y*VEC_SIZE;
+  const overlaps=(x,y,w,h)=>{
+   x+=ox;y+=oy;
+   for(const entry of allLabels.values())if(entry.z===z&&entry.boxes.some(b=>x<b.x+b.w&&x+w>b.x&&y<b.y+b.h&&y+h>b.y))return true;
+   return false;
+  };
   for(const l of vectorLabelStyles){if(!zVisible(l,z)||!mapStyleVisible(l,tier))continue;const layout=l.layout||{};const fs=(data[l['source-layer']]||[]).slice().sort((a,b)=>(a.props.rank??99)-(b.props.rank??99));
    for(const f of fs){if(l.filter&&!vecExpr(l.filter,f,z))continue;let text=String(vecExpr(layout['text-field'],f,z)??'').trim();if(!text)continue;text=text.replace(/\n/g,' ');if(text.length>48)continue;const k=256/f.extent;
     const line=f.geometry.reduce((a,b)=>b.length>a.length?b:a,[]);if(!line.length)continue;const point=line[Math.floor(line.length/2)],x=point[0]*k,y=point[1]*k;if(x<0||x>=256||y<0||y>=256)continue;
-    const font=Math.max(9,Math.min(21,Number(vecExpr(layout['text-size']??12,f,z))||12))*vectorLabelScale(),bold=(layout['text-font']||[]).some(a=>/Bold/.test(a)),italic=(layout['text-font']||[]).some(a=>/Italic/.test(a));ctx.font=(italic?'italic ':'')+(bold?'650 ':'500 ')+font+'px Oswald, Arial Narrow, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(text).width+7,h=font+5;if(overlaps(x-w/2,y-h/2,w,h))continue;occupied.push({x:x-w/2,y:y-h/2,w,h});ctx.strokeStyle='#fff';ctx.lineWidth=2.6;ctx.lineJoin='round';ctx.strokeText(text,x,y);ctx.fillStyle='#202020';ctx.fillText(text,x,y);
+    const font=Math.max(9,Math.min(21,Number(vecExpr(layout['text-size']??12,f,z))||12))*vectorLabelScale(),bold=(layout['text-font']||[]).some(a=>/Bold/.test(a)),italic=(layout['text-font']||[]).some(a=>/Italic/.test(a));ctx.font=(italic?'italic ':'')+(bold?'650 ':'500 ')+font+'px Oswald, Arial Narrow, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const gap=wideDisplay.matches?12:9,w=ctx.measureText(text).width+gap,h=font+gap;if(overlaps(x-w/2,y-h/2,w,h))continue;occupied.push({x:ox+x-w/2,y:oy+y-h/2,w,h});ctx.strokeStyle='#fff';ctx.lineWidth=2.6;ctx.lineJoin='round';ctx.strokeText(text,x,y);ctx.fillStyle='#202020';ctx.fillText(text,x,y);
    }
   }
  }
@@ -3410,7 +3386,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   else drawVectorGeometry(ctx,data,z,true,tier,detail);
   if(typeof WeakRef==='function')roadTileRaster.set(data,{tier,detail,ref:new WeakRef(ctx.canvas)});
  }
- function createVectorGrid(role,tier=mapPerformanceTier()){const labels=role==='labels',roads=role==='roads';let success=0,failed=0;const layer=L.gridLayer({pane:labels?'wvVectorLabelPane':roads?'wvVectorRoadPane':'wvVectorBasePane',tileSize:256,maxZoom:13,minZoom:3,keepBuffer:1,updateWhenIdle:true,updateWhenZooming:false,opacity:0,className:labels?'wv-vector-labels':roads?'wv-vector-roads':'wv-vector-base',attribution:role==='base'?vectorAttribution:''});
+ function createVectorGrid(role,tier=mapPerformanceTier()){const labels=role==='labels',roads=role==='roads';let success=0,failed=0;const allLabels=new Map();const layer=L.gridLayer({pane:labels?'wvVectorLabelPane':roads?'wvVectorRoadPane':'wvVectorBasePane',tileSize:256,maxZoom:13,minZoom:3,keepBuffer:0,updateWhenIdle:true,updateWhenZooming:false,opacity:0,className:labels?'wv-vector-labels':roads?'wv-vector-roads':'wv-vector-base',attribution:role==='base'?vectorAttribution:''});
   if(labels){
    // Keep the current text tiles during a zoom gesture. Leaflet transforms
    // the existing levels without loading or sizing intermediate label sets.
@@ -3421,6 +3397,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
     if(typeof originalMoveEnd==='function')layer._onMoveEnd=function(...args){if(!liteZoomActive)return originalMoveEnd.apply(this,args);};
    }
   }
+  layer.on('tileunload',e=>{allLabels.delete(e.tile);for(const canvas of e.tile.querySelectorAll('canvas'))canvas.width=canvas.height=0;});
   layer.createTile=(coords,done)=>{const tile=document.createElement('div');tile.style.cssText='overflow:visible;width:256px;height:256px;pointer-events:none';const z=coords.z;
    const attempt=vectorAttempt;
    const valid=()=>attempt===vectorAttempt&&map?.hasLayer(layer)&&tile.isConnected;
@@ -3428,7 +3405,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    const fail=e=>{failed++;done(e,tile);};
    vectorTile(coords).then(data=>{
     if(!valid())return;
-    if(labels){queueLiteDetail(deferred=>{if(!valid())return;try{drawVectorLabels(fadeLiteCanvas(vectorCanvas(tile,'wv-label-canvas wv-lite-label-detail',Math.ceil(LABEL_PAD*Math.max(1,vectorLabelScale())),tier),deferred),data,z,tier);complete();}catch(e){fail(e);}});return;}
+    if(labels){queueLiteDetail(deferred=>{if(!valid())return;try{drawVectorLabels(fadeLiteCanvas(vectorCanvas(tile,'wv-label-canvas wv-lite-label-detail',Math.ceil(LABEL_PAD*Math.max(1,vectorLabelScale())),tier),deferred),data,z,tier,coords,allLabels,tile);complete();}catch(e){fail(e);}});return;}
     if(roads)drawSharedRoads(vectorCanvas(tile,'wv-road-canvas',0,tier),data,z,tier);else{
      drawVectorGeometry(vectorCanvas(tile,'wv-land-canvas',0,tier),data,z,false,tier);
      drawSharedRoads(vectorCanvas(tile,'wv-under-road-canvas',0,tier),data,z,tier);
@@ -3899,7 +3876,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    if(!r.ok){const e=Error('Radar HTTP '+r.status);e.status=r.status;throw e;}
    const b=await r.blob();if(!b.size)throw Error('Empty radar raster');
    iemRaw.set(url,b);iemRawBytes+=b.size;
-   while(iemRawBytes>32000000&&iemRaw.size>1){const k=iemRaw.keys().next().value;iemRawBytes-=iemRaw.get(k).size;iemRaw.delete(k);}
+   while(iemRawBytes>12000000&&iemRaw.size>1){const k=iemRaw.keys().next().value;iemRawBytes-=iemRaw.get(k).size;iemRaw.delete(k);}
    return b;
   })().finally(()=>{clearTimeout(timer);iemPending.delete(url);});
   iemPending.set(url,job);return job;
@@ -3965,8 +3942,17 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   const w=dv.getUint32(16),h=dv.getUint32(20);
   if(w!==grid.w||h!==grid.h||bytes[24]!==8||bytes[25]!==3||bytes[28]!==0)throw Error('Unexpected IEM PNG format');
   for(let p=8;p+12<=bytes.length;){const n=dv.getUint32(p),type=dv.getUint32(p+4);if(p+12+n>bytes.length)throw Error('Truncated PNG');if(type===0x49444154)parts.push(bytes.subarray(p+8,p+8+n));p+=12+n;if(type===0x49454e44)break;}
-  const raw=new Uint8Array(await new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
-  if(raw.length!==(w+1)*h)throw Error('Unexpected IEM data length');
+  const reader=new Blob(parts).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+  let chunk=new Uint8Array(0),offset=0;
+  const scanline=new Uint8Array(w+1);
+  async function readRow(){
+   let written=0;
+   while(written<scanline.length){
+    if(offset===chunk.length){const next=await reader.read();if(next.done)throw Error('Unexpected IEM data length');chunk=next.value;offset=0;}
+    const n=Math.min(scanline.length-written,chunk.length-offset);
+    scanline.set(chunk.subarray(offset,offset+n),written);written+=n;offset+=n;
+   }
+  }
   const [west,south,east,north]=bbox.split(',').map(Number),[ow,oh]=size.split(',').map(Number);
   const xm=new Int32Array(ow),ym=new Int32Array(oh),R=6378137;
   for(let x=0;x<ow;x++){const lon=(west+(x+.5)/ow*(east-west))/R*180/Math.PI;xm[x]=Math.max(0,Math.min(w-1,Math.floor((lon-grid.west)/grid.step)));}
@@ -3975,7 +3961,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   let classified=0,unknown=0;
   let prev=new Uint8Array(w),row=new Uint8Array(w),oy=0;
   for(let y=0;y<h;y++){
-   const p=y*(w+1),f=raw[p];row.set(raw.subarray(p+1,p+1+w));
+   await readRow();const f=scanline[0];row.set(scanline.subarray(1));
    if(f===1){for(let x=1;x<w;x++)row[x]+=row[x-1];}
    else if(f===2){for(let x=0;x<w;x++)row[x]+=prev[x];}
    else if(f===3){for(let x=0;x<w;x++)row[x]+=((x?row[x-1]:0)+prev[x])>>1;}
@@ -3991,6 +3977,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    }
    const swap=prev;prev=row;row=swap;
   }
+  if(offset!==chunk.length||!(await reader.read()).done)throw Error('Unexpected IEM data length');
   return {pixels:new Uint8ClampedArray(out.buffer),w:ow,h:oh,classified,unknown};
  }
  async function iemPhaseMask(blob,palette){
@@ -4034,15 +4021,15 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   }return lut;
  }
  function renderIEM(url){
-  const [src,bbox,size,cutoff,boost,grid,kind,mode,maskURL,palette,sourcePref]=JSON.parse(url.slice(6)),blobJob=iemImageBlob(src);
-  const maskJob=maskURL?iemImageBlob(maskURL,5000).catch(()=>null):Promise.resolve(null);
-  blobJob.catch(()=>{});
+  const [src,bbox,size,cutoff,boost,grid,kind,mode,maskURL,palette,sourcePref]=JSON.parse(url.slice(6));
   const task=iemRenderTail.catch(()=>{}).then(async()=>{
-   const [blob,mask]=await Promise.all([blobJob,maskJob]);
+   if(panel.hidden||document.hidden||settings.radarLayer!==mode)throw Error('IEM render cancelled: inactive layer');
+   const [blob,mask]=await Promise.all([iemImageBlob(src),maskURL?iemImageBlob(maskURL,5000).catch(()=>null):Promise.resolve(null)]);
    if(settings.radarCompositeSource!==sourcePref||cutoff!==(mode==='combined'?settings.radarIEMDBZ:settings.radarDBZ)||boost!==(mode==='combined'?settings.radarIEMColorBoost:0))throw Error('IEM render cancelled: settings changed');
    const lut=iemColorTable(kind,cutoff,boost);
-   const output=await runIEMWorker(await blob.arrayBuffer(),bbox,size,lut,grid,mask,palette),img=await decodeRadarBlob(output.blob);
-   img.wvBlob=output.blob;img.wvFiltered=cutoff>=0;img.wvUnclassified=mode==='combined'&&output.unknown>0;img.wvCombined=mode==='combined'&&output.hasMask;return img;
+   const output=await runIEMWorker(await blob.arrayBuffer(),bbox,size,lut,grid,mask,palette);
+   // No decoded image is created during download/preparation.
+   return {radarBlob:output.blob,meta:{wvFiltered:cutoff>=0,wvUnclassified:mode==='combined'&&output.unknown>0,wvCombined:mode==='combined'&&output.hasMask}};
   });
   iemRenderTail=task.catch(()=>{});return task;
  }
@@ -4278,12 +4265,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   }catch(e){for(const b of bitmaps)b.close();lane.broken=true;lane.worker?.terminate();lane.worker=null;finishRaster(lane,{error:String(e)});}
  }
  async function renderRadar(priority,...args){
-  let lane=priority==='low'?rasterLanes.background:rasterLanes.visible;
-  if(priority!=='low'&&(!playing||buffering)&&(navigator.hardwareConcurrency||4)>=6&&args[0]?.naturalWidth<=2040){
-   const extra=rasterLanes.visibleExtra;
-   const load=l=>l.queue.length+Number(!!l.current);
-   if(!extra.broken&&(lane.broken||load(extra)<load(lane)))lane=extra;
-  }
+  const lane=rasterLanes.visible;
   if(!lane.broken&&typeof Worker==='function'&&typeof OffscreenCanvas==='function'&&typeof createImageBitmap==='function'){
    try{return await new Promise((resolve,reject)=>{const item={priority,args,resolve,reject};if(priority==='high'){const next=lane.queue.findIndex(x=>x.priority!=='high');if(next<0)lane.queue.push(item);else lane.queue.splice(next,0,item);}else lane.queue.push(item);pumpRaster(lane);});}catch{}
   }
@@ -4636,7 +4618,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    if(!frames.length||changed||force)scheduleViewport();else scheduleViewport();
   }catch{if(serial===focusSerial&&!panel.hidden){stamp.textContent='Map unavailable · tap retry';radarLoading(false);$('radarRetry').hidden=false;}}
  }
- function suspendMap(){radarLoading(false);if(settings.radarLayer==='local'){clearRadarDisplay();frames=[];catalogFrames=[];frameSource='';}readyImages.clear();frameCache.clear();bufferDone=false;cancelPendingImages();stopPlayback();++focusSerial;++mapGeneration;++frameSerial;++bufferEpoch;clearTimeout(refreshTimer);clearTimeout(sliderTimer);framePending=false;}
+ function suspendMap(){radarLoading(false);stopPlayback();++focusSerial;++mapGeneration;++frameSerial;++bufferEpoch;clearTimeout(refreshTimer);clearTimeout(sliderTimer);clearTimeout(warmTimer);cancelPendingImages(true);clearRadarDisplay();frames=[];catalogFrames=[];frameSource='';bufferDone=false;framePending=false;releaseRadarCaches();stopVectorMap('Vector map paused');vectorCache.clear();}
  setInterval(()=>{if(!panel.hidden&&map&&!playing&&!framePending&&!viewportChanging)loadFrames(false);},180000);
  // Heal gaps in the visible playback history without interrupting the loop.
  setInterval(()=>{
@@ -4816,7 +4798,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
  window.addEventListener('weather-city-change',()=>{invalidateWarm();cancelPendingImages(true);syncStationButton();updateLocationButton();++requestId;detected=null;consent.hidden=true;mapCenter=null;suspendMap();clearRadarDisplay();frames=[];catalogFrames=[];frameCache.clear();readyImages.clear();syncGPSMarker();if(!panel.hidden)centerCity(true,9);});
  if(startupPage==='radar')openRadar();else scheduleWarm(0);
  setInterval(()=>scheduleWarm(0),WARM_INTERVAL);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleWarm(500);});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){nationalDecoded.clear();nationalDecodedPixels=0;playPrefetch=null;}else{scheduleWarm(500);if(!panel.hidden&&map&&isNationwideEcho())prepareBase(progressiveState());}});
 })();
 // WeatherView is an app interface, not a text editor.
 document.addEventListener('selectstart',e=>{if(e.target.id!=='citySearchInput')e.preventDefault();});

@@ -1,5 +1,5 @@
-// wXIView V3.92 — cache the app shell only, never weather observations or radar.
-const CACHE = 'wxiview-shell-v3.92';
+// wXIView V3.93 — cache the app shell only, never weather observations or radar.
+const CACHE = 'wxiview-shell-v3.93';
 const ROOT = new URL('./', self.registration.scope);
 const ENTRY = new URL('index.html', ROOT).href;
 const ASSETS = ['index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','logo.svg'];

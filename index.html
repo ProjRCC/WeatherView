@@ -1264,7 +1264,7 @@ button,input,select,textarea,output{font-family:Oswald,"Arial Narrow",sans-serif
 #radarVectorRetry{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1001;max-width:calc(100% - 100px);padding:9px 12px;border-radius:7px;background:var(--panel);color:var(--text);border:1px solid var(--line);font-size:calc(13px * var(--radar-display-scale));}
 #radarVectorRetry[hidden]{display:none!important;}
 
-/* V4.03: discreet map controls and app identity. */
+/* V4.05: discreet map controls and app identity. */
 #radarMapActions button:focus-visible{opacity:1;}
 #settingsDialog .settings-version{align-items:center;}
 .wv-brand-logo{display:block;width:calc(118px * var(--settings-scale));max-width:55%;height:auto;background:#1b1b1b;border-radius:5px;}
@@ -1285,7 +1285,7 @@ button,input,select,textarea,output{font-family:Oswald,"Arial Narrow",sans-serif
 
 </section>
 <section id="animationDiagnostics" hidden role="dialog" aria-modal="true" aria-label="Animation settings"><div class="diag-sheet"><div class="diag-head"><strong>Animation settings</strong><span class="diag-mode" id="diagMode"></span><button id="diagClose" type="button" aria-label="Close diagnostics">✕</button></div><div class="diag-tabs" aria-label="Animation profile"><button type="button" id="diagHourly" aria-pressed="true">Hourly forecast</button><button type="button" id="diagDaily" aria-pressed="false">Daily temperature</button></div><div id="diagReferenceRow"><span id="diagReference" class="diag-note">3D × 5/4 · 5D × 1 · 7D × 6/7 · 10D × 7/10 · 14D × 7/14</span><button id="diagMultiplier" type="button" aria-pressed="true" aria-label="Animation timing multiplier">Multiplier On</button></div><div class="diag-controls"><label><span id="diagDurationTitle">Build time per day</span><output id="diagDurationLabel"></output><input type="range" id="diagDuration" min="50" max="10000" step="25" value="400"></label><label>Curve<select id="diagCurve"><option value="linear">Linear</option><option value="ease-in">Ease in</option><option value="ease-out">Ease out</option><option value="ease-in-out">Ease in/out</option><option value="smooth">Smooth</option><option value="snappy">Snappy</option></select></label><label id="diagGroupControl" hidden><span>Precip / Wind / Sun</span><output id="diagGroupLabel"></output><input type="range" id="diagGroupDuration" min="50" max="1000" step="25" value="1000"></label><div id="diagGroupNote" class="diag-note" hidden>Temperature first, then the other enabled bands together.</div><label><span id="diagDelayTitle">Start next day at</span><output id="diagDelayLabel"></output><input type="range" id="diagDelay" min="0" max="100" step="1" value="35" aria-label="Next day start percentage of build time" aria-describedby="diagGroupNote"></label><div class="diag-mode">Estimated total <output id="diagTotalLabel" style="display:block;font-weight:650;color:var(--text)"></output></div><label><span>Number fade</span><output id="diagFadeLabel"></output><input type="range" id="diagFade" min="0" max="2000" step="25" value="250"></label><label>Numbers appear<select id="diagNumberMode"><option value="per-day">Per day</option><option value="at-end">At end</option></select><span id="diagDailyNumbers" hidden>At end</span></label></div><div id="diagDensityBlock"><div class="diag-note">Preview day count</div><div class="diag-tabs" aria-label="Preview day count"><button type="button" data-diag-density="3">3D</button><button type="button" data-diag-density="5">5D</button><button type="button" data-diag-density="7">7D</button><button type="button" data-diag-density="10">10D</button><button type="button" data-diag-density="14">14D</button></div><div id="diagEstimates" class="diag-note"></div></div><div class="diag-actions"><button id="diagReplay" type="button">▶ Preview</button><button id="diagReset" type="button">Reset</button></div><div id="diagStatus" role="status">Changes save automatically. Preview to test.</div></div></section><div id="diagPreviewShield" hidden><button id="diagReturn" type="button">‹ Animation settings</button></div>
-<div class="dialog" id="dialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="wXIView help"><h2>wXIView · V4.03</h2><div class="help-content">
+<div class="dialog" id="dialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="wXIView help"><h2>wXIView · V4.05</h2><div class="help-content">
 <section><h3>Choose a view</h3>
 <p><b>Radar:</b> See recent and current precipitation. Composite+ uses one 5K nationwide mosaic; enable Local+ for higher-resolution nearby radar. Very weak echoes are filtered approximately; light precipitation and some clutter may remain. Tap the GPS icon to choose your location. Once enabled, tap to confirm it or hold to turn GPS off. Your choice is remembered. Tap the blue dot to show your location and recenter at Zoom 4. Pinch to zoom. The Light/Dark button changes the app theme. Tap the speed button to change radar playback speed. Use radar options to adjust opacity, history, scan spacing and the high-resolution zoom threshold. Approximate coordinates go to BigDataCloud for city/ZIP lookup.</p>
 <p><b>14d Temp:</b> Daily highs and lows.</p>
@@ -1305,7 +1305,7 @@ button,input,select,textarea,output{font-family:Oswald,"Arial Narrow",sans-serif
 </div><button id="close">Close</button></div></div>
 <div id="hourMenu" role="group" aria-label="Choose hour" hidden></div>
 <div class="dialog" id="wvDialog" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="WVcast equations"><h2>WVcast Logic</h2><div id="wvDetails"></div><button id="wvClose" type="button">Close</button></div></div>
-<div class="dialog" id="settingsDialog" hidden><div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">✕</button></div><div class="settings-body"><div class="settings-scroll-shell"><div class="settings-main wv-scroll-content" id="settingsScroll"><section class="compact-section forecast-settings"><h3>Forecast</h3><div class="setting-row"><label for="forecastModel">Forecast model</label><select id="forecastModel" aria-label="Forecast model" title="Choose forecast model"><option value="wvcast">WVcast</option><option value="ifs">IFS</option><option value="aifs">AIFS</option><option value="gfs">GFS</option><option value="aigfs">AIGFS</option></select></div><div class="setting-row"><span>Mathematical revision</span><div class="revision-control"><span id="wvRevisionLabel"></span><button id="wvInfo" type="button" title="WVcast equations" aria-label="WVcast equations">ⓘ</button></div></div></section><section class="compact-section display-settings"><h3>Display</h3><div class="setting-row"><label for="displayTextSize">Display text size</label><select id="displayTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="dataTextSize">Data Text</label><select id="dataTextSize"><option value="small">Condensed</option><option value="medium">Regular</option><option value="large">Comfort</option></select></div><div class="setting-row"><label for="defaultPage">Default view</label><select id="defaultPage"><option value="last">Last used</option><option value="daily">14d Temp</option><option value="radar">Radar</option><option value="hourly">14d Hourly</option></select></div><div class="setting-row"><label for="defaultDensity">Default density</label><select id="defaultDensity"><option value="last">Last used</option><option value="3">3D</option><option value="5">5D</option><option value="7">7D</option><option value="10">10D</option><option value="14">14D</option></select></div></section><section class="settings-appearance"><h3>Animation &amp; opacity</h3><div class="setting-row animation-setting-row"><span>Animations</span><button id="animationToggle" type="button" aria-pressed="true">On</button><button id="animationAdjust" type="button">Adjust animations</button></div><div class="setting-row numbers-setting-row"><span>Show hourly numbers</span><button id="dataToggle" type="button" aria-pressed="true" aria-label="Show hourly graph numbers">On</button></div><div class="opacity-setting"><label for="numberOpacityValue">Number opacity</label><div class="opacity-stepper" role="group" aria-label="Number opacity"><button id="numberOpacityMinus" type="button" aria-label="Decrease number opacity">−</button><output id="numberOpacityValue" aria-live="polite">100%</output><button id="numberOpacityPlus" type="button" aria-label="Increase number opacity">+</button></div></div><div class="opacity-setting"><label for="focusDayOpacityValue">Focus day opacity</label><div class="opacity-stepper" role="group" aria-label="Focus day opacity"><button id="focusDayOpacityMinus" type="button" aria-label="Decrease focus day opacity">−</button><output id="focusDayOpacityValue" aria-live="polite">20%</output><button id="focusDayOpacityPlus" type="button" aria-label="Increase focus day opacity">+</button></div></div></section><section class="favorite-settings"><h3>Favorite time periods</h3><div id="favoriteList"></div><div class="favorite-create"><label>From<select id="favoriteCreateStart" aria-label="New favorite start hour"></select></label><label>Until<select id="favoriteCreateEnd" aria-label="New favorite end hour"></select></label><button id="favoriteAdd" type="button">+ Create</button></div><p id="favoriteCreateStatus" role="status"></p><p class="settings-note">Drag or use arrows to reorder. Tap a time to edit.</p></section><section class="settings-actions"><div class="setting-row"><span>How to use</span><button id="info" type="button">Open</button></div><button id="resetSettings" type="button">Reset settings</button></section><div class="settings-version"><img class="wv-brand-logo" src="./logo.svg" alt="wXIView — 14 Day Weather View"><span class="version" aria-label="wXIView version 4.03">V4.03</span></div></div><div class="wv-scroll-rail" aria-hidden="true"><div class="wv-scroll-thumb"></div></div></div></div></div></div>
+<div class="dialog" id="settingsDialog" hidden><div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">✕</button></div><div class="settings-body"><div class="settings-scroll-shell"><div class="settings-main wv-scroll-content" id="settingsScroll"><section class="compact-section forecast-settings"><h3>Forecast</h3><div class="setting-row"><label for="forecastModel">Forecast model</label><select id="forecastModel" aria-label="Forecast model" title="Choose forecast model"><option value="wvcast">WVcast</option><option value="ifs">IFS</option><option value="aifs">AIFS</option><option value="gfs">GFS</option><option value="aigfs">AIGFS</option></select></div><div class="setting-row"><span>Mathematical revision</span><div class="revision-control"><span id="wvRevisionLabel"></span><button id="wvInfo" type="button" title="WVcast equations" aria-label="WVcast equations">ⓘ</button></div></div></section><section class="compact-section display-settings"><h3>Display</h3><div class="setting-row"><label for="displayTextSize">Display text size</label><select id="displayTextSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div><div class="setting-row"><label for="dataTextSize">Data Text</label><select id="dataTextSize"><option value="small">Condensed</option><option value="medium">Regular</option><option value="large">Comfort</option></select></div><div class="setting-row"><label for="defaultPage">Default view</label><select id="defaultPage"><option value="last">Last used</option><option value="daily">14d Temp</option><option value="radar">Radar</option><option value="hourly">14d Hourly</option></select></div><div class="setting-row"><label for="defaultDensity">Default density</label><select id="defaultDensity"><option value="last">Last used</option><option value="3">3D</option><option value="5">5D</option><option value="7">7D</option><option value="10">10D</option><option value="14">14D</option></select></div></section><section class="settings-appearance"><h3>Animation &amp; opacity</h3><div class="setting-row animation-setting-row"><span>Animations</span><button id="animationToggle" type="button" aria-pressed="true">On</button><button id="animationAdjust" type="button">Adjust animations</button></div><div class="setting-row numbers-setting-row"><span>Show hourly numbers</span><button id="dataToggle" type="button" aria-pressed="true" aria-label="Show hourly graph numbers">On</button></div><div class="opacity-setting"><label for="numberOpacityValue">Number opacity</label><div class="opacity-stepper" role="group" aria-label="Number opacity"><button id="numberOpacityMinus" type="button" aria-label="Decrease number opacity">−</button><output id="numberOpacityValue" aria-live="polite">100%</output><button id="numberOpacityPlus" type="button" aria-label="Increase number opacity">+</button></div></div><div class="opacity-setting"><label for="focusDayOpacityValue">Focus day opacity</label><div class="opacity-stepper" role="group" aria-label="Focus day opacity"><button id="focusDayOpacityMinus" type="button" aria-label="Decrease focus day opacity">−</button><output id="focusDayOpacityValue" aria-live="polite">20%</output><button id="focusDayOpacityPlus" type="button" aria-label="Increase focus day opacity">+</button></div></div></section><section class="favorite-settings"><h3>Favorite time periods</h3><div id="favoriteList"></div><div class="favorite-create"><label>From<select id="favoriteCreateStart" aria-label="New favorite start hour"></select></label><label>Until<select id="favoriteCreateEnd" aria-label="New favorite end hour"></select></label><button id="favoriteAdd" type="button">+ Create</button></div><p id="favoriteCreateStatus" role="status"></p><p class="settings-note">Drag or use arrows to reorder. Tap a time to edit.</p></section><section class="settings-actions"><div class="setting-row"><span>How to use</span><button id="info" type="button">Open</button></div><button id="resetSettings" type="button">Reset settings</button></section><div class="settings-version"><img class="wv-brand-logo" src="./logo.svg" alt="wXIView — 14 Day Weather View"><span class="version" aria-label="wXIView version 4.05">V4.05</span></div></div><div class="wv-scroll-rail" aria-hidden="true"><div class="wv-scroll-thumb"></div></div></div></div></div></div>
 <div class="dialog" id="replaceFavorite" hidden><div class="dialogbox" role="dialog" aria-modal="true" aria-label="Replace favorite"><h2>Replace a favorite?</h2><p>All three favorites are saved. Choose one to replace with <b id="replacementRange"></b>.</p><div id="replacementList"></div><button id="replacementCancel" type="button">Cancel</button></div></div>
 <script>
 'use strict';
@@ -1481,7 +1481,7 @@ function getWVDays(r){if((r.revision!==WV.mathematical_revision&&!(r.publishedSn
  applyWUBackfill(map,now);
  return [...map];}
 function wvEquation(spec){return Object.entries(spec.weights).filter(([,w])=>w>0).map(([m,w])=>Object.keys(spec.weights).length===1?m:m+' '+Number((100*w).toFixed(1))+'%').join(' + ');}
-function wvDetails(){const t=WV.daily_equations,groups=[];for(let d=1;d<=14;d++){const spec=t[d].temp_f,label=wvEquation(spec),last=groups.at(-1);if(last&&last.label===label)last.end=d;else groups.push({start:d,end:d,label});}const stamp=new Intl.DateTimeFormat('en-US',{timeZone:cityTZ(),month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date(WV.generated_utc));$('wvDetails').innerHTML=`<p><b>${WV.mathematical_revision}</b> · ${stamp} ET<br>Source snapshot #${WV.source_snapshot}</p><p class="sub">Live data use the official WV-013 equations. Offline fallback is the genuine published slot 42 WV-013 snapshot. Lead days are rolling 24-hour periods from the refresh, not calendar dates.</p><h3>TEMP</h3><table>${groups.map(g=>`<tr><td>${g.start===g.end?'Day '+g.start:'Days '+g.start+'–'+g.end}</td><td>${g.label}</td></tr>`).join('')}</table><p class="sub">Eligible temperature and wind lead days use 50% WU agreement / 50% actual regional station accuracy (IEM, validated against NWS). For ineligible lead days, existing WU-based selection and fallback apply. Official bias adjustment: 0°F. Experimental day-one correction ${t[1].temp_f.bias.shadow_additive.toFixed(2)}°F is not applied.</p><h3>PRECIP</h3><table><tr><td>Rain / snow / amount</td><td>${wvEquation(t[1].rain_in)}</td></tr><tr><td>Probability</td><td>IFS ensemble</td></tr></table><p class="sub">Precipitation weights remain unchanged. Liquid precipitation includes both rain and showers; if unavailable, total less snow water equivalent is used, consistent with individual models. Wind direction follows the selected wind-speed weights; cloud cover uses the published WV-013 weights.</p><p class="sub">wXIView V4.03</p>`;}
+function wvDetails(){const t=WV.daily_equations,groups=[];for(let d=1;d<=14;d++){const spec=t[d].temp_f,label=wvEquation(spec),last=groups.at(-1);if(last&&last.label===label)last.end=d;else groups.push({start:d,end:d,label});}const stamp=new Intl.DateTimeFormat('en-US',{timeZone:cityTZ(),month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date(WV.generated_utc));$('wvDetails').innerHTML=`<p><b>${WV.mathematical_revision}</b> · ${stamp} ET<br>Source snapshot #${WV.source_snapshot}</p><p class="sub">Live data use the official WV-013 equations. Offline fallback is the genuine published slot 42 WV-013 snapshot. Lead days are rolling 24-hour periods from the refresh, not calendar dates.</p><h3>TEMP</h3><table>${groups.map(g=>`<tr><td>${g.start===g.end?'Day '+g.start:'Days '+g.start+'–'+g.end}</td><td>${g.label}</td></tr>`).join('')}</table><p class="sub">Eligible temperature and wind lead days use 50% WU agreement / 50% actual regional station accuracy (IEM, validated against NWS). For ineligible lead days, existing WU-based selection and fallback apply. Official bias adjustment: 0°F. Experimental day-one correction ${t[1].temp_f.bias.shadow_additive.toFixed(2)}°F is not applied.</p><h3>PRECIP</h3><table><tr><td>Rain / snow / amount</td><td>${wvEquation(t[1].rain_in)}</td></tr><tr><td>Probability</td><td>IFS ensemble</td></tr></table><p class="sub">Precipitation weights remain unchanged. Liquid precipitation includes both rain and showers; if unavailable, total less snow water equivalent is used, consistent with individual models. Wind direction follows the selected wind-speed weights; cloud cover uses the published WV-013 weights.</p><p class="sub">wXIView V4.05</p>`;}
 $('wvInfo').onclick=()=>{wvDetails();$('wvDialog').hidden=false;};$('wvClose').onclick=()=>$('wvDialog').hidden=true;$('wvDialog').onclick=e=>{if(e.target===$('wvDialog'))$('wvDialog').hidden=true;};
 
 function getDays(r){if(r.wvcast===true)return getWVDays(r);const H=r.hourly;if(!H||!Array.isArray(H.time))throw Error('Forecast has no hourly data');const today=clock().date, map=new Map();const get=(f,i)=>valid(H[f]?.[i])?H[f][i]:null;const snowUnit=r.hourly_units?.snowfall||'inch';const snowFactor=snowUnit.toLowerCase().includes('cm')?1/2.54:1;
@@ -3416,6 +3416,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    vectorGeometryStyles.splice(ix,1,{...original,filter:['all',original.filter,['!=',['get','admin_level'],4]]},{...original,id:'boundary_state_detail',filter:['all',original.filter,stateFilter],paint:{...original.paint,'line-color':'hsl(0,0%,53%)','line-opacity':.9,'line-width':['interpolate',['linear'],['zoom'],8,2.8,11,3.2,15,3.8],'line-dasharray':[3,1.5]}});
   }
  }
+ const isStateBorder=l=>l.id==='boundary_state_wide'||l.id==='boundary_state_detail';
  function roadLayer(l){
   if(l['source-layer']==='boundary')return ['boundary_state_wide','boundary_state_detail','boundary_2','boundary_disputed'].includes(l.id);
   return l['source-layer']==='transportation'&&['line','fill'].includes(l.type)&&!/^railway/.test(l.id);
@@ -3432,7 +3433,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
  function secondaryRoadFeature(l,f){return l['source-layer']==='transportation'&&closeRoadClasses.has(f.props.class);}
  function waterPaintColor(){return activeRadarMapTheme()==='dark'?'#b9b9b9':'#d0d0d0';}
  function drawVectorGeometry(ctx,data,z,roadsOnly=false,tier='full',detail='all'){const empty={props:{},type:0};
-  for(const l of vectorGeometryStyles){if(!zVisible(l,z)||!mapStyleVisible(l,tier,z)||roadLayer(l)!==roadsOnly)continue;if(detail==='border'&&l['source-layer']!=='boundary'||detail==='road'&&l['source-layer']==='boundary')continue;const p=l.paint||{};if(l.type==='background'){ctx.fillStyle=vecExpr(p['background-color'],empty,z)||'#eee';ctx.fillRect(0,0,256,256);continue;}
+  for(const l of vectorGeometryStyles){if(isStateBorder(l)||!zVisible(l,z)||!mapStyleVisible(l,tier,z)||roadLayer(l)!==roadsOnly)continue;if(detail==='border'&&l['source-layer']!=='boundary'||detail==='road'&&l['source-layer']==='boundary')continue;const p=l.paint||{};if(l.type==='background'){ctx.fillStyle=vecExpr(p['background-color'],empty,z)||'#eee';ctx.fillRect(0,0,256,256);continue;}
    if(!['fill','line'].includes(l.type))continue;
    for(const f of data[l.id]||[]){
     if(detail==='secondary'&&!secondaryRoadFeature(l,f)||detail==='major'&&secondaryRoadFeature(l,f))continue;
@@ -3495,7 +3496,66 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
   entry.painted=entry.next;
  }
  function vectorStatus(message){$('radarVectorStatus').textContent=message;$('radarVectorRetry').hidden=!vectorFailed;for(const sync of radarLayerControlSyncs)sync();}
- function stopVectorMap(message='Vector map unavailable'){releaseRoadMask();cancelLiteZoom();clearVectorDraw();++vectorAttempt;vectorPending=false;vectorReady=false;for(const layer of [vectorLabels,vectorRoads,vectorBase])if(layer&&map?.hasLayer(layer))map.removeLayer(layer);vectorBase=vectorRoads=vectorLabels=null;vectorStatus(message);}
+ function stopVectorMap(message='Vector map unavailable'){releaseStateBorderSurface();releaseRoadMask();cancelLiteZoom();clearVectorDraw();++vectorAttempt;vectorPending=false;vectorReady=false;for(const layer of [vectorLabels,vectorRoads,vectorBase])if(layer&&map?.hasLayer(layer))map.removeLayer(layer);vectorBase=vectorRoads=vectorLabels=null;vectorStatus(message);}
+ // State borders stay at a consistent screen-space stroke width while the
+ // tile imagery scales. Reuse the decoded state paths; no new network data.
+ let stateBorderCanvas=null,stateBorderRAF=0;
+ function releaseStateBorderSurface(){
+  if(stateBorderRAF)cancelAnimationFrame(stateBorderRAF);stateBorderRAF=0;
+  if(stateBorderCanvas){stateBorderCanvas.remove();stateBorderCanvas.width=stateBorderCanvas.height=0;stateBorderCanvas=null;}
+ }
+ function scheduleStateBorders(){
+  if(!vectorReady||!vectorRoads||!diagnosticLayers.base||panel.hidden){releaseStateBorderSurface();return;}
+  if(!stateBorderRAF)stateBorderRAF=requestAnimationFrame(()=>{stateBorderRAF=0;paintStateBorders();});
+ }
+ function stateBorderTiles(){
+  const levels=vectorRoads?._levels??{},current=levels[vectorRoads?._tileZoom]?.el;
+  const tiles=el=>el?[...el.querySelectorAll('.leaflet-tile')].filter(t=>t.wvStateReady):[];
+  const ready=tiles(current);if(ready.length)return ready;
+  // During an animated zoom, the previous tile level remains transformed
+  // on screen until the replacement level is ready.
+  for(const level of Object.values(levels).reverse()){const previous=tiles(level.el);if(previous.length)return previous;}
+  return [];
+ }
+ function stateBorderStroke(zoom){
+  // Underlying zoom 3 = displayed Zoom 10; underlying 14 = Street.
+  // Interpolate screen-space widths, never scale a previously painted line.
+  const stops=[[3,.85],[5,1.05],[7,1.35],[9,1.75],[11,2.20],[13,2.70],[15,3.10]];
+  if(zoom<=stops[0][0])return stops[0][1];
+  for(let i=1;i<stops.length;i++){const [a,x]=stops[i-1],[b,y]=stops[i];if(zoom<=b)return x+(y-x)*(zoom-a)/(b-a);}
+  return stops.at(-1)[1];
+ }
+ function drawStateBorders(ctx,w,h,rect){
+  const sx=w/rect.width,sy=h/rect.height,stroke=stateBorderStroke(map.getZoom());
+  ctx.save();ctx.strokeStyle='hsl(0,0%,53%)';ctx.globalAlpha=.9;ctx.lineJoin='round';ctx.lineCap='round';
+  for(const tile of stateBorderTiles()){
+   if(!tile.wvStateFeatures?.length)continue;
+   const b=tile.getBoundingClientRect(),x=(b.left-rect.left)*sx,y=(b.top-rect.top)*sy,tw=b.width*sx,th=b.height*sy;
+   if(tw<=0||th<=0||x>=w||y>=h||x+tw<=0||y+th<=0)continue;
+   ctx.save();ctx.beginPath();ctx.rect(x,y,tw,th);ctx.clip();
+   // Project vertices directly to screen coordinates. The stroke and
+   // dash never inherit the temporary raster-tile zoom scale.
+   ctx.lineWidth=stroke;ctx.setLineDash([Math.max(3,stroke*2.4),Math.max(1.5,stroke*1.2)]);ctx.beginPath();
+   for(const f of tile.wvStateFeatures){const kx=tw/f.extent,ky=th/f.extent;for(const line of f.geometry){if(!line.length)continue;ctx.moveTo(x+line[0][0]*kx,y+line[0][1]*ky);for(let j=1;j<line.length;j++)ctx.lineTo(x+line[j][0]*kx,y+line[j][1]*ky);}}
+   ctx.stroke();ctx.restore();
+  }
+  ctx.restore();
+ }
+ function paintStateBorders(){
+  if(!vectorReady||!vectorRoads||!diagnosticLayers.base||panel.hidden){releaseStateBorderSurface();return;}
+  const size=map.getSize(),w=size.x,h=size.y,rect=mapNode.getBoundingClientRect();
+  if(w<1||h<1||!rect.width||!rect.height)return;
+  const dpr=Math.min(1.5,window.devicePixelRatio||1,Math.sqrt(950000/(w*h))),dw=Math.ceil(w*dpr),dh=Math.ceil(h*dpr);
+  const pane=map.getPane(roadPaneForMode(settings.radarRoadPosition));
+  if(!stateBorderCanvas){stateBorderCanvas=document.createElement('canvas');stateBorderCanvas.className='wv-vector-roads wv-road-mask-surface';stateBorderCanvas.style.zIndex='3';}
+  const c=stateBorderCanvas;if(c.parentNode!==pane)pane.appendChild(c);
+  if(c.width!==dw||c.height!==dh){c.width=dw;c.height=dh;}c.style.width=w+'px';c.style.height=h+'px';
+  L.DomUtil.setPosition(c,map.containerPointToLayerPoint(L.point(0,0)));
+  c.style.opacity=String(activeMapOpacity(settings.radarRoadPosition==='both'?'radarBottomRoadOpacity':'radarRoadOpacity')/100);
+  const ctx=c.getContext('2d');if(!ctx)return;
+  ctx.setTransform(dw/w,0,0,dh/h,0,0);ctx.clearRect(0,0,w,h);drawStateBorders(ctx,w,h,rect);
+  if(map._animatingZoom)scheduleStateBorders();
+ }
  let roadMaskCanvas=null,roadMaskScratch=null,roadMaskRAF=0;
  function releaseRoadMask(){
   if(roadMaskRAF)cancelAnimationFrame(roadMaskRAF);roadMaskRAF=0;
@@ -3533,6 +3593,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
     if(!mapNode.classList.contains('wv-hide-secondary'))for(const el of grid.querySelectorAll('.wv-secondary-road'))draw(ctx,el);
     for(const el of grid.querySelectorAll('.wv-major-road'))draw(ctx,el);
    }
+   if(diagnosticLayers.base)drawStateBorders(ctx,w,h,rect);
    const weather=overlay._wvQuad&&!overlay._wvSurface?overlay.getLayers().map(l=>l.getElement()):[overlay.getElement()];
    if(weather.length===1){
     if(roadMaskScratch){roadMaskScratch.width=roadMaskScratch.height=0;roadMaskScratch=null;}
@@ -3564,9 +3625,10 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    vectorRoads.setOpacity(mode==='both'?activeMapOpacity('radarBottomRoadOpacity')/100:alpha);
   }
   vectorLabels?.setOpacity(activeMapOpacity('radarTextOpacity')/100);
-  scheduleRoadMask();
+  scheduleStateBorders();scheduleRoadMask();
  }
  function drawRoadTile(tile,data,z,tier,valid){
+  tile.wvStateFeatures=[...(data.boundary_state_wide||[]),...(data.boundary_state_detail||[])];tile.wvStateReady=true;
   drawVectorGeometry(vectorCanvas(tile,'wv-road-canvas wv-major-road',0,tier),data,z,true,tier,'major');
   if(!diagnosticLayers.roads||z<13||!vectorGeometryStyles.some(l=>l['source-layer']==='transportation'&&data[l.id]?.some(f=>secondaryRoadFeature(l,f))))return;
   const detailJob=()=>{if(!valid())return;try{const ctx=fadeLiteCanvas(vectorCanvas(tile,'wv-road-canvas wv-secondary-road',0,tier),!labelPanActive||liteZoomActive);drawVectorGeometry(ctx,data,z,true,tier,'secondary');scheduleRoadMask();}catch(e){console.warn('Secondary road tile',e);}};
@@ -3596,7 +3658,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
     if(typeof originalMoveEnd==='function')layer._onMoveEnd=function(...args){if(!labelsDeferred())return originalMoveEnd.apply(this,args);};
    }
   }
-  layer.on('tileunload',e=>{e.tile.wvVectorLease?.release();if(allLabels.delete(e.tile))scheduleLabelLayout();for(const canvas of e.tile.querySelectorAll('canvas'))canvas.width=canvas.height=0;});
+  layer.on('tileunload',e=>{e.tile.wvVectorLease?.release();if(roads){e.tile.wvStateReady=false;e.tile.wvStateFeatures=null;scheduleStateBorders();}if(allLabels.delete(e.tile))scheduleLabelLayout();for(const canvas of e.tile.querySelectorAll('canvas'))canvas.width=canvas.height=0;});
   layer.createTile=(coords,done)=>{const tile=document.createElement('div');tile.style.cssText='overflow:visible;width:256px;height:256px;pointer-events:none';const z=coords.z;
    const attempt=vectorAttempt;
    const valid=()=>attempt===vectorAttempt&&map?.hasLayer(layer)&&tile.isConnected;
@@ -3606,7 +3668,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
     if(!valid())return;
     if(labels){queueLiteDetail(deferred=>{if(!valid())return;try{const ctx=fadeLiteCanvas(vectorCanvas(tile,'wv-label-canvas wv-lite-label-detail',Math.ceil(LABEL_PAD*Math.max(1,vectorLabelScale())),tier,z),deferred);allLabels.set(tile,{ctx,z,candidates:vectorLabelCandidates(ctx,data,z,tier,coords)});scheduleLabelLayout();complete();}catch(e){fail(e);}});return;}
     queueVectorDraw(valid,()=>{try{if(roads)drawRoadTile(tile,data,z,tier,valid);else if(diagnosticLayers.base)drawVectorGeometry(vectorCanvas(tile,'wv-land-canvas',0,tier),data,z,false,tier);
-    complete();if(roads)scheduleRoadMask();}catch(e){fail(e);}});
+    complete();if(roads){scheduleStateBorders();scheduleRoadMask();}}catch(e){fail(e);}});
    }).catch(e=>{if(valid())fail(e);});return tile;};
    layer.wvCounts=()=>({success,failed});return layer;
  }
@@ -3637,6 +3699,7 @@ const syncRadarRail=bindScrollRail($('radarMenuScroll'));
    mapNode.addEventListener('dblclick',prepareLiteZoom,{capture:true,passive:true});
    mapNode.addEventListener('touchstart',e=>{if(e.touches.length>=2)prepareLiteZoom();},{capture:true,passive:true});
    let streetZoomStart=map.getZoom();
+   map.on('move zoom resize moveend zoomend zoomanim',scheduleStateBorders);
    map.on('zoomstart',()=>{streetZoomStart=map.getZoom();beginLiteZoom();});
    map.on('zoomend',()=>{const z=map.getZoom(),target=streetExitZoom(streetZoomStart,z);if(target!==z){map.setZoom(target,{animate:false});return;}endLiteZoom();});
    map.on('movestart',()=>{beginLabelPan();if(!diagnosticLayers.radar||radarLayoutResize)return;if(isNationwideEcho()){progressiveMoveStart();return;}if(fixedRadarViewport()){pauseGesturePlayback();return;}clearTimeout(sliderTimer);clearTimeout(refreshTimer);viewportChanging=true;cancelPendingImages();pauseGesturePlayback();viewportChanging=true;if(overlayFrame&&overlay)stamp.textContent=timestampText(overlayFrame)+(overlayIsFallback?' · Overview':'');else stamp.textContent='—';play.disabled=!playing;slider.disabled=true;++frameSerial;++mapGeneration;++bufferEpoch;framePending=false;});
